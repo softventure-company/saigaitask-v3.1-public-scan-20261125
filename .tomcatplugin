@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<tomcatProjectProperties>
+    <rootDir>src/main/webapp/</rootDir>
+    <exportSource>false</exportSource>
+    <reloadable>false</reloadable>
+    <redirectLogger>true</redirectLogger>
+    <updateXml>true</updateXml>
+    <warLocation>.\workspace\SaigaiTask2\SaigaiTask.war</warLocation>
+    <extraInfo></extraInfo>
+    <webPath>/SaigaiTask2</webPath>
+</tomcatProjectProperties>

@@ -1,0 +1,24 @@
+[Unit]
+Description=Apache Tomcat Web Application Container
+After=syslog.target network.target
+
+[Service]
+Type=forking
+Environment=JAVA_HOME=/usr/java/default
+Environment=CATALINA_HOME=/usr/local/apache-tomcat-9
+Environment=UMASK=0022
+Environment=CATALINA_PID=/var/run/tomcat9.pid
+PIDFile=/var/run/tomcat9.pid
+Restart=always
+#TimeoutStopSec=90s
+SuccessExitStatus=143
+SyslogIdentifier=tomcat9
+
+ExecStart=/usr/local/apache-tomcat-9/bin/startup.sh
+ExecStop=/usr/local/apache-tomcat-9/bin/shutdown.sh
+
+# @see /usr/local/apache-tomcat-9/bin/setenv.sh
+# JAVA_OPTS, CATALINA_OPTS
+
+[Install]
+WantedBy=multi-user.target

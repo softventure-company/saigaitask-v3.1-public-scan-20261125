@@ -1,0 +1,275 @@
+
+<?xml version="1.0" encoding="UTF-8"?><sld:StyledLayerDescriptor xmlns="http://www.opengis.net/sld" xmlns:sld="http://www.opengis.net/sld" xmlns:gml="http://www.opengis.net/gml" xmlns:ogc="http://www.opengis.net/ogc" version="1.0.0">
+<sld:NamedLayer>
+<sld:Name>map:c14529</sld:Name>
+<sld:UserStyle>
+<sld:Name>layer style : c14529</sld:Name>
+<sld:Title/>
+<sld:FeatureTypeStyle>
+<sld:Name>name</sld:Name>
+<sld:Rule>
+<sld:Title>101以上</sld:Title>
+<ogc:Filter>
+<ogc:And>
+<ogc:PropertyIsEqualTo>
+<ogc:PropertyName>attr21</ogc:PropertyName>
+<ogc:Literal>開設済</ogc:Literal>
+</ogc:PropertyIsEqualTo>
+<ogc:PropertyIsGreaterThanOrEqualTo>
+<ogc:Function name="parseInt">
+<ogc:PropertyName>attr28</ogc:PropertyName>
+</ogc:Function>
+<ogc:Literal>101</ogc:Literal>
+</ogc:PropertyIsGreaterThanOrEqualTo>
+</ogc:And>
+</ogc:Filter>
+<sld:PointSymbolizer>
+<sld:Graphic>
+<sld:Mark>
+<sld:WellKnownName>circle</sld:WellKnownName>
+<sld:Fill>
+<sld:CssParameter name="fill">#6495ed</sld:CssParameter>
+</sld:Fill>
+<sld:Stroke/>
+</sld:Mark>
+<sld:Size>
+<ogc:Literal>30</ogc:Literal>
+</sld:Size>
+</sld:Graphic>
+</sld:PointSymbolizer>
+<sld:TextSymbolizer>
+<sld:Label>
+<ogc:PropertyName>attr28</ogc:PropertyName>
+</sld:Label>
+<sld:Font>
+<sld:CssParameter name="font-family">/usr/local/apache-tomcat-11/webapps/map/WEB-INF/fonts/ipagp.ttf</sld:CssParameter>
+<sld:CssParameter name="font-size">12</sld:CssParameter>
+<sld:CssParameter name="font-style">normal</sld:CssParameter>
+<sld:CssParameter name="font-weight">normal</sld:CssParameter>
+</sld:Font>
+<sld:LabelPlacement>
+<sld:PointPlacement>
+<sld:AnchorPoint>
+<sld:AnchorPointX>
+<ogc:Literal>0.5</ogc:Literal>
+</sld:AnchorPointX>
+<sld:AnchorPointY>
+<ogc:Literal>0.5</ogc:Literal>
+</sld:AnchorPointY>
+</sld:AnchorPoint>
+<sld:Rotation>
+<ogc:Literal>0</ogc:Literal>
+</sld:Rotation>
+</sld:PointPlacement>
+</sld:LabelPlacement>
+<sld:Halo>
+<sld:Radius>
+<ogc:Literal>1.0</ogc:Literal>
+</sld:Radius>
+<sld:Fill>
+<sld:CssParameter name="fill">#FFFFFF</sld:CssParameter>
+</sld:Fill>
+</sld:Halo>
+<sld:Fill>
+<sld:CssParameter name="fill">#000000</sld:CssParameter>
+</sld:Fill>
+<sld:VendorOption name="maxDisplacement">1024</sld:VendorOption>
+<sld:VendorOption name="spaceAround">-1</sld:VendorOption>
+<sld:VendorOption name="autoWrap">256</sld:VendorOption>
+<sld:VendorOption name="conflictResolution">false</sld:VendorOption>
+</sld:TextSymbolizer>
+</sld:Rule>
+<sld:Rule>
+<sld:Title>51-100</sld:Title>
+<ogc:Filter>
+<ogc:And>
+<ogc:PropertyIsEqualTo>
+<ogc:PropertyName>attr21</ogc:PropertyName>
+<ogc:Literal>開設済</ogc:Literal>
+</ogc:PropertyIsEqualTo>
+<ogc:And>
+<ogc:PropertyIsGreaterThanOrEqualTo>
+<ogc:Function name="parseInt">
+<ogc:PropertyName>attr28</ogc:PropertyName>
+</ogc:Function>
+<ogc:Literal>51</ogc:Literal>
+</ogc:PropertyIsGreaterThanOrEqualTo>
+<ogc:PropertyIsLessThanOrEqualTo>
+<ogc:Function name="parseInt">
+<ogc:PropertyName>attr28</ogc:PropertyName>
+</ogc:Function>
+<ogc:Literal>100</ogc:Literal>
+</ogc:PropertyIsLessThanOrEqualTo>
+</ogc:And>
+</ogc:And>
+</ogc:Filter>
+<sld:PointSymbolizer>
+<sld:Graphic>
+<sld:Mark>
+<sld:WellKnownName>circle</sld:WellKnownName>
+<sld:Fill>
+<sld:CssParameter name="fill">#6495ed</sld:CssParameter>
+</sld:Fill>
+<sld:Stroke/>
+</sld:Mark>
+<sld:Size>
+<ogc:Literal>22</ogc:Literal>
+</sld:Size>
+</sld:Graphic>
+</sld:PointSymbolizer>
+<sld:TextSymbolizer>
+<sld:Label>
+<ogc:PropertyName>attr28</ogc:PropertyName>
+</sld:Label>
+<sld:Font>
+<sld:CssParameter name="font-family">/usr/local/apache-tomcat-11/webapps/map/WEB-INF/fonts/ipagp.ttf</sld:CssParameter>
+<sld:CssParameter name="font-size">12</sld:CssParameter>
+<sld:CssParameter name="font-style">normal</sld:CssParameter>
+<sld:CssParameter name="font-weight">normal</sld:CssParameter>
+</sld:Font>
+<sld:LabelPlacement>
+<sld:PointPlacement>
+<sld:AnchorPoint>
+<sld:AnchorPointX>
+<ogc:Literal>0.5</ogc:Literal>
+</sld:AnchorPointX>
+<sld:AnchorPointY>
+<ogc:Literal>0.5</ogc:Literal>
+</sld:AnchorPointY>
+</sld:AnchorPoint>
+<sld:Rotation>
+<ogc:Literal>0</ogc:Literal>
+</sld:Rotation>
+</sld:PointPlacement>
+</sld:LabelPlacement>
+<sld:Halo>
+<sld:Radius>
+<ogc:Literal>1.0</ogc:Literal>
+</sld:Radius>
+<sld:Fill>
+<sld:CssParameter name="fill">#FFFFFF</sld:CssParameter>
+</sld:Fill>
+</sld:Halo>
+<sld:Fill>
+<sld:CssParameter name="fill">#000000</sld:CssParameter>
+</sld:Fill>
+<sld:VendorOption name="maxDisplacement">1024</sld:VendorOption>
+<sld:VendorOption name="spaceAround">-1</sld:VendorOption>
+<sld:VendorOption name="autoWrap">256</sld:VendorOption>
+<sld:VendorOption name="conflictResolution">false</sld:VendorOption>
+</sld:TextSymbolizer>
+</sld:Rule>
+<sld:Rule>
+<sld:Title>1-50</sld:Title>
+<ogc:Filter>
+<ogc:And>
+<ogc:PropertyIsEqualTo>
+<ogc:PropertyName>attr21</ogc:PropertyName>
+<ogc:Literal>開設済</ogc:Literal>
+</ogc:PropertyIsEqualTo>
+<ogc:And>
+<ogc:PropertyIsGreaterThanOrEqualTo>
+<ogc:Function name="parseInt">
+<ogc:PropertyName>attr28</ogc:PropertyName>
+</ogc:Function>
+<ogc:Literal>1</ogc:Literal>
+</ogc:PropertyIsGreaterThanOrEqualTo>
+<ogc:PropertyIsLessThanOrEqualTo>
+<ogc:Function name="parseInt">
+<ogc:PropertyName>attr28</ogc:PropertyName>
+</ogc:Function>
+<ogc:Literal>50</ogc:Literal>
+</ogc:PropertyIsLessThanOrEqualTo>
+</ogc:And>
+</ogc:And>
+</ogc:Filter>
+<sld:PointSymbolizer>
+<sld:Graphic>
+<sld:Mark>
+<sld:WellKnownName>circle</sld:WellKnownName>
+<sld:Fill>
+<sld:CssParameter name="fill">#6495ed</sld:CssParameter>
+</sld:Fill>
+<sld:Stroke/>
+</sld:Mark>
+<sld:Size>
+<ogc:Literal>16</ogc:Literal>
+</sld:Size>
+</sld:Graphic>
+</sld:PointSymbolizer>
+<sld:TextSymbolizer>
+<sld:Label>
+<ogc:PropertyName>attr28</ogc:PropertyName>
+</sld:Label>
+<sld:Font>
+<sld:CssParameter name="font-family">/usr/local/apache-tomcat-11/webapps/map/WEB-INF/fonts/ipagp.ttf</sld:CssParameter>
+<sld:CssParameter name="font-size">12</sld:CssParameter>
+<sld:CssParameter name="font-style">normal</sld:CssParameter>
+<sld:CssParameter name="font-weight">normal</sld:CssParameter>
+</sld:Font>
+<sld:LabelPlacement>
+<sld:PointPlacement>
+<sld:AnchorPoint>
+<sld:AnchorPointX>
+<ogc:Literal>0.5</ogc:Literal>
+</sld:AnchorPointX>
+<sld:AnchorPointY>
+<ogc:Literal>0.5</ogc:Literal>
+</sld:AnchorPointY>
+</sld:AnchorPoint>
+<sld:Rotation>
+<ogc:Literal>0</ogc:Literal>
+</sld:Rotation>
+</sld:PointPlacement>
+</sld:LabelPlacement>
+<sld:Halo>
+<sld:Radius>
+<ogc:Literal>1.0</ogc:Literal>
+</sld:Radius>
+<sld:Fill>
+<sld:CssParameter name="fill">#FFFFFF</sld:CssParameter>
+</sld:Fill>
+</sld:Halo>
+<sld:Fill>
+<sld:CssParameter name="fill">#000000</sld:CssParameter>
+</sld:Fill>
+<sld:VendorOption name="maxDisplacement">1024</sld:VendorOption>
+<sld:VendorOption name="spaceAround">-1</sld:VendorOption>
+<sld:VendorOption name="autoWrap">256</sld:VendorOption>
+<sld:VendorOption name="conflictResolution">false</sld:VendorOption>
+</sld:TextSymbolizer>
+</sld:Rule>
+<sld:Rule>
+<sld:Title>閉鎖済</sld:Title>
+<ogc:Filter>
+<ogc:Or>
+<ogc:PropertyIsEqualTo>
+<ogc:PropertyName>attr21</ogc:PropertyName>
+<ogc:Literal>未開設</ogc:Literal>
+</ogc:PropertyIsEqualTo>
+<ogc:PropertyIsEqualTo>
+<ogc:PropertyName>attr21</ogc:PropertyName>
+<ogc:Literal>閉鎖</ogc:Literal>
+</ogc:PropertyIsEqualTo>
+</ogc:Or>
+</ogc:Filter>
+<sld:PointSymbolizer>
+<sld:Graphic>
+<sld:Mark>
+<sld:WellKnownName>circle</sld:WellKnownName>
+<sld:Fill>
+<sld:CssParameter name="fill">#c0c0c0</sld:CssParameter>
+</sld:Fill>
+<sld:Stroke/>
+</sld:Mark>
+<sld:Size>
+<ogc:Literal>10</ogc:Literal>
+</sld:Size>
+</sld:Graphic>
+</sld:PointSymbolizer>
+</sld:Rule>
+</sld:FeatureTypeStyle>
+</sld:UserStyle>
+</sld:NamedLayer>
+</sld:StyledLayerDescriptor>
+

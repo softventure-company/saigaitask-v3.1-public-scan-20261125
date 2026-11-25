@@ -1,0 +1,118 @@
+/* tables */
+table.tablesorter {
+	font-family:arial;
+	background-color: #CDCDCD;
+	margin:10px 0pt 15px;
+	font-size: 8pt;
+	width: 95%;
+	text-align: left;
+	border-collapse: separate;
+	border-spacing: 1pt;
+	empty-cells: show;
+}
+table.tablesorter thead tr th, table.tablesorter tfoot tr th {
+	/*background-color: #e6EEEE;*/
+	background-color: #4f81bd;
+	border: 1px solid #FFF;
+	font-size: 8pt;
+	padding: 3px;
+	color: white;
+	font-weight:bold;
+	text-align: center;
+}
+table.tablesorter thead tr .header {
+	background-image: url(bg.gif);
+	background-repeat: no-repeat;
+	background-position: center right;
+	cursor: pointer;
+}
+table.tablesorter tbody td {
+	color: #3D3D3D;
+	padding: 4px;
+	background-color: #FFF;
+	vertical-align: top;
+	text-align: center;
+}
+table.shortline tbody td.showtip {
+	max-width: 130px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+table.tablesorter thead th.highlight, table.tablesorter tbody td.highlight {
+	border: 1px orangered solid;
+}
+
+table.tablesorter tbody td.history-highlight {
+	color: red!important;
+	background-color: #FFEEFF!important;
+}
+
+/* 更新通知時間(分)以内に更新があった場合に付ける矢印の色指定 */
+.update-mark {
+	color: red;
+}
+
+table.tablesorter tbody tr.odd td {
+	background-color:#F0F0F6;
+}
+table.tablesorter thead tr .headerSortUp {
+	background-image: url(asc.gif);
+}
+table.tablesorter thead tr .headerSortDown {
+	background-image: url(desc.gif);
+}
+table.tablesorter thead tr .headerSortDown, table.tablesorter thead tr .headerSortUp,
+table.tablesorter thead tr th.tablesorter-headerAsc, table.tablesorter thead tr th.tablesorter-headerDesc {
+	background-color: #8dbdd8;
+}
+table.tablesorter thead tr th.group-number {
+	background-color: #CFB261;
+}
+#tooltip {
+    margin: 1px;
+    padding: 2px 1em 2px 3px;
+    position: absolute;
+    border-width:0;
+    background-color: #ffffff;
+}
+
+.tablesorter th.tablesorter-header.sorter-false {
+	background-image: none;
+}
+.tablesorter th.tablesorter-header {
+	/* black (unsorted) double arrow */
+	background-image: url(data:image/gif;base64,R0lGODlhFQAJAIAAACMtMP///yH5BAEAAAEALAAAAAAVAAkAAAIXjI+AywnaYnhUMoqt3gZXPmVg94yJVQAAOw==);
+	/* white (unsorted) double arrow */
+	/* background-image: url(data:image/gif;base64,R0lGODlhFQAJAIAAAP///////yH5BAEAAAEALAAAAAAVAAkAAAIXjI+AywnaYnhUMoqt3gZXPmVg94yJVQAAOw==); */
+	background-repeat: no-repeat;
+	background-position: center right;
+	padding: 4px 18px 4px 4px;
+	white-space: normal;
+	cursor: pointer;
+}
+.tablesorter th.headerSortUp,
+.tablesorter th.tablesorter-headerSortUp,
+.tablesorter th.tablesorter-headerAsc {
+	background-color: #9fbfdf;
+	/* black asc arrow */
+	background-image: url(data:image/gif;base64,R0lGODlhFQAEAIAAACMtMP///yH5BAEAAAEALAAAAAAVAAQAAAINjI8Bya2wnINUMopZAQA7);
+	/* white asc arrow */
+	/* background-image: url(data:image/gif;base64,R0lGODlhFQAEAIAAAP///////yH5BAEAAAEALAAAAAAVAAQAAAINjI8Bya2wnINUMopZAQA7); */
+}
+.tablesorter th.headerSortDown,
+.tablesorter th.tablesorter-headerSortDown,
+.tablesorter th.tablesorter-headerDesc {
+	background-color: #8cb3d9;
+	/* black desc arrow */
+	background-image: url(data:image/gif;base64,R0lGODlhFQAEAIAAACMtMP///yH5BAEAAAEALAAAAAAVAAQAAAINjB+gC+jP2ptn0WskLQA7);
+	/* white desc arrow */
+	/* background-image: url(data:image/gif;base64,R0lGODlhFQAEAIAAAP///////yH5BAEAAAEALAAAAAAVAAQAAAINjB+gC+jP2ptn0WskLQA7); */
+	/* image */
+	/* background-image: url(images/black-desc.gif); */
+}
+table.tablesorter tbody tr.group-header td {
+	text-align: left;
+	background-color: #F7E5B5;
+	padding: 2px;
+}

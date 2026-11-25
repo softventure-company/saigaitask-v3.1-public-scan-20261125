@@ -1,0 +1,2 @@
+insert into multilangmes_info values (DEFAULT,1,'WMTS Layer cannot be printed.','WMTS Layer cannot be printed.');
+insert into multilangmes_info values (DEFAULT,2,'WMTS Layer cannot be printed.','WMTSレイヤは印刷されません。');

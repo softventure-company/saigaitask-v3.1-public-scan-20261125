@@ -1,0 +1,65 @@
+.ol-popup {
+	position: absolute;
+	background-color: white;
+	-webkit-filter: drop-shadow(0 1px 4px rgba(0,0,0,0.2));
+	filter: drop-shadow(0 1px 4px rgba(0,0,0,0.2));
+	padding: 8px;
+	border-radius: 8px;
+	border: 1px solid #cccccc;
+	bottom: 20px;
+	left: -30px;
+}
+.ol-popup.left {
+	right: -30px;
+	left: auto;
+}
+.ol-popup.bottom {
+	top: 15px;
+	bottom: auto;
+}
+.ol-popup:after, .ol-popup:before {
+	top: 100%;
+	border: solid transparent;
+	content: " ";
+	height: 0;
+	width: 0;
+	position: absolute;
+	pointer-events: none;
+}
+.ol-popup:before {
+	border-top-color: #cccccc;
+	border-width: 15px;
+	left: 25px;
+	margin-left: -11px;
+}
+.ol-popup:after {
+	border-top-color: white;
+	border-width: 14px;
+	left: 25px;
+	margin-left: -10px;
+}
+.ol-popup.left:before {
+	left: auto;
+	right: 25px;
+	margin-left: auto;
+	margin-right: -11px;
+}
+.ol-popup.left:after {
+	left: auto;
+	right: 25px;
+	margin-left: auto;
+	margin-right: -10px;
+}
+.ol-popup.bottom:before {
+	top:-30px;
+	border-top-color: transparent;
+	border-bottom-color: #cccccc;
+	border-width: 15px;
+	margin-bottom: 2px;
+}
+.ol-popup.bottom:after  {
+	top:-28px;
+	border-top-color: transparent;
+	border-bottom-color: white;
+	border-width: 14px;
+}

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<project basedir="." default="build" name="nied">
+  <property environment="env"/>
+  <property name="debuglevel" value="source,lines,vars"/>
+  <property name="target" value="1.6"/>
+  <property name="source" value="1.6"/>
+  <property name="classes" location="src/main/webapp/WEB-INF/classes"/>
+  <property name="lib" location="src/main/webapp/WEB-INF/lib"/>
+  <property name="lib2" location="lib"/>
+  <property name="src" location="src/main/java"/>
+
+  <path id="classpath">
+    <fileset dir="${lib}" includes="*.jar"/>
+    <fileset dir="${lib2}" includes="*.jar"/>
+    <pathelement location="${classes}"/>
+  </path>
+
+  <target name="init">
+    <mkdir dir="${classes}"/>
+  </target>
+
+  <target name="clean">
+    <delete dir="${classes}"/>
+  </target>
+
+  <target depends="build-project" name="build">
+    <echo message="${ant.project.name}: ${ant.file}"/>
+  </target>
+
+  <target depends="init"  name="build-project">
+    <javac debug="true" debuglevel="${debuglevel}" destdir="${classes}" source="${source}" target="${target}" encoding="UTF-8" includeantruntime="false">
+      <src path="${src}"/>
+      <compilerarg value="-Xlint:deprecation" />
+      <compilerarg value="-Xlint:unchecked" />
+      <classpath refid="classpath"/>
+    </javac>
+  </target>
+
+</project>

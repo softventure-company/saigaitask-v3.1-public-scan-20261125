@@ -1,0 +1,27 @@
+ALTER TABLE sip4dupload_info ADD COLUMN name text;
+ALTER TABLE sip4dupload_info ADD COLUMN filedirectory text;
+ALTER TABLE sip4dupload_info ADD COLUMN authorname text;
+ALTER TABLE sip4dupload_info ADD COLUMN authoremail text;
+ALTER TABLE sip4dupload_info ADD COLUMN maintainername text;
+ALTER TABLE sip4dupload_info ADD COLUMN maintaineremail text;
+ALTER TABLE sip4dupload_info ADD COLUMN openflg text;
+ALTER TABLE sip4dupload_info ADD COLUMN licenseid text;
+ALTER TABLE sip4dupload_info ADD COLUMN tags text;
+ALTER TABLE sip4dupload_info ADD COLUMN remark text;
+ALTER TABLE sip4dupload_info ADD COLUMN licensenote text;
+COMMENT ON COLUMN sip4dupload_info.name IS 'プロトコル名称';
+COMMENT ON COLUMN sip4dupload_info.filedirectory IS 'ファイルディレクトリ';
+COMMENT ON COLUMN sip4dupload_info.authorname IS '作成者名';
+COMMENT ON COLUMN sip4dupload_info.authoremail IS '作成者のe-mailアドレス';
+COMMENT ON COLUMN sip4dupload_info.maintainername IS 'メンテナー名';
+COMMENT ON COLUMN sip4dupload_info.maintaineremail IS '';
+COMMENT ON COLUMN sip4dupload_info.openflg IS 'メンテナーのE-mailアドレス';
+COMMENT ON COLUMN sip4dupload_info.licenseid IS 'ライセンスID';
+COMMENT ON COLUMN sip4dupload_info.tags IS '検索タグ';
+COMMENT ON COLUMN sip4dupload_info.remark IS 'データを利用する際の注意事項';
+COMMENT ON COLUMN sip4dupload_info.licensenote IS 'ライセンスに関する記載';
+
+ALTER TABLE sip4dinfotype_info ADD COLUMN maintainername text;
+ALTER TABLE sip4dinfotype_info ADD COLUMN maintaineremail text;
+COMMENT ON COLUMN sip4dinfotype_info.openflg IS 'メンテナーのE-mailアドレス';
+COMMENT ON COLUMN sip4dinfotype_info.licenseid IS 'ライセンスID';

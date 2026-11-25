@@ -1,0 +1,2 @@
+UPDATE multilangmes_info SET messageid = 'SIP4D-ZIP test flag mode', message = 'SIP4D-ZIP test flag mode' WHERE messageid = 'SIP4D test flag mode' AND multilanginfoid = 1;
+UPDATE multilangmes_info SET messageid = 'SIP4D-ZIP test flag mode', message = 'SIP4D-ZIP 試験フラグモード' WHERE messageid = 'SIP4D test flag mode' AND multilanginfoid = 2;

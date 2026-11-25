@@ -1,0 +1,15 @@
+package org.seasar.struts.upload;
+
+/**
+ * FIXME: Springのエラーメッセージ対応。。
+ */
+public class S2MultipartRequestHandler {
+
+    /**
+     * ファイルアップロードでサイズオーバーの例外をリクエストの属性に格納するときのキーです。
+     */
+    public static final String SIZE_EXCEPTION_KEY = S2MultipartRequestHandler.class
+            .getName()
+            + ".EXCEPTION";
+
+}

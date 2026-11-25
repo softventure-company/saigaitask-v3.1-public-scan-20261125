@@ -1,0 +1,31 @@
+[Unit]
+Description=Apache Tomcat Web Application Container
+After=syslog.target network.target
+
+[Service]
+User=tomcat
+Group=tomcat
+Type=forking
+Environment=JAVA_HOME=/usr/java/default
+Environment=CATALINA_HOME=/usr/local/apache-tomcat-11
+#Environment=CATALINA_BASE=/usr/local/apache-tomcat-11
+Environment=UMASK=0022
+Environment=CATALINA_PID=/run/tomcat11/tomcat11.pid
+PIDFile=/run/tomcat11/tomcat11.pid
+RuntimeDirectory=tomcat11
+Restart=always
+#TimeoutStopSec=90s
+SuccessExitStatus=143
+SyslogIdentifier=tomcat11
+
+# Wait for local PostgreSQL to be ready before starting Tomcat
+#ExecStartPre=/usr/bin/timeout 30 sh -c 'until /usr/pgsql-16/bin/pg_isready -h localhost -p 5432 -U postgres; do sleep 1; done'
+
+ExecStart=/usr/local/apache-tomcat-11/bin/catalina.sh start
+ExecStop=/usr/local/apache-tomcat-11/bin/catalina.sh stop
+
+# @see /usr/local/apache-tomcat-11/bin/setenv.sh
+# JAVA_OPTS, CATALINA_OPTS
+
+[Install]
+WantedBy=multi-user.target

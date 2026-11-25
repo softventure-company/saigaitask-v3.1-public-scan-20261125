@@ -1,0 +1,2 @@
+insert into multilangmes_info values (DEFAULT,1,'Google maps cannot be printed.','Google maps cannot be printed.');
+insert into multilangmes_info values (DEFAULT,2,'Google maps cannot be printed.','Googleマップは印刷できません。');

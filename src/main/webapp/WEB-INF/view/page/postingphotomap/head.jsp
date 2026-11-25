@@ -1,0 +1,1 @@
+<jsp:include page="../map/head.jsp"></jsp:include>

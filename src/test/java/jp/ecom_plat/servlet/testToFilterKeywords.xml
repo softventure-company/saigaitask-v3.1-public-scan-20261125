@@ -1,0 +1,394 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sld:StyledLayerDescriptor xmlns="http://www.opengis.net/sld" xmlns:sld="http://www.opengis.net/sld" xmlns:ogc="http://www.opengis.net/ogc" xmlns:gml="http://www.opengis.net/gml" version="1.0.0">
+  <sld:NamedLayer>
+    <sld:Name>map:Default Polygon</sld:Name>
+    <sld:UserStyle>
+      <sld:Name>Default Styler</sld:Name>
+      <sld:Title/>
+      <sld:FeatureTypeStyle>
+        <sld:Name>name</sld:Name>
+        <sld:Rule>
+          <sld:Title>isEqualTo123</sld:Title>
+          <ogc:Filter>
+            <ogc:PropertyIsEqualTo>
+              <ogc:PropertyName>attr8</ogc:PropertyName>
+              <ogc:Literal/>
+            </ogc:PropertyIsEqualTo>
+          </ogc:Filter>
+          <sld:PolygonSymbolizer>
+            <sld:Fill>
+              <sld:GraphicFill>
+                <sld:Graphic>
+                  <sld:ExternalGraphic>
+                    <sld:OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="http://localhost:18080/map/texture?t=v&amp;sz=6&amp;fg=ff0000"/>
+                    <sld:Format>image/png</sld:Format>
+                  </sld:ExternalGraphic>
+                  <sld:Opacity>
+                    <ogc:Literal>0.5</ogc:Literal>
+                  </sld:Opacity>
+                  <sld:Size>
+                    <ogc:Literal>6</ogc:Literal>
+                  </sld:Size>
+                </sld:Graphic>
+              </sld:GraphicFill>
+              <sld:CssParameter name="fill">#ff0000</sld:CssParameter>
+              <sld:CssParameter name="fill-opacity">0.5</sld:CssParameter>
+            </sld:Fill>
+            <sld:Stroke>
+              <sld:CssParameter name="stroke-width">2.0</sld:CssParameter>
+            </sld:Stroke>
+          </sld:PolygonSymbolizer>
+        </sld:Rule>
+        <sld:Rule>
+          <sld:Title>isEqualToEmpty</sld:Title>
+          <ogc:Filter>
+            <ogc:PropertyIsEqualTo>
+              <ogc:PropertyName>attr0</ogc:PropertyName>
+              <ogc:Literal/>
+            </ogc:PropertyIsEqualTo>
+          </ogc:Filter>
+          <sld:PolygonSymbolizer>
+            <sld:Fill>
+              <sld:GraphicFill>
+                <sld:Graphic>
+                  <sld:ExternalGraphic>
+                    <sld:OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="http://localhost:18080/map/texture?t=v&amp;sz=6&amp;fg=ff0000"/>
+                    <sld:Format>image/png</sld:Format>
+                  </sld:ExternalGraphic>
+                  <sld:Opacity>
+                    <ogc:Literal>0.5</ogc:Literal>
+                  </sld:Opacity>
+                  <sld:Size>
+                    <ogc:Literal>6</ogc:Literal>
+                  </sld:Size>
+                </sld:Graphic>
+              </sld:GraphicFill>
+              <sld:CssParameter name="fill">#ff0000</sld:CssParameter>
+              <sld:CssParameter name="fill-opacity">0.5</sld:CssParameter>
+            </sld:Fill>
+            <sld:Stroke>
+              <sld:CssParameter name="stroke-width">2.0</sld:CssParameter>
+            </sld:Stroke>
+          </sld:PolygonSymbolizer>
+        </sld:Rule>
+        <sld:Rule>
+          <sld:Title>isNotEqualTo123</sld:Title>
+          <ogc:Filter>
+            <ogc:PropertyIsNotEqualTo>
+              <ogc:PropertyName>attr0</ogc:PropertyName>
+              <ogc:Literal>123</ogc:Literal>
+            </ogc:PropertyIsNotEqualTo>
+          </ogc:Filter>
+          <sld:PolygonSymbolizer>
+            <sld:Fill>
+              <sld:GraphicFill>
+                <sld:Graphic>
+                  <sld:ExternalGraphic>
+                    <sld:OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="http://localhost:18080/map/texture?t=h&amp;sz=6&amp;fg=0000cd"/>
+                    <sld:Format>image/png</sld:Format>
+                  </sld:ExternalGraphic>
+                  <sld:Opacity>
+                    <ogc:Literal>0.5</ogc:Literal>
+                  </sld:Opacity>
+                  <sld:Size>
+                    <ogc:Literal>6</ogc:Literal>
+                  </sld:Size>
+                </sld:Graphic>
+              </sld:GraphicFill>
+              <sld:CssParameter name="fill">#0000cd</sld:CssParameter>
+              <sld:CssParameter name="fill-opacity">0.5</sld:CssParameter>
+            </sld:Fill>
+            <sld:Stroke>
+              <sld:CssParameter name="stroke-width">2.0</sld:CssParameter>
+            </sld:Stroke>
+          </sld:PolygonSymbolizer>
+        </sld:Rule>
+        <sld:Rule>
+          <sld:Title>isNotEqualToEmpty</sld:Title>
+          <ogc:Filter>
+            <ogc:PropertyIsNotEqualTo>
+              <ogc:PropertyName>attr0</ogc:PropertyName>
+              <ogc:Literal/>
+            </ogc:PropertyIsNotEqualTo>
+          </ogc:Filter>
+          <sld:PolygonSymbolizer>
+            <sld:Fill>
+              <sld:GraphicFill>
+                <sld:Graphic>
+                  <sld:ExternalGraphic>
+                    <sld:OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="http://localhost:18080/map/texture?t=h&amp;sz=6&amp;fg=0000cd"/>
+                    <sld:Format>image/png</sld:Format>
+                  </sld:ExternalGraphic>
+                  <sld:Opacity>
+                    <ogc:Literal>0.5</ogc:Literal>
+                  </sld:Opacity>
+                  <sld:Size>
+                    <ogc:Literal>6</ogc:Literal>
+                  </sld:Size>
+                </sld:Graphic>
+              </sld:GraphicFill>
+              <sld:CssParameter name="fill">#0000cd</sld:CssParameter>
+              <sld:CssParameter name="fill-opacity">0.5</sld:CssParameter>
+            </sld:Fill>
+            <sld:Stroke>
+              <sld:CssParameter name="stroke-width">2.0</sld:CssParameter>
+            </sld:Stroke>
+          </sld:PolygonSymbolizer>
+        </sld:Rule>
+        <sld:Rule>
+          <sld:Title>IsLessThen123</sld:Title>
+          <ogc:Filter>
+            <ogc:PropertyIsLessThan>
+              <ogc:PropertyName>attr0</ogc:PropertyName>
+              <ogc:Literal>123</ogc:Literal>
+            </ogc:PropertyIsLessThan>
+          </ogc:Filter>
+          <sld:PolygonSymbolizer>
+            <sld:Fill>
+              <sld:GraphicFill>
+                <sld:Graphic>
+                  <sld:ExternalGraphic>
+                    <sld:OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="http://localhost:18080/map/texture?t=b&amp;sz=8&amp;fg=ffd700"/>
+                    <sld:Format>image/png</sld:Format>
+                  </sld:ExternalGraphic>
+                  <sld:Size>
+                    <ogc:Literal>8</ogc:Literal>
+                  </sld:Size>
+                </sld:Graphic>
+              </sld:GraphicFill>
+              <sld:CssParameter name="fill">#ffd700</sld:CssParameter>
+            </sld:Fill>
+            <sld:Stroke>
+              <sld:CssParameter name="stroke-width">2.0</sld:CssParameter>
+            </sld:Stroke>
+          </sld:PolygonSymbolizer>
+        </sld:Rule>
+        <sld:Rule>
+          <sld:Title>IsLessThenOrEqualTo</sld:Title>
+          <ogc:Filter>
+            <ogc:PropertyIsLessThanOrEqualTo>
+              <ogc:PropertyName>attr0</ogc:PropertyName>
+              <ogc:Literal>123</ogc:Literal>
+            </ogc:PropertyIsLessThanOrEqualTo>
+          </ogc:Filter>
+          <sld:PolygonSymbolizer>
+            <sld:Fill>
+              <sld:GraphicFill>
+                <sld:Graphic>
+                  <sld:ExternalGraphic>
+                    <sld:OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="http://localhost:18080/map/texture?t=s&amp;sz=8&amp;fg=32cd32"/>
+                    <sld:Format>image/png</sld:Format>
+                  </sld:ExternalGraphic>
+                  <sld:Opacity>
+                    <ogc:Literal>0.5</ogc:Literal>
+                  </sld:Opacity>
+                  <sld:Size>
+                    <ogc:Literal>8</ogc:Literal>
+                  </sld:Size>
+                </sld:Graphic>
+              </sld:GraphicFill>
+              <sld:CssParameter name="fill">#32cd32</sld:CssParameter>
+              <sld:CssParameter name="fill-opacity">0.5</sld:CssParameter>
+            </sld:Fill>
+            <sld:Stroke>
+              <sld:CssParameter name="stroke-width">2.0</sld:CssParameter>
+            </sld:Stroke>
+          </sld:PolygonSymbolizer>
+        </sld:Rule>
+        <sld:Rule>
+          <sld:Title>IsGreaterThen</sld:Title>
+          <ogc:Filter>
+            <ogc:PropertyIsGreaterThan>
+              <ogc:PropertyName>attr0</ogc:PropertyName>
+              <ogc:Literal>123</ogc:Literal>
+            </ogc:PropertyIsGreaterThan>
+          </ogc:Filter>
+          <sld:PolygonSymbolizer>
+            <sld:Fill>
+              <sld:CssParameter name="fill">#0000ff</sld:CssParameter>
+              <sld:CssParameter name="fill-opacity">0.5</sld:CssParameter>
+            </sld:Fill>
+            <sld:Stroke>
+              <sld:CssParameter name="stroke-width">2.0</sld:CssParameter>
+            </sld:Stroke>
+          </sld:PolygonSymbolizer>
+        </sld:Rule>
+        <sld:Rule>
+          <sld:Title>IsGreaterThenOrEqualTo</sld:Title>
+          <ogc:Filter>
+            <ogc:PropertyIsGreaterThanOrEqualTo>
+              <ogc:PropertyName>attr0</ogc:PropertyName>
+              <ogc:Literal>123</ogc:Literal>
+            </ogc:PropertyIsGreaterThanOrEqualTo>
+          </ogc:Filter>
+          <sld:PolygonSymbolizer>
+            <sld:Fill>
+              <sld:CssParameter name="fill">#8a2be2</sld:CssParameter>
+              <sld:CssParameter name="fill-opacity">0.5</sld:CssParameter>
+            </sld:Fill>
+            <sld:Stroke>
+              <sld:CssParameter name="stroke-width">2.0</sld:CssParameter>
+            </sld:Stroke>
+          </sld:PolygonSymbolizer>
+        </sld:Rule>
+        <sld:Rule>
+          <sld:Title>IsNull</sld:Title>
+          <ogc:Filter>
+            <ogc:PropertyIsNull>
+              <ogc:PropertyName>attr0</ogc:PropertyName>
+            </ogc:PropertyIsNull>
+          </ogc:Filter>
+          <sld:PolygonSymbolizer>
+            <sld:Fill>
+              <sld:GraphicFill>
+                <sld:Graphic>
+                  <sld:ExternalGraphic>
+                    <sld:OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="http://localhost:18080/map/texture?t=d&amp;sz=3&amp;fg=6495ed"/>
+                    <sld:Format>image/png</sld:Format>
+                  </sld:ExternalGraphic>
+                  <sld:Opacity>
+                    <ogc:Literal>0.5</ogc:Literal>
+                  </sld:Opacity>
+                  <sld:Size>
+                    <ogc:Literal>3</ogc:Literal>
+                  </sld:Size>
+                </sld:Graphic>
+              </sld:GraphicFill>
+              <sld:CssParameter name="fill">#6495ed</sld:CssParameter>
+              <sld:CssParameter name="fill-opacity">0.5</sld:CssParameter>
+            </sld:Fill>
+            <sld:Stroke>
+              <sld:CssParameter name="stroke-width">2.0</sld:CssParameter>
+            </sld:Stroke>
+          </sld:PolygonSymbolizer>
+        </sld:Rule>
+        <sld:Rule>
+          <sld:Title>チェックボックスOFF</sld:Title>
+          <ogc:Filter>
+            <ogc:PropertyIsNull>
+              <ogc:PropertyName>attr1</ogc:PropertyName>
+            </ogc:PropertyIsNull>
+          </ogc:Filter>
+          <sld:PolygonSymbolizer>
+            <sld:Fill>
+              <sld:CssParameter name="fill">#AAAAAA</sld:CssParameter>
+              <sld:CssParameter name="fill-opacity">0.5</sld:CssParameter>
+            </sld:Fill>
+            <sld:Stroke>
+              <sld:CssParameter name="stroke-width">2.0</sld:CssParameter>
+            </sld:Stroke>
+          </sld:PolygonSymbolizer>
+          <sld:PointSymbolizer>
+            <sld:Graphic>
+              <sld:ExternalGraphic>
+                <sld:OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="http://localhost:18080/map/files/icons/default/230.png"/>
+                <sld:Format>image/png</sld:Format>
+              </sld:ExternalGraphic>
+              <sld:Size>
+                <ogc:Literal>20</ogc:Literal>
+              </sld:Size>
+            </sld:Graphic>
+          </sld:PointSymbolizer>
+        </sld:Rule>
+        <sld:Rule>
+          <sld:Title>チェックボックスON</sld:Title>
+          <ogc:Filter>
+            <ogc:PropertyIsGreaterThan>
+              <ogc:PropertyName>attr1</ogc:PropertyName>
+              <ogc:Literal/>
+            </ogc:PropertyIsGreaterThan>
+          </ogc:Filter>
+          <sld:PolygonSymbolizer>
+            <sld:Fill>
+              <sld:CssParameter name="fill">#AAAAAA</sld:CssParameter>
+              <sld:CssParameter name="fill-opacity">0.5</sld:CssParameter>
+            </sld:Fill>
+            <sld:Stroke>
+              <sld:CssParameter name="stroke-width">2.0</sld:CssParameter>
+            </sld:Stroke>
+          </sld:PolygonSymbolizer>
+          <sld:PointSymbolizer>
+            <sld:Graphic>
+              <sld:ExternalGraphic>
+                <sld:OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="http://localhost:18080/map/files/icons/default/231.png"/>
+                <sld:Format>image/png</sld:Format>
+              </sld:ExternalGraphic>
+              <sld:Size>
+                <ogc:Literal>20</ogc:Literal>
+              </sld:Size>
+            </sld:Graphic>
+          </sld:PointSymbolizer>
+        </sld:Rule>
+        <sld:Rule>
+          <sld:Title>isEqualToDate</sld:Title>
+          <ogc:Filter>
+            <ogc:PropertyIsEqualTo>
+              <ogc:PropertyName>attr6</ogc:PropertyName>
+              <ogc:Literal>2017/03/10</ogc:Literal>
+            </ogc:PropertyIsEqualTo>
+          </ogc:Filter>
+          <sld:PolygonSymbolizer>
+            <sld:Fill>
+              <sld:GraphicFill>
+                <sld:Graphic>
+                  <sld:ExternalGraphic>
+                    <sld:OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="http://localhost:18080/map/texture?t=v&amp;sz=6&amp;fg=ff0000"/>
+                    <sld:Format>image/png</sld:Format>
+                  </sld:ExternalGraphic>
+                  <sld:Opacity>
+                    <ogc:Literal>0.5</ogc:Literal>
+                  </sld:Opacity>
+                  <sld:Size>
+                    <ogc:Literal>6</ogc:Literal>
+                  </sld:Size>
+                </sld:Graphic>
+              </sld:GraphicFill>
+              <sld:CssParameter name="fill">#ff0000</sld:CssParameter>
+              <sld:CssParameter name="fill-opacity">0.5</sld:CssParameter>
+            </sld:Fill>
+            <sld:Stroke>
+              <sld:CssParameter name="stroke-width">2.0</sld:CssParameter>
+            </sld:Stroke>
+          </sld:PolygonSymbolizer>
+        </sld:Rule>
+        <sld:Rule>
+          <sld:Title>isEqualToEmptyANDisEqualToNull</sld:Title>
+          <ogc:Filter>
+            <ogc:And>
+              <ogc:PropertyIsNull>
+                <ogc:PropertyName>attr0</ogc:PropertyName>
+              </ogc:PropertyIsNull>
+              <ogc:PropertyIsEqualTo>
+                <ogc:PropertyName>attr0</ogc:PropertyName>
+                <ogc:Literal/>
+              </ogc:PropertyIsEqualTo>
+            </ogc:And>
+          </ogc:Filter>
+          <sld:PolygonSymbolizer>
+            <sld:Fill>
+              <sld:GraphicFill>
+                <sld:Graphic>
+                  <sld:ExternalGraphic>
+                    <sld:OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="http://localhost:18080/map/texture?t=v&amp;sz=6&amp;fg=ff0000"/>
+                    <sld:Format>image/png</sld:Format>
+                  </sld:ExternalGraphic>
+                  <sld:Opacity>
+                    <ogc:Literal>0.5</ogc:Literal>
+                  </sld:Opacity>
+                  <sld:Size>
+                    <ogc:Literal>6</ogc:Literal>
+                  </sld:Size>
+                </sld:Graphic>
+              </sld:GraphicFill>
+              <sld:CssParameter name="fill">#ff0000</sld:CssParameter>
+              <sld:CssParameter name="fill-opacity">0.5</sld:CssParameter>
+            </sld:Fill>
+            <sld:Stroke>
+              <sld:CssParameter name="stroke-width">2.0</sld:CssParameter>
+            </sld:Stroke>
+          </sld:PolygonSymbolizer>
+        </sld:Rule>
+      </sld:FeatureTypeStyle>
+    </sld:UserStyle>
+  </sld:NamedLayer>
+</sld:StyledLayerDescriptor>

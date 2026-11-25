@@ -1,0 +1,32 @@
+
+#TITLE インストールパッケージの作成
+
+* ソース
+  Maven を install で実行して得られた WARファイルをリネームする
+  mvn clean install -Dmaven.test.skip=true
+  mv SaigaiTask.war SaigaiTask.zip
+  ※ clean しないと、古いソースが残る可能性がある
+  
+  (備考)
+  WARをデプロイする方法だと、WARを更新した際に、
+  Tomcatが展開されたディレクトリを消してしまう.
+  Open-Xedgeに登録したファイルが消えてしまうため、
+  WARによるデプロイをさせないようにZIPにリネームし配布する.
+  
+  MavenでWARを作ると、
+  src/product/resources のファイルで上書きするようにしてある.
+  これは、運用モードや、サーバのログ設定、DBのデフォルト設定などがされている.
+  Eclipseなど別の方法でWARを作る際は、開発機の設定が含まれないよう注意する.
+
+* DBのスキーマ
+  src/main/resources/data/sql にあるSQLファイルが、
+  Tomcatの起動時にInitService.init()によって実行される。
+  
+* Tomcat起動スクリプト
+  以下のファイルをパッケージに含める
+  /etc/init.d/tomcat7
+  
+* PostgreSQL, PostGIS のインストーラ
+  eコミに付属する PostgreSQL, PostGIS の以下のインストーラを、
+  念のためパッケージに含めておく
+  redhat-el6.tar.gz

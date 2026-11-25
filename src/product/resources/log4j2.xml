@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration >
+
+<Appenders>
+    <Console name="STDOUT" target="SYSTEM_ERR">
+        <PatternLayout pattern="${loglayout}"/>
+        <ThresholdFilter level="ERROR" onMatch="ACCEPT" onMismatch="DENY"/>
+    </Console>
+    <RollingFile name="WARNLOG" fileName="${sys:catalina.home}/logs/saigaitask-error.log" filePattern="${sys:catalina.home}/logs/saigaitask-error.%i.log.gz" append="true">
+        <PatternLayout pattern="${loglayout}"/>
+        <Policies>
+            <SizeBasedTriggeringPolicy size="10 MB" />
+        </Policies>
+        <DefaultRolloverStrategy max="10"/>
+        <ThresholdFilter level="WARN" onMatch="ACCEPT" onMismatch="DENY"/>
+    </RollingFile>
+    <RollingFile name="DEBUGLOG" fileName="${sys:catalina.home}/logs/saigaitask.log" filePattern="${sys:catalina.home}/logs/saigaitask.%i.log.gz" append="true">
+        <PatternLayout pattern="${loglayout}"/>
+        <Policies>
+            <SizeBasedTriggeringPolicy size="10 MB" />
+        </Policies>
+        <DefaultRolloverStrategy max="10"/>
+        <ThresholdFilter level="DEBUG" onMatch="ACCEPT" onMismatch="DENY"/>
+    </RollingFile>
+    <RollingFile name="CLEARINGHOUSE" fileName="${sys:catalina.home}/logs/saigaitask-clearinghouse.log" filePattern="${sys:catalina.home}/logs/saigaitask-clearinghouse.%i.log.gz" append="true">
+        <PatternLayout pattern="${loglayout}"/>
+        <Policies>
+            <SizeBasedTriggeringPolicy size="1 MB" />
+        </Policies>
+        <DefaultRolloverStrategy max="3"/>
+    </RollingFile>
+    <RollingFile name="WMSLOG" fileName="${sys:catalina.home}/logs/saigaitask-wms.log" filePattern="${sys:catalina.home}/logs/saigaitask-wms.%i.log.gz" append="true">
+        <PatternLayout pattern="${loglayout}"/>
+        <Policies>
+            <SizeBasedTriggeringPolicy size="1 MB" />
+        </Policies>
+        <DefaultRolloverStrategy max="3"/>
+    </RollingFile>
+    <RollingFile name="ECOM" fileName="${sys:catalina.home}/logs/saigaitask-ecom.log" filePattern="${sys:catalina.home}/logs/saigaitask-ecom.%i.log.gz" append="true">
+        <PatternLayout pattern="${loglayout}"/>
+        <Policies>
+            <SizeBasedTriggeringPolicy size="1 MB" />
+        </Policies>
+        <DefaultRolloverStrategy max="3"/>
+    </RollingFile>
+    <RollingFile name="AI_THOUGHTS" fileName="${sys:catalina.home}/logs/saigaitask-ai.log" filePattern="${sys:catalina.home}/logs/saigaitask-ai.%i.log.gz" append="true">
+        <PatternLayout pattern="${loglayout}"/>
+        <Policies>
+            <SizeBasedTriggeringPolicy size="10 MB" />
+        </Policies>
+        <DefaultRolloverStrategy max="10"/>
+    </RollingFile>
+</Appenders>
+
+    <Loggers>
+    	<Logger name="org.apache.log4j.xml" level="debug"/>
+        <Root level="INFO">
+        	<AppenderRef ref="STDOUT"/>
+        	<AppenderRef ref="WARNLOG"/>
+            <AppenderRef ref="DEBUGLOG"/>
+        </Root>
+        <Logger name="jp.ecom_plat.map" level="INFO" additivity="false">
+            <AppenderRef ref="ECOM" />
+            <AppenderRef ref="WARNLOG" />
+        </Logger>
+        <Logger name="jp.ecom_plat.saigaitask" level="INFO" additivity="false">
+        	<AppenderRef ref="DEBUGLOG"/>
+            <AppenderRef ref="WARNLOG" />
+        </Logger>
+        <Logger name="saigaitask-ai" level="INFO" additivity="false">
+            <AppenderRef ref="AI_THOUGHTS" />
+        </Logger>
+        <Logger name="jp.ecom_plat.saigaitask.action.page.map.WmsAuthAction" level="INFO" additivity="false">
+            <AppenderRef ref="WMSLOG" />
+        </Logger>
+        <Logger name="jp.ecom_plat.saigaitask.action.admin.ClearinghouseAction" level="INFO" additivity="false">
+            <AppenderRef ref="CLEARINGHOUSE" />
+        </Logger>
+                <Logger name="jp.ecom_plat.saigaitask.service.ClearinghouseService" level="INFO" additivity="false">
+            <AppenderRef ref="CLEARINGHOUSE" />
+        </Logger>
+                <Logger name="jp.ecom_plat.saigaitask.service.WFSService" level="INFO" additivity="false">
+            <AppenderRef ref="CLEARINGHOUSE" />
+        </Logger>
+                <Logger name="jp.ecom_plat.saigaitask.util.CSWUtil" level="INFO" additivity="false">
+            <AppenderRef ref="CLEARINGHOUSE" />
+        </Logger>
+    </Loggers>
+
+<Properties>
+    <Property name="loglayout">[%-5p] %d{yyyy/MM/dd HH:mm:ss} [%t] %m%n</Property>
+</Properties>
+
+</Configuration>

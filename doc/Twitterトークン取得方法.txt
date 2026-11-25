@@ -1,0 +1,46 @@
+■トークン取得
+
+1. https://dev.twitter.com/appsを開いてログインする
+
+2. ページ右上にあるCreate a new applicationボタンをクリックします。
+
+3. 必要事項を入力します。
+
+Name：アプリケーションの名前
+Description：アプリケーションの説明
+Website：アプリ詳細に表示されるURLリンク
+
+4. Create your Twitter applicationをクリックします。
+
+5. アプリの詳細画面に遷移するのでページ最下部にあるCreate my access tokenをクリックします。
+
+6. トークン等が表示されますがここではメモは不要です。
+
+7. SettingタブからApplication TypeをRead, Write and Access direct messagesに変更する。
+
+8. Detailsタブに戻り、OAuth settiongのAccess levelがWrite and Access direct messagesに変更されているのを確認します。
+
+9. Your access tokenの最下部にあるRecreate my access tokenをクリックします。
+
+10. F5で表示更新します。
+
+11. Your access tokenのAccess levelもWrite and Access direct messagesに変わっているのを確認します。
+
+12. トークンをメモします。
+
+・Consumer key
+・Consumer secret
+・Access token
+・Access token secret
+
+
+
+■クラウド側への設定方法
+
+●Consumer key / Consumer secret
+管理画面にて、システム→広報→Twitter設定を開いて設定します。
+
+●Access token / Access token secret
+管理画面にて、自治体→広報→Twitter設定を開いて設定します。
+
+

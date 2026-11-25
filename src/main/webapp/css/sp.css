@@ -1,0 +1,348 @@
+
+.sp-html,
+.sp-body {
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	font-size: 16px;
+}
+
+.sp-div-top {
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+	height: 100%;
+}
+
+.sp-div-header {
+	border: solid 1px #99bce8;
+	font-weight: bold;
+	font-size: 1.2em;
+	color: #04468c;
+	background-color: #dce7f7;
+}
+
+.sp-title {
+	font-size: 1.3em;
+	height: 1.2em;
+	margin: 0.2em 0.5em;
+	width: 80%;
+}
+
+.sp-div-main {
+	flex-grow: 1.0;
+	width: 100%;
+	position: relative;
+	overflow: auto;
+}
+
+/* ハンバーガーメニュー */
+.sp-hamburger {
+	position: absolute;
+	right: 0;
+	top: 0;
+	width: 1.75em;
+	height: 1.75em;
+	margin: 0.25em;
+}
+
+.sp-hamburger div {
+	transition-property: all;
+	transition-duration: 0.4s;
+	position: absolute;
+	left: 16%;
+	height: 0;
+	width: 60%;
+	border-style: solid;
+	border-width: 2.5px;
+	border-color: #555;
+	border-radius: 2.5px;
+}
+
+.sp-hamburger div:nth-child(1) {
+	top: 20%;
+}
+.sp-hamburger div:nth-child(2) {
+	top: 46%;
+}
+.sp-hamburger div:nth-child(3) {
+	top: 72%;
+}
+
+.sp-hamburger.open div:nth-child(1) {
+	transform: translateY(0.45em) rotate(45deg);
+}
+.sp-hamburger.open div:nth-child(2) {
+	border-color: rgb(55,55,55,0);
+}
+.sp-hamburger.open div:nth-child(3) {
+	transform: translateY(-0.45em) rotate(-45deg);
+}
+
+/* メニュー */
+.sp-ul-menu {
+	overflow: hidden;
+	border: solid 0.33em #ccddee;
+	background-color: #fff;
+	position: absolute;
+	padding: 0;
+	margin: 0;
+	left: 0;
+	right: 0;
+	transition-duration: 0.4s;
+	z-index: 110;
+	font-size: 1.2em;
+	display: none;
+}
+ul.sp-ul-submenu
+{
+	display: none;
+}
+li.sp-li {
+	list-style: none;
+	padding: 0.3em;
+}
+
+li.sp-li-buttons {
+    background-color: #ccddee;
+    padding: 0.4em 0 0.4em 0;
+}
+#sp-registername {
+	float: left;
+	padding: 0.1em 0 0 0.2em;
+}
+#sp-moveby-div {
+	float: left;
+	margin: 0.1em;
+}
+#sp-moveby-img {
+	float:left;
+	margin: 0 0 0 0.5em;
+}
+#sp-moveby-select {
+	float:left;
+	font-size: 0.9em;
+	height: unset;
+}
+#sp-button-logout {
+	float: right;
+	padding: 0.3em;
+	margin: 0.1em
+}
+#sp-button-logout .x-btn-inner {
+	font-size: 0.8em;
+}
+
+#sp-map {
+	width: 100%;
+	height: 100%;
+}
+
+#sp-map .ol-zoom-in,
+#sp-map .ol-zoom-out {
+	margin: 4px;
+}
+
+/* ポップアップ */
+.sp-body .x-window-header-text-container {
+	padding-top: 0.4em;
+}
+.sp-body .x-window .x-window-header-text {
+	font-size: 1.5em;
+}
+.sp-body .x-window .x-comment,
+.sp-body .x-window .x-component,
+.sp-body .x-window .x-form-item-label,
+.sp-body .x-window .x-form-field,
+.sp-body .x-window .x-form-display-field,
+.sp-body .x-window .x-btn-inner {
+	font-size: 1.5em;
+	line-height: 125%;
+}
+.sp-body .x-window .x-btn-button,
+.sp-body .x-window x-btn-noicon {
+	height: 1.8em;
+}
+.sp-body .x-window .x-tool .x-tool-img {
+	transform: scale(2.0);
+}
+.sp-body .x-window .x-form-checkbox {
+	transform: scale(1.6);
+}
+.sp-body .x-window .x-tool .x-tool-collapse-top,
+.sp-body .x-window .x-tool .x-tool-expand-bottom {
+	position: absolute;
+	left: -1.75em;
+}
+.sp-body .x-window .x-tool .x-tool-close {
+	position: absolute;
+	left: -0.50em;
+}
+
+/* ＋ボタン */
+#sp-plus-button {
+	position: absolute;
+	right: 0.33em;
+	bottom: 3.4em;
+	width: 0;
+	height: 0;
+	border-style: solid;
+	border-color: rgba(255, 255, 255, 0.4);
+	border-width: calc(2.4em + 3px);
+	border-radius: calc(2.4em + 3px);
+	z-index: 100;
+}
+#sp-plus-button-inner {
+	position: absolute;
+	width: 0;
+	height: 0;
+	left: -2.4em;
+	top: -2.4em;
+	border-style: solid;
+	border-color: rgba(0, 60, 136, 0.5);
+	border-width: 2.4em;
+	border-radius: 2.4em;
+}
+#sp-plus-button-plus {
+	position: absolute;
+	width: 2.0em;
+	height: 2.0em;
+	left: calc(-1.0em - 1.0px);
+	top: calc(-1.0em - 1.0px);
+}
+#sp-plus-button-hor {
+	position: absolute;
+	width: 100%;
+	height: 0;
+	border: solid 2px #ffffff;
+	left: -1px;
+	top: calc(50% - 1px);
+}
+#sp-plus-button-ver {
+	position: absolute;
+	width: 0;
+	height: 100%;
+	border: solid 2px #ffffff;
+	left: calc(50% - 1px);
+	top: 0;
+}
+
+#alert-close-button {
+	font-size: 30px;
+	padding-left: 4px;
+}
+
+/* tips 「＋に追加」 */
+#sp-plus-tips {
+	position: absolute;
+	right: 0.33em;
+	bottom: 8.6em;
+	z-index: 100;
+	display: flex;
+}
+#sp-plus-tips .sp-center-icon {
+	width: 2em;
+	height: 2em;
+	position: relative;
+}
+#sp-plus-tips .sp-center-icon div {
+	position: absolute;
+	width: 1.5px;
+	height: 1.5px;
+	background-color: #ff0000;
+	border: solid 1px #ffffff;
+}
+#sp-plus-tips .sp-center-icon div.sp-ci-1 {
+	margin: 0 auto;
+	left: 0;
+	right: 0;
+	top: 15%;
+	height: 26%;
+}
+#sp-plus-tips .sp-center-icon div.sp-ci-2 {
+	margin: auto 0;
+	top: 0;
+	bottom: 0;
+	left: 15%;
+	width: 26%;
+}
+#sp-plus-tips .sp-center-icon div.sp-ci-3 {
+	margin: 0 auto;
+	left: 0;
+	right: 0;
+	bottom: 15%;
+	height: 26%;
+}
+#sp-plus-tips .sp-center-icon div.sp-ci-4 {
+	margin: auto 0;
+	top: 0;
+	bottom: 0;
+	right: 15%;
+	width: 26%;
+}
+#sp-plus-tips .sp-tips-text {
+	font-size: 1.2em;
+	text-shadow: 1px 1px 0 #fff,-1px 1px 0 #fff,-1px -1px 0 #fff,1px -1px 0 #fff;
+}
+
+.sp-body div.x-form-spinner-up,
+.sp-body div.x-form-spinner-down {
+    width: 28px;
+    height: 22px;
+	background-size: 153px 44px;
+	float: left;
+}
+.sp-body div.x-form-spinner-up {
+    background-position: -76.5px 0;
+}
+.sp-body div.x-form-spinner-down {
+	background-position: -76.5px -22px;
+}
+.sp-body div.x-form-spinner-up-over {
+    background-position: -77.52px 0;
+}
+.sp-body div.x-form-spinner-down-over {
+    background-position: -77.52px -22px;
+}
+.sp-body td.x-trigger-cell {
+    width: 56px;
+}
+
+.sp-body .x-boundlist {
+	left: 0 !important;
+	width: 100% !important;
+}
+.sp-body .x-boundlist-item {
+	padding: 8px 4px;
+	border: solid 1px #98c0f4;
+}
+
+.sp-select-mask {
+	background-color: #000000;
+	opacity: 0.2;
+	z-index: 25000;
+	width: 100%;
+	height: 100%;
+	top: 0;
+	left: 0;
+	position: absolute;
+}
+
+#sp-animation-arrow {
+	position: absolute;
+	bottom: 50%;
+	left: calc(50% - 9.5px);
+	width: 19px;
+	height: 32px;
+	transition-property: bottom, opacity;
+	transition-duration: 0.5s;
+	opacity: 1.0;
+	z-index: 100;
+}
+
+#sp-animation-arrow.standby {
+	bottom: 60%;
+	transition-duration: 0s;
+	opacity: 0.0;
+	z-index: 0;
+}

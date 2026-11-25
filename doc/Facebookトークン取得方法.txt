@@ -1,0 +1,141 @@
+2014/9/30	新規	新規作成
+2014/2/28	修正	トークン無期限化とFacebookグループ投稿に対応
+2015/2/12	修正	5.App(Open-Xedge)からの投稿を他人が見えるようにするを追記
+
+
+■App ID / App Secret / Access Tokenの取得
+
+0. facebookユーザの登録をして、ログインします。
+
+
+
+1. App ID / App Secretの取得
+
+	facebookの開発者向けページへアクセスします。
+
+	facebook developers
+	https://developers.facebook.com/
+
+	青色のメニューの一番右の「App」をクリックします。
+
+	右上の「Register now」をクリックします。
+
+	携帯連絡先情報に携帯メールアドレスを入力して続行をクリックします。
+
+	右上が「新しいアプリを作成」に変わっているのでクリックします。
+
+	一番上の欄にアプリに関する情報を入力します。
+		アプリ名：任意のアルファベット。
+		アプリの名前空間：任意のアルファベット。
+		カテゴリ：適合するカテゴリを選択。
+
+	セキュリティチェックを入力します。
+
+	App ID / App Secret が表示されますので取得します。
+
+
+
+2. アクセストークンの取得
+
+	以下のURLを開き、右上のアプリケーション欄を、6.で入力したアプリ名に変更します。
+	https://developers.facebook.com/tools/explorer
+
+	右上のアクセストークンを取得ボタンをクリックします。
+
+	User Data Permissionsを選んで、user_groupsにチェックを入れて
+	Extended Permissionsを選んで、emailとpublish_actionsとmanage_pagesにチェックを入れてGet Access Tokenをクリックします。
+
+	ダイアログが表示されるので続行(OK)を2回クリックします。
+
+	元の画面の上の方にアクセストークンが表示されています。
+
+	尚、以下のようなURLから取得できるaccess_tokenは使えません。
+	https://graph.facebook.com/oauth/access_token?client_id=APP ID&client_secret=APP SECRET&grant_type=client_credentials
+
+
+
+3. Access Tokenの有効期限を60日に延長する（デフォルトは1～2時間）
+
+	ブラウザで以下URLを開く(【】内は適時変更すること)
+	https://graph.facebook.com/oauth/access_token?client_id=【AppID】&client_secret=【AppSecret】&grant_type=fb_exchange_token&fb_exchange_token=【アクセストークン】
+
+	ブラウザに以下の表示がでるので、延長後のアクセストークンをコピーします。（このトークンをクラウドの管理画面で設定してください）
+
+	access_token=【延長後のアクセストークン】&expires=5184000
+
+
+
+4. Access Tokenの有効期限を無期限化する。
+
+	ブラウザで以下URLを開く(【】内は適時変更すること)
+	https://graph.facebook.com/me/accounts?access_token=【延長後のアクセストークン】
+
+　　上記のURLを開いた時にJSON文字列がブラウザに表示される。
+　　{ } の中にAccess Tokenが表示されていれば無期限化は成功しています。
+　　念のため、以下の手順で確認してください。
+
+	デバッガページを開く
+	https://developers.facebook.com/tools/access_token/
+
+	デバッグボタンをクリックします。
+
+	延長後のアクセストークンをテキストボックスにペーストして、デバッグボタンをクリックします。
+
+	有効期限の欄が以下の通りになっていれば、無期限化に成功しています
+	受け取らない(英語だとNever)
+
+
+
+
+5. App(Open-Xedge)からの投稿を他人が見えるようにする
+
+　	https://developers.facebook.com/
+
+　　My Appsから1.で作成したアプリを選択する
+
+　　Status & Reviewをクリック
+
+　　Do you want to make this app and all its live features available to the general public?を、YESに変更する
+
+
+
+■クラウド側への設定方法
+
+●appid/appsecret
+管理画面にて、システム→広報→Facebook設定を開いて設定します。
+
+●Access token
+管理画面にて、自治体→広報→Facebook設定を開いて設定します。
+
+
+■トークン取得のサンプル
+http://fb.dev-plus.jp/column2/column2_20/
+
+
+
+
+
+
+
+以下はメモ
+
+■Facebookのトークン
+
+User Access Token
+… Facebook ユーザ用のアクセストークン。有効期限は１時間か２時間、もしくは60日間。
+App Access Token
+… Facebook アプリ用のアクセストークン。有効期限は無期限。
+Page Access Token
+… Facebook ページ用のアクセストークン。
+Client Token
+… Facebook アプリに特定させるためにモバイルアプリ等に組み込むためのトークン（？）
+
+
+■Facebookのパーミッション
+
+Basic Information (パーミッション不要)
+User and Friend Permissions
+Extended Permissions
+Open Graph Permissions
+Page Permissions
+http://facebook-docs.oklahome.net/archives/51927681.html

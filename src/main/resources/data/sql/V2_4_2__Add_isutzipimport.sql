@@ -1,0 +1,23 @@
+
+alter table geojsonimport_info add column format integer;
+alter table geojsonimport_info add column ftpuser text;
+alter table geojsonimport_info add column ftppassword text;
+alter table geojsonimport_info add column resourcename text;
+alter table geojsonimport_info add column pointlayerid text;
+alter table geojsonimport_info add column linestringlayerid text;
+alter table geojsonimport_info add column polygonlayerid text;
+alter table geojsonimport_info add column multipointlayerid text;
+alter table geojsonimport_info add column multilinestringlayerid text;
+alter table geojsonimport_info add column multipolygonlayerid text;
+alter table geojsonimport_info add column grouplayerid text;
+COMMENT ON COLUMN geojsonimport_info.format IS '1:GEOJSON 2:ISUT_ZIP';
+COMMENT ON COLUMN geojsonimport_info.ftpuser IS 'FTPユーザ';
+COMMENT ON COLUMN geojsonimport_info.ftppassword IS 'FTPパスワード';
+COMMENT ON COLUMN geojsonimport_info.resourcename IS 'リソース名';
+COMMENT ON COLUMN geojsonimport_info.pointlayerid IS 'POINT用レイヤID';
+COMMENT ON COLUMN geojsonimport_info.linestringlayerid IS 'LINESTRING用レイヤID';
+COMMENT ON COLUMN geojsonimport_info.polygonlayerid IS 'PLYGON用レイヤID';
+COMMENT ON COLUMN geojsonimport_info.multipointlayerid IS 'MULTIPOINT用レイヤID';
+COMMENT ON COLUMN geojsonimport_info.multilinestringlayerid IS 'MULTILINESTRING用レイヤID';
+COMMENT ON COLUMN geojsonimport_info.multipolygonlayerid IS 'MULTIPLYGON用レイヤID';
+COMMENT ON COLUMN geojsonimport_info.grouplayerid IS 'グループレイヤID';

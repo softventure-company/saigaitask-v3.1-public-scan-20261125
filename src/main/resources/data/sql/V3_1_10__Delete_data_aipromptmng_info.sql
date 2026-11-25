@@ -1,0 +1,1 @@
+TRUNCATE TABLE aipromptmng_info;

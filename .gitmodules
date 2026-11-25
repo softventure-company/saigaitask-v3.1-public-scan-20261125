@@ -1,0 +1,4 @@
+[submodule "repo"]
+        path = repo
+        url = https://git.bosai.go.jp/dir/open-xedge/saigaitask-m2repo.git
+        branch = main

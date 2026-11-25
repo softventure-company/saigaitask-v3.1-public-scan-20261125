@@ -1,0 +1,91 @@
+ここでは test_info というテーブルから、
+　エンティティクラス：entity.db.TestInfo
+　名前クラス：entity.names.TestInfoNames
+  サービスクラス：service.db.TestInfoService
+を作成する手順を紹介する。
+
+create table test_info(id serial primary key, name text);
+
+※PostgreSQL 9.6 だと、テーブル情報の取得の段階でエラーでこけます。
+　PostgreSQL 9.4 なら実行できました。
+
+
+【準備：JDBC の設定】
+1. src/test/resources にある jdbc.dicon と s2jdbc.dicon を src/main/resources にコピーする
+2. src/main/resources の "for PostgreSQL" のJDBC URLを設定する
+
+【エンティティクラスの生成】
+3. s2jdbc-gen-build.xml を Ant実行する
+　 ・ターゲット gen-single-entity
+　 ・プロパティ tableNamePattern=test_info
+4. Eclipseでソースフォルダを手動でリフレッシュする
+
+【エンティティクラスの調整】
+5. jp.ecom_plat.saigaitask.entity.dbの下にエンティティクラスが生成されていることを確認する
+　 ⇒エンティティクラス： entity.db.TestInfo
+6. エンティティのSpring対応を行う。
+　 ・@lombok.Getter @lombok.Setter を付与する
+
+
+7. エンティティに関連定義を追加
+公式ドキュメント：http://s2container.seasar.org/2.4/ja/s2jdbc_entity.html#関連定義
+後述の名前クラス生成をする前に、関連定義を追加しておくと、
+関連定義の名前関数も生成されるので、さきに関連定義をしておくこと。
+
+例えば、groupid という変数が group_info.id の外部参照の場合は、
+    @ManyToOne
+    @JoinColumn(name="groupid", referencedColumnName="id")
+    public GroupInfo groupInfo;
+
+逆に、GroupInfo のエンティティには、
+    /** ユーザ情報リスト */
+    @OneToMany(mappedBy="groupInfo")
+    public List<UserInfo> userInfos;
+
+という関連定義を追加する。
+
+8. すでにエンティティ作成済みのものに対して関連定義を追加した場合は、
+　 名前関数を手動で追加する。
+　 上記の例だと、GroupInfoに関連定義を追加しているので、GroupInfoNamesに名前関数を追加すること。
+
+
+
+【名前クラス・サービスクラスの生成】
+09. s2jdbc-gen-build.xml を Ant実行する
+　  ・ターゲット gen-single-names
+　  ・プロパティ entityClassNamePattern=TestInfo
+10. Eclipseでソースフォルダを手動でリフレッシュする
+
+
+【名前クラス関連の調整】
+11. jp.ecom_plat.saigaitask.entity.namesの下に名前クラスが生成されていることを確認する。
+　  ⇒名前クラス： entity.names.TestInfoNames
+12. 名前クラスの多言語化対応を行う。
+　 ・インタフェースEntityNameInterfaceを追加し、entityName関数を実装する（とりあえず日本語のままでOK）
+    public class TestInfoNames  implements EntityNameInterface {
+
+	@Override
+	public String entityName() {
+		return "テスト情報";
+	}
+
+
+13. 名前集約クラスに今回追加した名前クラスの関数を追加する。
+ 　 ⇒名前集約クラス：jp.ecom_plat.saigaitask.entity.Names.java
+    ※関数を追加する位置は、アルファベット順に従うこと。
+    /**
+     * {@link TestInfo}の名前クラスを返します。
+     *
+     * @return TestInfoの名前クラス
+     */
+    public static _TestInfoNames testInfo() {
+        return new _TestInfoNames();
+    }
+
+
+【サービスクラス関連の調整】
+14. jp.ecom_plat.saigaitask.service.dbの下にサービスクラスが生成されていることを確認する。
+ 　 ⇒名前集約クラス：service.db.TestInfoService
+
+15. サービスのSpring対応を行う。
+　　・@org.springframework.stereotype.Repository　を付与する

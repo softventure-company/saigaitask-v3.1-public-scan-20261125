@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration >
+
+<Appenders>
+    <Console name="STDOUT" target="SYSTEM_ERR">
+        <PatternLayout pattern="${loglayout}"/>
+        <ThresholdFilter level="ERROR" onMatch="ACCEPT" onMismatch="DENY"/>
+    </Console>
+    <Console name="WARNLOG" target="SYSTEM_OUT">
+        <PatternLayout pattern="${loglayout}"/>
+        <ThresholdFilter level="WARN" onMatch="ACCEPT" onMismatch="DENY"/>
+    </Console>
+    <Console name="DEBUGLOG" target="SYSTEM_OUT">
+        <PatternLayout pattern="${loglayout}"/>
+        <LevelRangeFilter minLevel="INFO" maxLevel="DEBUG"/>
+    </Console>
+    <Console name="WMSLOG" target="SYSTEM_OUT">
+        <PatternLayout pattern="${loglayout}"/>
+    </Console>
+    <Console name="CLEARINGHOUSE" target="SYSTEM_OUT">
+        <PatternLayout pattern="${loglayout}"/>
+    </Console>
+    <Console name="ECOM" target="SYSTEM_OUT">
+        <PatternLayout pattern="${loglayout}"/>
+    </Console>
+</Appenders>
+
+    <Loggers>
+    	<Logger name="org.apache.log4j.xml" level="debug"/>
+        <Root level="WARN">
+        	<AppenderRef ref="STDOUT"/>
+            <AppenderRef ref="WARNLOG" />
+        	<AppenderRef ref="DEBUGLOG"/>
+        </Root>
+        <Logger name="jp.ecom_plat.map" level="INFO" additivity="false">
+            <AppenderRef ref="ECOM" />
+            <AppenderRef ref="WARNLOG" />
+        </Logger>
+        <Logger name="jp.ecom_plat.saigaitask" level="DEBUG" additivity="false">
+        	<AppenderRef ref="DEBUGLOG"/>
+            <AppenderRef ref="WARNLOG" />
+        </Logger>
+        <Logger name="jp.ecom_plat.saigaitask.action.page.map.WmsAuthAction" level="INFO" additivity="false">
+            <AppenderRef ref="WMSLOG" />
+        </Logger>
+        <Logger name="jp.ecom_plat.saigaitask.action.admin.ClearinghouseAction" level="INFO" additivity="false">
+            <AppenderRef ref="CLEARINGHOUSE" />
+        </Logger>
+                <Logger name="jp.ecom_plat.saigaitask.service.ClearinghouseService" level="INFO" additivity="false">
+            <AppenderRef ref="CLEARINGHOUSE" />
+        </Logger>
+                <Logger name="jp.ecom_plat.saigaitask.service.WFSService" level="INFO" additivity="false">
+            <AppenderRef ref="CLEARINGHOUSE" />
+        </Logger>
+                <Logger name="jp.ecom_plat.saigaitask.util.CSWUtil" level="INFO" additivity="false">
+            <AppenderRef ref="CLEARINGHOUSE" />
+        </Logger>
+    </Loggers>
+
+<Properties>
+    <Property name="loglayout">[%-5p] %d{yyyy/MM/dd HH:mm:ss} [%t] %m%n</Property>
+</Properties>
+
+</Configuration>

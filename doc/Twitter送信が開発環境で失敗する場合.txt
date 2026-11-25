@@ -1,0 +1,54 @@
+開発環境(Eclipse)でTwitter送信ができない場合、
+後述の手順で証明書の設定をすると送信できるようになります。
+(SSL証明書関連のエラーによる場合のみ)
+
+
+●開発環境で発生する可能性があるException
+sun.security.validator.ValidatorException: PKIX path building failed: sun.security.provider.certpath.SunCertPathBuilderException: unable to find valid certification path to requested target
+TwitterException{exceptionCode=[b2b52c28-10981ac7 b2b52c28-10981a9d b2b52c28-10981a9d b2b52c28-10981a9d], statusCode=-1, message=null, code=-1, retryAfter=-1, rateLimitStatus=null, version=3.0.3}
+
+
+
+
+以下、解消手順。
+
+
+●手順1　証明書のファイルコピー
+IE11等からtwitter.comにアクセス→アドレスバー隣の証明書欄をクリック
+証明書の表示をクリック→証明書ダイアログで詳細タブをクリック
+ファイルにコピーをクリック
+cacartsのあるディレクトリを選び、ファイル名twitter.cerで保存
+（例）C:\pleiades_saigai\java\6\lib\security\twitter.cer
+
+●手順2　証明書からキーストアを作成
+コマンドプロンプトで以下を実行
+【keytoolsのパス】 -import -trustcacerts -file 【証明書のパス】 -alias ca -keystore ./cacerts
+（例）C:\pleiades_saigai\java\6\bin\keytool.exe -import -trustcacerts -file C:\pleiades_saigai\java\6\lib\security\twitter.cer -alias ca -keystore ./cacerts
+
+パスワードを聞かれるのでchangeitと入力
+再度きかれたらchangeitと入力
+信用するか聞かれるのでyesと入力
+
+●手順3　TomcatでSSLを有効にする
+下記のようにclientAuth、keystoreFile、keystorePassの3行を追記
+cacertsの場所はtwitter.cerと同じ場所なので注意
+keystoreFileにはcacertsの場所を指定する
+
+    <Connector port="8080" protocol="HTTP/1.1" 
+               connectionTimeout="20000" 
+               redirectPort="8443" 
+               maxPostSize="-1"
+               clientAuth="true" sslProtocol="TLS"
+               keystoreFile="C:\pleiades_saigai\java\6\lib\security\cacerts"
+               keystorePass="changeit"/>
+
+●手順4　
+Eclipseを起動
+プロジェクトエクスプローラーで右クリック→プロパティ→
+実行/デバッグ設定→使用中の起動構成を選択→編集→引数→
+VM引数に以下2行を追記
+
+-Djavax.net.ssl.trustStore=cacerts
+-Djavax.net.ssl.trustStorePassword=changeit
+
+Eclipseを再起動

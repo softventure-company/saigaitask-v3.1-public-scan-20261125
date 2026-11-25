@@ -1,0 +1,8 @@
+.homebutton-control button {
+	background-image: url("../img/home.png");
+	background-repeat: no-repeat;
+	background-position: center;
+	display: block;
+	width: 1.375em;
+	height: 1.375em;
+}

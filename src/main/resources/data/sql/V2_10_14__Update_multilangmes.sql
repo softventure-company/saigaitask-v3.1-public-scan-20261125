@@ -1,0 +1,16 @@
+UPDATE multilangmes_info SET message = 'Disaster mode flag' WHERE messageid = 'SIP4D-ZIP test flag mode' AND multilanginfoid = 1;
+UPDATE multilangmes_info SET message = '災害モード判定' WHERE messageid = 'SIP4D-ZIP test flag mode' AND multilanginfoid = 2;
+UPDATE multilangmes_info SET message = 'SIP4D/X-ICS sync set' WHERE messageid = 'SIP4D upload' AND multilanginfoid = 1;
+UPDATE multilangmes_info SET message = 'SIP4D/X-ICS同期設定' WHERE messageid = 'SIP4D upload' AND multilanginfoid = 2;
+UPDATE multilangmes_info SET message = 'SIP4D/X-ICS sync set' WHERE messageid = 'SIP4D upload<!--2-->' AND multilanginfoid = 1;
+UPDATE multilangmes_info SET message = 'SIP4D/X-ICS同期設定' WHERE messageid = 'SIP4D upload<!--2-->' AND multilanginfoid = 2;
+UPDATE multilangmes_info SET message = 'SIP4D/X-ICS sync set' WHERE messageid = 'SIP4D upload info' AND multilanginfoid = 1;
+UPDATE multilangmes_info SET message = 'SIP4D/X-ICS同期設定' WHERE messageid = 'SIP4D upload info' AND multilanginfoid = 2;
+UPDATE multilangmes_info SET message = 'Add - SIP4D/X-ICS sync set' WHERE messageid = 'Add - SIP4D upload' AND multilanginfoid = 1;
+UPDATE multilangmes_info SET message = '追加 - SIP4D/X-ICS同期設定' WHERE messageid = 'Add - SIP4D upload' AND multilanginfoid = 2;
+UPDATE multilangmes_info SET message = 'Delete - SIP4D/X-ICS sync set' WHERE messageid = 'Delete - SIP4D upload' AND multilanginfoid = 1;
+UPDATE multilangmes_info SET message = '削除 - SIP4D/X-ICS同期設定' WHERE messageid = 'Delete - SIP4D upload' AND multilanginfoid = 2;
+UPDATE multilangmes_info SET message = 'Edit - SIP4D/X-ICS sync set' WHERE messageid = 'Edit - SIP4D upload' AND multilanginfoid = 1;
+UPDATE multilangmes_info SET message = '編集 - SIP4D/X-ICS同期設定' WHERE messageid = 'Edit - SIP4D upload' AND multilanginfoid = 2;
+UPDATE multilangmes_info SET message = 'Record copy - SIP4D/X-ICS sync set' WHERE messageid = 'Record copy - SIP4D upload' AND multilanginfoid = 1;
+UPDATE multilangmes_info SET message = 'レコードコピー - SIP4D/X-ICS同期設定' WHERE messageid = 'Record copy - SIP4D upload' AND multilanginfoid = 2;

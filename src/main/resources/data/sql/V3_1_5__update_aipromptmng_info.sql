@@ -1,0 +1,1 @@
+ALTER TABLE aipromptmng_info ADD COLUMN localgovinfoid bigint;

@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sld:StyledLayerDescriptor xmlns="http://www.opengis.net/sld" xmlns:sld="http://www.opengis.net/sld" xmlns:ogc="http://www.opengis.net/ogc" xmlns:gml="http://www.opengis.net/gml" version="1.0.0">
+<sld:NamedLayer>
+<sld:Name>map:c42</sld:Name>
+<sld:UserStyle>
+<sld:Name>map style : 10/c42</sld:Name>
+<sld:Title/>
+<sld:FeatureTypeStyle>
+<sld:Name>name</sld:Name>
+<sld:Rule>
+<sld:Title>開設指示済</sld:Title>
+<ogc:Filter>
+<ogc:PropertyIsEqualTo>
+<ogc:PropertyName>attr21</ogc:PropertyName>
+<ogc:Literal>開設指示済</ogc:Literal>
+</ogc:PropertyIsEqualTo>
+</ogc:Filter>
+<sld:PointSymbolizer>
+<sld:Graphic>
+<sld:ExternalGraphic>
+<sld:OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="http://localhost:18080/map/files/icons/c2/0/避難所指示済み.png"/>
+<sld:Format>image/png</sld:Format>
+</sld:ExternalGraphic>
+<sld:Size>
+<ogc:Literal>20</ogc:Literal>
+</sld:Size>
+</sld:Graphic>
+</sld:PointSymbolizer>
+</sld:Rule>
+<sld:Rule>
+<sld:Title>開設済</sld:Title>
+<ogc:Filter>
+<ogc:PropertyIsEqualTo>
+<ogc:PropertyName>attr21</ogc:PropertyName>
+<ogc:Literal>開設済</ogc:Literal>
+</ogc:PropertyIsEqualTo>
+</ogc:Filter>
+<sld:PointSymbolizer>
+<sld:Graphic>
+<sld:ExternalGraphic>
+<sld:OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="http://localhost:18080/map/files/icons/c2/0/避難所（開設指示済）~1.png"/>
+<sld:Format>image/png</sld:Format>
+</sld:ExternalGraphic>
+<sld:Size>
+<ogc:Literal>20</ogc:Literal>
+</sld:Size>
+</sld:Graphic>
+</sld:PointSymbolizer>
+</sld:Rule>
+</sld:FeatureTypeStyle>
+</sld:UserStyle>
+</sld:NamedLayer>
+<sld:NamedLayer>
+<sld:Name>map:c50</sld:Name>
+<sld:UserStyle>
+<sld:Name>layer style : c50</sld:Name>
+<sld:Title/>
+<sld:FeatureTypeStyle>
+<sld:Name>name</sld:Name>
+<sld:Rule>
+<sld:Title>復旧済み</sld:Title>
+<ogc:Filter>
+<ogc:PropertyIsEqualTo>
+<ogc:PropertyName>attr13</ogc:PropertyName>
+<ogc:Literal>復旧済み</ogc:Literal>
+</ogc:PropertyIsEqualTo>
+</ogc:Filter>
+<sld:LineSymbolizer>
+<sld:Stroke>
+<sld:CssParameter name="stroke">#008000</sld:CssParameter>
+<sld:CssParameter name="stroke-width">3.0</sld:CssParameter>
+</sld:Stroke>
+</sld:LineSymbolizer>
+</sld:Rule>
+<sld:Rule>
+<sld:Title>迂回ルート</sld:Title>
+<ogc:Filter>
+<ogc:PropertyIsEqualTo>
+<ogc:PropertyName>attr13</ogc:PropertyName>
+<ogc:Literal>迂回ルート</ogc:Literal>
+</ogc:PropertyIsEqualTo>
+</ogc:Filter>
+<sld:LineSymbolizer>
+<sld:Stroke>
+<sld:CssParameter name="stroke">#008000</sld:CssParameter>
+<sld:CssParameter name="stroke-width">3.0</sld:CssParameter>
+<sld:CssParameter name="stroke-dasharray">5.0 </sld:CssParameter>
+</sld:Stroke>
+</sld:LineSymbolizer>
+</sld:Rule>
+</sld:FeatureTypeStyle>
+</sld:UserStyle>
+</sld:NamedLayer>
+<sld:NamedLayer>
+<sld:Name>map:c51</sld:Name>
+<sld:UserStyle>
+<sld:Name>layer style : c51</sld:Name>
+<sld:Title>Default style</sld:Title>
+<sld:FeatureTypeStyle>
+<sld:Name>name</sld:Name>
+<sld:Rule>
+<sld:Name>Rule 1</sld:Name>
+<sld:Title>Default</sld:Title>
+<sld:LineSymbolizer>
+<sld:Stroke>
+<sld:CssParameter name="stroke">#0000FF</sld:CssParameter>
+</sld:Stroke>
+</sld:LineSymbolizer>
+</sld:Rule>
+</sld:FeatureTypeStyle>
+</sld:UserStyle>
+</sld:NamedLayer>
+</sld:StyledLayerDescriptor>

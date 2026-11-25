@@ -1,0 +1,403 @@
+<project name="SaigaiTask-s2jdbc-gen" default="gen-ddl" basedir=".">
+
+  <property name="classpathdir" value="src/main/webapp/WEB-INF/classes"/>
+  <property name="rootpackagename" value="jp.ecom_plat.saigaitask"/>
+  <property name="entitypackagename" value="entity"/>
+  <property name="entityfilepattern" value="jp/ecom_plat/saigaitask/entity/**/*.java"/>
+  <property name="javafiledestdir" value="src/main/java"/>
+  <property name="testjavafiledestdir" value="src/test/java"/>
+  <property name="javafileencoding" value="UTF-8"/>
+  <property name="version" value="latest"/>
+  <property name="sqlfilepattern" value="META-INF/sql/**/*.sql"/>
+  <property name="applyenvtoversion" value="false"/>
+  <property name="uses2junit4" value="false"/>
+  <property name="env" value="ut"/>
+  <property name="jdbcmanagername" value="jdbcManager"/>
+  <property name="tableNamePattern" value=""/>
+  <property name="useAccessor" value="false"/>
+  <property name="applyDbCommentToJava" value="true"/>
+  <property name="generateNamesAggregateClass" value="false" description="trueの場合、名前集約クラスを生成します。"/>
+  <!-- エラー: メイン・クラスが見つからなかったかロードできませんでした の対策 -->
+  <!--
+  <condition property="vmarg.encoding" value="-Dfile.encoding=UTF-8" else="">
+    <isset property="eclipse.pdebuild.home"/>
+  </condition>
+  -->
+  <property name="vmarg.encoding" value="-Dfile.encoding=UTF-8" />
+
+  <path id="classpath">
+    <pathelement location="${classpathdir}"/>
+    <fileset dir="src/main/webapp/WEB-INF/lib">
+      <exclude name="src/main/webapp/WEB-INF/lib/sources/**"/>
+    </fileset>
+    <fileset dir="lib">
+      <exclude name="lib/sources/**"/>
+    </fileset>
+  </path>
+
+  <taskdef resource="s2jdbc-gen-task.properties" classpathref="classpath"/>
+
+  <target name="gen-single-entity" description="tableNamePatternプロパティで指定したテーブルからエンティティを作成します。">
+    <gen-entity
+      rootpackagename="${rootpackagename}"
+      entitypackagename="${entitypackagename}.db"
+      javafiledestdir="${javafiledestdir}"
+      javafileencoding="${javafileencoding}"
+      env="${env}"
+      jdbcmanagername="${jdbcmanagername}"
+      classpathref="classpath"
+      schemaName="public"
+      tableNamePattern="${tableNamePattern}"
+      useAccessor="${useAccessor}"
+      applyDbCommentToJava="${applyDbCommentToJava}"
+      showTableName="true">
+        <jvmarg value="${vmarg.encoding}"/>
+    </gen-entity>
+    <javac
+      srcdir="${javafiledestdir}"
+      destdir="${classpathdir}"
+      encoding="${javafileencoding}"
+      fork="true"
+      debug="on"
+      classpathref="classpath">
+      <include name="${entityfilepattern}"/>
+    </javac>
+<!-- エンティティの名前クラスを作成する場合はコメントアウトを外す -->
+<!--
+    <gen-names
+      classpathdir="${classpathdir}"
+      rootpackagename="${rootpackagename}"
+      entitypackagename="${entitypackagename}"
+      javafiledestdir="${javafiledestdir}"
+      javafileencoding="${javafileencoding}"
+      env="${env}"
+      jdbcmanagername="${jdbcmanagername}"
+      classpathref="classpath">
+        <jvmarg value="${vmarg.encoding}"/>
+    </gen-names>
+-->
+
+<!-- サービスクラスをエンティティ作成時に作成するときは gen-serviceタスクのコメントアウトを外す -->
+<!--
+    <gen-service
+      classpathdir="${classpathdir}"
+      rootpackagename="${rootpackagename}"
+      entitypackagename="${entitypackagename}"
+      javafiledestdir="${javafiledestdir}"
+      javafileencoding="${javafileencoding}"
+      env="${env}"
+      jdbcmanagername="${jdbcmanagername}"
+      classpathref="classpath">
+        <jvmarg value="${vmarg.encoding}"/>
+    </gen-service>
+-->
+    <!-- セキュリティの設定によっては以下の refresh タスクに時間がかかる場合があります．
+      その場合は refresh タスクを削除してください．-->
+    <refresh projectName="SaigaiTask2"/>
+  </target>
+
+  <target name="gen-entity">
+    <gen-entity
+      rootpackagename="${rootpackagename}"
+      entitypackagename="${entitypackagename}"
+      javafiledestdir="${javafiledestdir}"
+      javafileencoding="${javafileencoding}"
+      env="${env}"
+      jdbcmanagername="${jdbcmanagername}"
+      classpathref="classpath"
+      useAccessor="${useAccessor}"
+      applyDbCommentToJava="${applyDbCommentToJava}"
+      schemaName="public"
+      showTableName="true">
+        <jvmarg value="${vmarg.encoding}"/>
+    </gen-entity>
+    <javac
+      srcdir="${javafiledestdir}"
+      destdir="${classpathdir}"
+      encoding="${javafileencoding}"
+      fork="true"
+      debug="on"
+      classpathref="classpath">
+      <include name="${entityfilepattern}"/>
+    </javac>
+
+<!-- エンティティの名前クラスを作成する場合はコメントアウトを外す -->
+    <gen-names
+      classpathdir="${classpathdir}"
+      rootpackagename="${rootpackagename}"
+      entitypackagename="${entitypackagename}"
+      javafiledestdir="${javafiledestdir}"
+      javafileencoding="${javafileencoding}"
+      env="${env}"
+      jdbcmanagername="${jdbcmanagername}"
+      classpathref="classpath">
+        <jvmarg value="${vmarg.encoding}"/>
+    </gen-names>
+
+<!-- SqlFilesクラスは使ってないので gen-sqlfileconstantsはコメントアウト -->
+<!--
+    <gen-sqlfileconstants
+      classpathDir="${classpathdir}"
+      rootpackagename="${rootpackagename}"
+      javafiledestdir="${javafiledestdir}"
+      javafileencoding="${javafileencoding}"
+      env="${env}"
+      jdbcmanagername="${jdbcmanagername}"
+      classpathref="classpath">
+        <sqlfileset dir="${classpathdir}">
+          <include name="${sqlfilepattern}" />
+        </sqlfileset>
+        <jvmarg value="${vmarg.encoding}"/>
+    </gen-sqlfileconstants>
+-->
+
+<!-- サービスクラスをエンティティ作成時に作成するときは gen-serviceタスクのコメントアウトを外す -->
+    <gen-service
+      classpathdir="${classpathdir}"
+      rootpackagename="${rootpackagename}"
+      entitypackagename="${entitypackagename}"
+      javafiledestdir="${javafiledestdir}"
+      javafileencoding="${javafileencoding}"
+      env="${env}"
+      jdbcmanagername="${jdbcmanagername}"
+      classpathref="classpath">
+        <jvmarg value="${vmarg.encoding}"/>
+    </gen-service>
+
+<!-- src/testは使ってないため以下のタスクは必要ない -->
+<!--
+    <gen-entitytest
+      classpathdir="${classpathdir}"
+      rootpackagename="${rootpackagename}"
+      entitypackagename="${entitypackagename}"
+      javafiledestdir="${testjavafiledestdir}"
+      javafileencoding="${javafileencoding}"
+      uses2junit4="${uses2junit4}"
+      env="${env}"
+      jdbcmanagername="${jdbcmanagername}"
+      classpathref="classpath">
+        <jvmarg value="${vmarg.encoding}"/>
+    </gen-entitytest>
+    <gen-servicetest
+      classpathdir="${classpathdir}"
+      rootpackagename="${rootpackagename}"
+      javafiledestdir="${testjavafiledestdir}"
+      javafileencoding="${javafileencoding}"
+      uses2junit4="${uses2junit4}"
+      env="${env}"
+      jdbcmanagername="${jdbcmanagername}"
+      classpathref="classpath">
+        <jvmarg value="${vmarg.encoding}"/>
+    </gen-servicetest>
+    <gen-sqlfiletest
+      classpathdir="${classpathdir}"
+      rootpackagename="${rootpackagename}"
+      subpackagename="${entitypackagename}"
+      javafiledestdir="${testjavafiledestdir}"
+      javafileencoding="${javafileencoding}"
+      uses2junit4="${uses2junit4}"
+      env="${env}"
+      jdbcmanagername="${jdbcmanagername}"
+      classpathref="classpath">
+        <sqlfileset dir="${classpathdir}">
+          <include name="${sqlfilepattern}" />
+        </sqlfileset>
+        <jvmarg value="${vmarg.encoding}"/>
+    </gen-sqlfiletest>
+-->
+    <!-- セキュリティの設定によっては以下の refresh タスクに時間がかかる場合があります．
+      その場合は refresh タスクを削除してください．-->
+    <refresh projectName="SaigaiTask2"/>
+  </target>
+
+  <target name="gen-names">
+    <gen-names
+      classpathdir="${classpathdir}"
+      rootpackagename="${rootpackagename}"
+      entitypackagename="${entitypackagename}"
+      javafiledestdir="${javafiledestdir}"
+      javafileencoding="${javafileencoding}"
+      env="${env}"
+      jdbcmanagername="${jdbcmanagername}"
+      classpathref="classpath"
+      entityClassNamePattern=".*">
+        <jvmarg value="${vmarg.encoding}"/>
+    </gen-names>
+    <!-- セキュリティの設定によっては以下の refresh タスクに時間がかかる場合があります．
+      その場合は refresh タスクを削除してください．-->
+    <refresh projectName="SaigaiTask2"/>
+  </target>
+
+  <target name="gen-single-names" description="entity.dbに作成済みのエンティティをentityClassNamePatternプロパティで指定してNamesクラスを作成します。">
+    <gen-names
+      classpathdir="${classpathdir}"
+      rootpackagename="${rootpackagename}"
+      entitypackagename="${entitypackagename}.db"
+      namesPackageName="${entitypackagename}.names"
+      javafiledestdir="${javafiledestdir}"
+      javafileencoding="${javafileencoding}"
+      env="${env}"
+      jdbcmanagername="${jdbcmanagername}"
+      classpathref="classpath"
+      entityClassNamePattern="${entityClassNamePattern}"
+      generateNamesAggregateClass="${generateNamesAggregateClass}">
+        <jvmarg value="${vmarg.encoding}"/>
+    </gen-names>
+    <gen-service
+      classpathdir="${classpathdir}"
+      rootpackagename="${rootpackagename}"
+      entitypackagename="${entitypackagename}.db"
+      namesPackageName="${entitypackagename}.names"
+      servicePackageName="service.db"
+      javafiledestdir="${javafiledestdir}"
+      javafileencoding="${javafileencoding}"
+      env="${env}"
+      jdbcmanagername="${jdbcmanagername}"
+      entityClassNamePattern="${entityClassNamePattern}"
+      classpathref="classpath">
+        <jvmarg value="${vmarg.encoding}"/>
+    </gen-service>
+    <!-- セキュリティの設定によっては以下の refresh タスクに時間がかかる場合があります．
+      その場合は refresh タスクを削除してください．-->
+    <refresh projectName="SaigaiTask2"/>
+  </target>
+
+  <target name="gen-ddl">
+    <gen-ddl
+      classpathdir="${classpathdir}"
+      rootpackagename="${rootpackagename}"
+      entitypackagename="${entitypackagename}"
+      env="${env}"
+      jdbcmanagername="${jdbcmanagername}"
+      classpathref="classpath">
+        <jvmarg value="${vmarg.encoding}"/>
+    </gen-ddl>
+    <gen-names
+      classpathdir="${classpathdir}"
+      rootpackagename="${rootpackagename}"
+      entitypackagename="${entitypackagename}"
+      javafiledestdir="${javafiledestdir}"
+      javafileencoding="${javafileencoding}"
+      env="${env}"
+      jdbcmanagername="${jdbcmanagername}"
+      classpathref="classpath">
+        <jvmarg value="${vmarg.encoding}"/>
+    </gen-names>
+    <gen-sqlfileconstants
+      classpathDir="${classpathdir}"
+      rootpackagename="${rootpackagename}"
+      javafiledestdir="${javafiledestdir}"
+      javafileencoding="${javafileencoding}"
+      env="${env}"
+      jdbcmanagername="${jdbcmanagername}"
+      classpathref="classpath">
+        <sqlfileset dir="${classpathdir}">
+          <include name="${sqlfilepattern}" />
+        </sqlfileset>
+        <jvmarg value="${vmarg.encoding}"/>
+    </gen-sqlfileconstants>
+    <gen-service
+      classpathdir="${classpathdir}"
+      rootpackagename="${rootpackagename}"
+      entitypackagename="${entitypackagename}"
+      javafiledestdir="${javafiledestdir}"
+      javafileencoding="${javafileencoding}"
+      env="${env}"
+      jdbcmanagername="${jdbcmanagername}"
+      classpathref="classpath">
+        <jvmarg value="${vmarg.encoding}"/>
+    </gen-service>
+    <gen-entitytest
+      classpathdir="${classpathdir}"
+      rootpackagename="${rootpackagename}"
+      entitypackagename="${entitypackagename}"
+      javafiledestdir="${testjavafiledestdir}"
+      javafileencoding="${javafileencoding}"
+      uses2junit4="${uses2junit4}"
+      env="${env}"
+      jdbcmanagername="${jdbcmanagername}"
+      classpathref="classpath">
+        <jvmarg value="${vmarg.encoding}"/>
+    </gen-entitytest>
+    <gen-servicetest
+      classpathdir="${classpathdir}"
+      rootpackagename="${rootpackagename}"
+      javafiledestdir="${testjavafiledestdir}"
+      javafileencoding="${javafileencoding}"
+      uses2junit4="${uses2junit4}"
+      env="${env}"
+      jdbcmanagername="${jdbcmanagername}"
+      classpathref="classpath">
+        <jvmarg value="${vmarg.encoding}"/>
+    </gen-servicetest>
+    <gen-sqlfiletest
+      classpathdir="${classpathdir}"
+      rootpackagename="${rootpackagename}"
+      subpackagename="${entitypackagename}"
+      javafiledestdir="${testjavafiledestdir}"
+      javafileencoding="${javafileencoding}"
+      uses2junit4="${uses2junit4}"
+      env="${env}"
+      jdbcmanagername="${jdbcmanagername}"
+      classpathref="classpath">
+        <sqlfileset dir="${classpathdir}">
+          <include name="${sqlfilepattern}" />
+        </sqlfileset>
+        <jvmarg value="${vmarg.encoding}"/>
+    </gen-sqlfiletest>
+    <!-- セキュリティの設定によっては以下の refresh タスクに時間がかかる場合があります．
+      その場合は refresh タスクを削除してください．-->
+    <refresh projectName="SaigaiTask2"/>
+  </target>
+
+  <target name="migrate">
+    <migrate
+      classpathdir="${classpathdir}"
+      rootpackagename="${rootpackagename}"
+      entitypackagename="${entitypackagename}"
+      applyenvtoversion="${applyenvtoversion}"
+      version="${version}"
+      env="${env}"
+      jdbcmanagername="${jdbcmanagername}"
+      classpathref="classpath">
+        <jvmarg value="${vmarg.encoding}"/>
+    </migrate>
+    <!-- セキュリティの設定によっては以下の refresh タスクに時間がかかる場合があります．
+      その場合は refresh タスクを削除してください．-->
+    <refresh projectName="SaigaiTask2"/>
+  </target>
+
+  <target name="rollback">
+    <migrate
+      classpathdir="${classpathdir}"
+      rootpackagename="${rootpackagename}"
+      entitypackagename="${entitypackagename}"
+      applyenvtoversion="${applyenvtoversion}"
+      version="previous"
+      env="${env}"
+      jdbcmanagername="${jdbcmanagername}"
+      classpathref="classpath">
+        <jvmarg value="${vmarg.encoding}"/>
+    </migrate>
+    <!-- セキュリティの設定によっては以下の refresh タスクに時間がかかる場合があります．
+      その場合は refresh タスクを削除してください．-->
+    <refresh projectName="SaigaiTask2"/>
+  </target>
+
+  <target name="dump">
+    <dump-data
+      classpathdir="${classpathdir}"
+      rootpackagename="${rootpackagename}"
+      applyenvtoversion="${applyenvtoversion}"
+      entitypackagename="${entitypackagename}"
+      env="${env}"
+      jdbcmanagername="${jdbcmanagername}"
+      classpathref="classpath">
+        <jvmarg value="${vmarg.encoding}"/>
+    </dump-data>
+    <!-- セキュリティの設定によっては以下の refresh タスクに時間がかかる場合があります．
+      その場合は refresh タスクを削除してください．-->
+    <refresh projectName="SaigaiTask2"/>
+  </target>
+
+</project>

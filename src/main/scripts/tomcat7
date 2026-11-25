@@ -1,0 +1,75 @@
+#!/bin/bash
+#
+# Startup script for the tomcat
+#
+# chkconfig: 345 80 15
+# description: Tomcat is a Servlet+JSP Engine.
+
+# Source function library.
+. /etc/rc.d/init.d/functions
+
+# Source networking configuration.
+. /etc/sysconfig/network
+
+GC_OPTS="-Xloggc:${CATALINA_HOME}/logs/gc.`date '+%Y%m%d-%H%M%S'`.out -XX:+PrintGCDateStamps -XX:+PrintGCDetails -XX:+HeapDumpOnOutOfMemoryError"
+
+export JAVA_HOME=/usr/java/default
+export CATALINA_HOME=/usr/local/apache-tomcat-7
+export CATALINA_OPTS="-Djava.endorsed.dirs=${CATALINA_HOME}/endorsed -Djava.security.egd=file:/dev/./urandom ${JMX_OPTS}"
+export JAVA_OPTS="-server -Xms2048m -Xmx2048m -XX:NewSize=512m -XX:MaxNewSize=512m -XX:SurvivorRatio=2 -XX:PermSize=256m -XX:MaxPermSize=256m -XX:+UseParNewGC ${GC_OPTS}"
+export CATALINA_PID="/var/run/tomcat7"
+TOMCAT_USER=
+TOMCAT_LANG=ja_JP.UTF-8
+
+start(){
+    if [ ! -f /var/lock/subsys/tomcat ]; then
+        echo "Starting tomcat"
+        if [ -z "$TOMCAT_USER" ]; then
+            LANG=${TOMCAT_LANG} "$CATALINA_HOME/bin/startup.sh"
+        else
+            env - JAVA_HOME="$JAVA_HOME" CATALINA_HOME="$CATALINA_HOME" CATALINA_OPTS="$CATALINA_OPTS" JAVA_OPTS="$JAVA_OPTS" \
+              LANG=${TOMCAT_LANG} \
+              /bin/su -s /bin/sh "$TOMCAT_USER" -c "$CATALINA_HOME/bin/startup.sh"
+        fi
+        touch /var/lock/subsys/tomcat
+    else
+        echo "tomcat already running"
+    fi
+}
+
+stop(){
+    if [ -f /var/lock/subsys/tomcat ]; then
+        echo "Shutting down tomcat"
+        if [ -z "$TOMCAT_USER" ]; then
+            LANG=${TOMCAT_LANG} "$CATALINA_HOME/bin/shutdown.sh"
+        else
+            env - JAVA_HOME="$JAVA_HOME" CATALINA_HOME="$CATALINA_HOME" CATALINA_OPTS="$CATALINA_OPTS" JAVA_OPTS="$JAVA_OPTS" \
+              LANG=${TOMCAT_LANG} \
+              /bin/su -s /bin/sh "$TOMCAT_USER" -c "$CATALINA_HOME/bin/shutdown.sh"
+        fi
+#        until [ -z $(/sbin/pidof java) ]; do :; done
+        rm -f /var/lock/subsys/tomcat
+    else
+        echo "tomcat not running"
+    fi
+}
+
+case "$1" in
+    start)
+        start
+        ;;
+    stop)
+        stop
+        ;;
+    restart)
+        stop
+        start
+        ;;
+    status)
+        "$CATALINA_HOME/bin/catalina.sh" version
+        ;;
+    *)
+        echo "Usage: $0 {start|stop|restart|status}"
+esac
+
+exit 0

@@ -1,0 +1,39 @@
+/* Copyright (c) 2013 National Research Institute for Earth Science and
+ * Disaster Prevention (NIED).
+ * This code is licensed under the GPL version 3 license, available at the root
+ * application directory.
+ */
+
+/*
+ * Print layout Theme
+ *
+ * Created for "list" page.
+ */
+@media print {
+	/** Universal Reset
+	-----------------------------------------*/
+	/* Print CSS backgrounds in Google Chrome(17 or higher) & Safari webkit */
+	/*
+	-webkit-print-color-adjust: exact;
+	*/
+
+
+	/** jquery.layout
+	-----------------------------------------*/
+	html, body {
+		/* NEUTRALIZE 'layout container' styles */
+		overflow:	visible 	!important;
+		width:	100%		!important;
+		height:	100%		!important;
+		position:	static	!important;
+		background-color: #FFFFFF	!important;
+	}
+
+	div[id*="inputform"] {
+		display:none;	!important;
+	}
+
+	div[id*=treepanel] {
+		display:none;	!important;
+	}
+}
