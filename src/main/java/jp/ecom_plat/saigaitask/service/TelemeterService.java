@@ -75,6 +75,7 @@ import jp.ecom_plat.saigaitask.service.db.TelemeterofficeInfoService;
 import jp.ecom_plat.saigaitask.service.db.TelemeterpointInfoService;
 import jp.ecom_plat.saigaitask.service.db.TelemeterserverInfoService;
 import jp.ecom_plat.saigaitask.util.BasicAuthenticator;
+import jp.ecom_plat.saigaitask.util.SecureXml;
 
 /**
  * テレメータの値を取得するサービスクラス
@@ -288,8 +289,8 @@ public class TelemeterService {
 	protected void receiveData(TelemeterserverInfo server, TelemeterofficeInfo office, String type, String fname, URLConnection urlconn) {
 		MapDB mapDB = MapDB.getMapDB();
 		try {
-			DocumentBuilderFactory fact = DocumentBuilderFactory.newInstance();
-			DocumentBuilder builder = fact.newDocumentBuilder();
+			DocumentBuilderFactory fact = SecureXml.newDocumentBuilderFactory();
+			DocumentBuilder builder = SecureXml.setNoExternalEntityResolver(fact.newDocumentBuilder());
 			Document doc = builder.parse(urlconn.getInputStream());
 			ObservPointParser parser = new ObservPointParser(doc);
 			parser.parse();

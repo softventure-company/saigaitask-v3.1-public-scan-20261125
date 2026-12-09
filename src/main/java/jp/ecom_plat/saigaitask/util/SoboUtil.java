@@ -25,7 +25,7 @@ public class SoboUtil {
 	 * @throws IOException
 	 */
 	public static AtomFeed parseAtom(InputStream is, Long atomId) throws JDOMException, IOException {
-		SAXBuilder saxBuilder = new SAXBuilder();
+		SAXBuilder saxBuilder = SecureXml.newSAXBuilder();
 	 	Document doc = saxBuilder.build(is);
 	 	Element feed = doc.getRootElement();
 		AtomFeed atomFeed = new AtomFeed();

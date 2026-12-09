@@ -39,6 +39,7 @@ import org.jdom2.output.Format;
 import org.jdom2.output.XMLOutputter;
 import org.jdom2.xpath.XPathExpression;
 
+import jp.ecom_plat.saigaitask.util.SecureXml;
 import jp.ecom_plat.saigaitask.util.StringUtil;
 import jp.ecom_plat.saigaitask.util.TimeUtil;
 import net.sf.json.JSONArray;
@@ -261,7 +262,7 @@ public class XmlFileTAllBase extends XmlFileBase{
 		String strXsltTemplFile = this.getXmlXsltFilePath(this.iFileType);
 		XmlFileEditHelper.outputLog("fileToJsonData-------------------2");
 
-		SAXBuilder builder = new SAXBuilder();
+		SAXBuilder builder = SecureXml.newSAXBuilder();
 		docXml = builder.build(new File(xmlFile));
 		Document docXslt = builder.build(new File(strXsltTemplFile));
 
@@ -815,13 +816,13 @@ public class XmlFileTAllBase extends XmlFileBase{
 		File dest2 = new File(dest);
 		File xslt2 = new File (xslt);
 
-		Source srcSource = new StreamSource(src2);
+		Source srcSource = SecureXml.newSAXSource(src2);
 		Result destResult = new StreamResult(dest2);
 		Source xsltSource = new StreamSource(xslt2);
 
 
 		try{
-			TransformerFactory factory = TransformerFactory.newInstance();
+			TransformerFactory factory = SecureXml.newTransformerFactory();
 
 		    Transformer transformer = factory.newTransformer(new
 		    		StreamSource(xsltFile));
@@ -1445,7 +1446,7 @@ public class XmlFileTAllBase extends XmlFileBase{
 	private void readXsl(File xmlFile,String xslFile) throws Exception{
 		try {
 
-			SAXBuilder sax = new SAXBuilder();
+			SAXBuilder sax = SecureXml.newSAXBuilder();
 			docXml = sax.build(xmlFile);
 
 			Document docXslt = sax.build(new File(xslFile));

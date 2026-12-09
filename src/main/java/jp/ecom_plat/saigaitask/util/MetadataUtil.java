@@ -590,7 +590,7 @@ public class MetadataUtil{
     static Element XMLToElement(String metadata){
         if(metadata != null){
             try{
-                SAXBuilder builder = new SAXBuilder();
+                SAXBuilder builder = SecureXml.newSAXBuilder();
                 builder.setIgnoringBoundaryWhitespace(true);
                 builder.setIgnoringElementContentWhitespace(true);
                 Document  doc = builder.build(new StringReader(metadata));

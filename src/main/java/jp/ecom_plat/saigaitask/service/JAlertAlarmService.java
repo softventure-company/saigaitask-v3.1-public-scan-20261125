@@ -51,6 +51,7 @@ import jp.ecom_plat.saigaitask.service.db.JalertserverInfoService;
 import jp.ecom_plat.saigaitask.service.db.JalerttriggerInfoService;
 import jp.ecom_plat.saigaitask.util.BasicAuthenticator;
 import jp.ecom_plat.saigaitask.util.Constants;
+import jp.ecom_plat.saigaitask.util.SecureXml;
 
 
 @org.springframework.stereotype.Service
@@ -222,12 +223,12 @@ public class JAlertAlarmService extends AbstractAlarmService {
 			File xsltFile = new File(fileService.getXmlRoot() + mxsltPath + xsltInfo.filepath);
 			
 			//parse準備
-			TransformerFactory trfactory = TransformerFactory.newInstance();
+			TransformerFactory trfactory = SecureXml.newTransformerFactory();
 			StringWriter swriter = new StringWriter();
 			Transformer t = trfactory.newTransformer(new StreamSource(xsltFile));
 			//parse
 			t.setParameter("code", req.meteoareaid);
-			t.transform(new StreamSource(jmaxml), new StreamResult(swriter));
+			t.transform(SecureXml.newSAXSource(jmaxml), new StreamResult(swriter));
 			//結果をStringに出力
 			String parseStr = swriter.toString();
 			System.out.println(parseStr);
@@ -299,9 +300,9 @@ public class JAlertAlarmService extends AbstractAlarmService {
 	
 	public static void parseXML(File xslt, File xml, StringWriter swriter){
 		try {
-			TransformerFactory trfactory = TransformerFactory.newInstance();
+			TransformerFactory trfactory = SecureXml.newTransformerFactory();
 			Transformer t = trfactory.newTransformer(new StreamSource(xslt));
-			t.transform(new StreamSource(xml), new StreamResult(swriter));
+			t.transform(SecureXml.newSAXSource(xml), new StreamResult(swriter));
 		} catch(Exception e) {
 			e.printStackTrace();
 		}

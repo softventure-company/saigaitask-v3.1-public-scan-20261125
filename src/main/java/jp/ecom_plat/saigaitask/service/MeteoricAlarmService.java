@@ -47,6 +47,7 @@ import jp.ecom_plat.saigaitask.service.db.MeteoDataService;
 import jp.ecom_plat.saigaitask.service.db.MeteorequestInfoService;
 import jp.ecom_plat.saigaitask.service.db.MeteotriggerInfoService;
 import jp.ecom_plat.saigaitask.util.FileUtil;
+import jp.ecom_plat.saigaitask.util.SecureXml;
 
 /**
  * 気象情報を取得してアラームを出すサービス
@@ -222,12 +223,12 @@ public class MeteoricAlarmService extends AbstractAlarmService {
 			MeteoxsltInfo xsltInfo = meteoxsltInfoService.findByLocalgovinfoidOrZeroAndMeteotypeid(req.localgovinfoid, req.meteotypeid);
 			File xsltFile = new File(fileService.getXmlRoot() + mxsltPath + xsltInfo.filepath);
 			//parse準備
-			TransformerFactory trfactory = TransformerFactory.newInstance();
+			TransformerFactory trfactory = SecureXml.newTransformerFactory();
 			StringWriter swriter = new StringWriter();
 			Transformer t = trfactory.newTransformer(new StreamSource(xsltFile));
 			//parse
 			t.setParameter("code", req.meteoareaid);
-			t.transform(new StreamSource(jmaxml), new StreamResult(swriter));
+			t.transform(SecureXml.newSAXSource(jmaxml), new StreamResult(swriter));
 			//結果をStringに出力
 			String parseStr = swriter.toString();
 			String[] datas = parseStr.split("\\\\n");

@@ -48,6 +48,7 @@ import jp.ecom_plat.saigaitask.dto.LoginDataDto;
 import jp.ecom_plat.saigaitask.dto.PageDto;
 import jp.ecom_plat.saigaitask.util.Config;
 import jp.ecom_plat.saigaitask.util.SaigaiTaskDBLang;
+import jp.ecom_plat.saigaitask.util.SecureXml;
 import jp.ecom_plat.saigaitask.util.TimeUtil;
 
 /**
@@ -165,7 +166,7 @@ public class WFSService {
 					is = conn.getInputStream();
 
 					// 結果の XML を解析する
-					SAXBuilder builder = new SAXBuilder();
+					SAXBuilder builder = SecureXml.newSAXBuilder();
 					builder.setFeature("http://apache.org/xml/features/allow-java-encodings", true);
 					Document jdoc = builder.build(is);
 					root = jdoc.getRootElement().detach();
@@ -459,7 +460,7 @@ public class WFSService {
 			is2 = conn2.getInputStream();
 
 			// 結果の XML を解析する
-	    	SAXBuilder builder = new SAXBuilder();
+	    	SAXBuilder builder = SecureXml.newSAXBuilder();
 			builder.setFeature("http://apache.org/xml/features/allow-java-encodings", true);
 			Document jdoc = builder.build(is2);
 			root2 = jdoc.getRootElement().detach();
@@ -532,7 +533,7 @@ public class WFSService {
 			is = conn.getInputStream();
 
 			// 結果の XML を解析する
-	    	SAXBuilder builder = new SAXBuilder();
+	    	SAXBuilder builder = SecureXml.newSAXBuilder();
 			builder.setFeature("http://apache.org/xml/features/allow-java-encodings", true);
 			Document jdoc = builder.build(is);
 			root = jdoc.getRootElement().detach();

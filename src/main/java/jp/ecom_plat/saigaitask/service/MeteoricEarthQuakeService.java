@@ -30,7 +30,6 @@ import org.jdom2.Element;
 import org.jdom2.JDOMException;
 import org.jdom2.Namespace;
 import org.jdom2.filter.Filters;
-import org.jdom2.input.SAXBuilder;
 import org.jdom2.xpath.XPathExpression;
 import org.jdom2.xpath.XPathFactory;
 import org.seasar.framework.util.StringUtil;
@@ -74,6 +73,7 @@ import jp.ecom_plat.saigaitask.service.db.TrackmapInfoService;
 import jp.ecom_plat.saigaitask.service.db.TracktableInfoService;
 import jp.ecom_plat.saigaitask.service.ecommap.LayerService;
 import jp.ecom_plat.saigaitask.service.ecommap.MapService;
+import jp.ecom_plat.saigaitask.util.SecureXml;
 import jp.ecom_plat.saigaitask.util.TimeUtil;
 
 
@@ -976,7 +976,7 @@ public class MeteoricEarthQuakeService extends BaseService{
 
 		try {
 			// ファイルの読み込み
-			Document doc = new SAXBuilder().build( fileXml );
+			Document doc = SecureXml.newSAXBuilder().build( fileXml );
 			Element elRoot = doc.getRootElement();
 
 			//空間名リスト作成

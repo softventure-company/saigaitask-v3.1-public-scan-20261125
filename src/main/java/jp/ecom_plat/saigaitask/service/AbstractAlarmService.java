@@ -82,6 +82,7 @@ import jp.ecom_plat.saigaitask.service.db.TwitterInfoService;
 import jp.ecom_plat.saigaitask.service.publiccommons.PublicCommonsService;
 import jp.ecom_plat.saigaitask.util.Constants;
 import jp.ecom_plat.saigaitask.util.SaigaiTaskDBLang;
+import jp.ecom_plat.saigaitask.util.SecureXml;
 import jp.ecom_plat.saigaitask.util.TimeUtil;
 import twitter4j.TwitterException;
  
@@ -527,11 +528,11 @@ public abstract class AbstractAlarmService {
 	{
 		File xsltFile = new File(fileService.getXmlRoot() + xsltFileName);
 		//parse準備
-		TransformerFactory trfactory = TransformerFactory.newInstance();
+		TransformerFactory trfactory = SecureXml.newTransformerFactory();
 		StringWriter swriter = new StringWriter();
 		Transformer t = trfactory.newTransformer(new StreamSource(xsltFile));
 		//parse
-		t.transform(new StreamSource(jmaxml), new StreamResult(swriter));
+		t.transform(SecureXml.newSAXSource(jmaxml), new StreamResult(swriter));
 		String[] lines = swriter.toString().split("\\\\n");
  
 		return lines;
