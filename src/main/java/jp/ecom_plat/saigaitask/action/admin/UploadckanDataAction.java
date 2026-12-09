@@ -72,6 +72,7 @@ import jp.ecom_plat.saigaitask.service.db.TracktableInfoService;
 import jp.ecom_plat.saigaitask.util.CKANUtil;
 import jp.ecom_plat.saigaitask.util.Config;
 import jp.ecom_plat.saigaitask.util.SpringContext;
+import jp.ecom_plat.saigaitask.util.RequestParamUtil;
 
 /**
  * クリアリングハウスにメタデータを登録するアクション
@@ -656,7 +657,7 @@ public class UploadckanDataAction extends AbstractAdminAction<LocalgovInfo> {
 		String[] exTemp = null;
 
 		if ("GEOTIFF".equals(request.getParameter("mapId"))) {
-			geotifflayerInfoId = Long.valueOf(request.getParameter("id"));
+			geotifflayerInfoId = RequestParamUtil.getId(request, "id");
 			geotifflayerInfo = geotifflayerInfoService.findById(geotifflayerInfoId);
 			xyz = geotiffService.getXYZUrl(geotifflayerInfoId);
 			exTemp = new String[] { null, null };
@@ -664,7 +665,7 @@ public class UploadckanDataAction extends AbstractAdminAction<LocalgovInfo> {
 
 		else {
 			// マップIDをパラメータから取得
-			mapId = Long.valueOf(request.getParameter("mapId"));
+			mapId = RequestParamUtil.getId(request, "mapId");
 			MapInfo mapInfo = mapDB.getMapInfo(mapId);
 	
 			cid = mapInfo.communityId;
@@ -677,7 +678,7 @@ public class UploadckanDataAction extends AbstractAdminAction<LocalgovInfo> {
 
 			// 訓練モード
 			if (isTraining) {
-				long tablemasterInfoId = Long.valueOf(request.getParameter("id"));
+				long tablemasterInfoId = RequestParamUtil.getId(request, "id");
 				tablemasterInfo = tablemasterInfoService.findById(tablemasterInfoId);
 				MapmasterInfo mapmasterInfo = mapmasterInfoService.findById(tablemasterInfo.mapmasterinfoid);
 				mapId = mapmasterInfo.trainingmapid;

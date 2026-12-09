@@ -86,6 +86,7 @@ import jp.ecom_plat.saigaitask.util.Constants;
 import jp.ecom_plat.saigaitask.util.FileUtil;
 import jp.ecom_plat.saigaitask.util.StringUtil;
 import jp.ecom_plat.saigaitask.util.TimeUtil;
+import jp.ecom_plat.saigaitask.util.RequestParamUtil;
 
 /**
  * パラメータに応じてフォワード先を振り分けるアクションクラスです.
@@ -756,9 +757,10 @@ public class IndexAction extends AbstractPageAction {
 			session.setAttribute("JSONIMPORT_ERROR", error);
 		else if ("geojsonimport".equals(name)) {
 			session.setAttribute("GEOJSONIMPORT_ERROR", error);
-			Long infoid = Long.valueOf(request.getParameter("infoid"));
-			Integer flag = Integer.valueOf(request.getParameter("flag"));
+			// flag=1 のときだけ取込情報を削除する(flag がないときは削除しない)。
+			int flag = RequestParamUtil.getInt(request, "flag", 0, Integer.MAX_VALUE, 0);
 			if (flag == 1) {
+				long infoid = RequestParamUtil.getId(request, "infoid");
 				geojsonImportService.delete(infoid);
 			}
 		}

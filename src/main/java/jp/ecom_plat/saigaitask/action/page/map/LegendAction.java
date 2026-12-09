@@ -20,6 +20,7 @@ import jp.ecom_plat.map.db.MapLayerInfo;
 import jp.ecom_plat.saigaitask.action.AbstractAction;
 import jp.ecom_plat.saigaitask.form.page.map.WmsAuthForm;
 import jp.ecom_plat.saigaitask.util.Config;
+import jp.ecom_plat.saigaitask.util.RequestParamUtil;
 
 /**
  * eコミのLegendServletにプロキシするアクションクラスです.
@@ -51,7 +52,7 @@ public class LegendAction extends AbstractAction {
 				//<div lang="ja">凡例指定がなければ親のwmsLegendURLを取得</div>
 				//<div lang="en">If legend is not specified, get parent wmsLegendURL</div>
 				else {
-					Long mapId = Long.valueOf(request.getParameter("mid"));
+					Long mapId = RequestParamUtil.getId(request, "mid");
 					MapLayerInfo mapLayerInfo = MapLayerInfo.getSessionMapLayerInfo(request.getSession(), mapId, layerId);
 					if(mapLayerInfo!=null&&mapLayerInfo.parent!=null) {
 						LayerInfo parentLayerInfo = LayerInfo.getSessionLayerInfo(session, mapLayerInfo.parent);

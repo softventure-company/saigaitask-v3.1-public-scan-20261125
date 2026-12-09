@@ -62,6 +62,7 @@ import jp.ecom_plat.saigaitask.service.db.TrackmapInfoService;
 import jp.ecom_plat.saigaitask.util.CSWUtil;
 import jp.ecom_plat.saigaitask.util.Config;
 import jp.ecom_plat.saigaitask.util.SpringContext;
+import jp.ecom_plat.saigaitask.util.RequestParamUtil;
 import net.sf.json.JSONArray;
 import net.sf.json.JSONObject;
 
@@ -577,7 +578,7 @@ public class UploadclearinghouseDataAction extends AbstractAdminAction<LocalgovI
 
 		MapDB mapDB = MapDB.getMapDB();
 		// マップIDをパラメータから取得
-		Long mapId = Long.valueOf(request.getParameter("mapId"));
+		Long mapId = RequestParamUtil.getId(request, "mapId");
 		MapInfo mapInfo = mapDB.getMapInfo(mapId);
 
 		int cid = mapInfo.communityId;

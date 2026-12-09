@@ -37,6 +37,7 @@ import jp.ecom_plat.saigaitask.util.Config;
 import jp.ecom_plat.saigaitask.util.EnvUtil;
 import jp.ecom_plat.saigaitask.util.JqGridUtil;
 import jp.ecom_plat.saigaitask.util.StringUtil;
+import jp.ecom_plat.saigaitask.util.RequestParamUtil;
 import net.sf.json.JSONObject;
 
 @jp.ecom_plat.saigaitask.action.RequestScopeController
@@ -436,7 +437,7 @@ public class GeojsonimportInfoAction extends AbstractAdminAction<GeojsonimportIn
 		String menuinfoid = (String)request.getParameter("menuinfoid");
 		String format = (String)request.getParameter("format");
 		String layerid = (String)request.getParameter("layerid");
-		Float opacity = Float.valueOf(request.getParameter("layeropacity"));
+		Float opacity = RequestParamUtil.getFloat(request, "layeropacity", 0f, 1f);
 		//String soboatomfeedinfoidStr = request.getParameter("soboatomfeedinfoid");
 		//Long soboatomfeedinfoid = soboatomfeedinfoidStr == null ? null : Long.valueOf(soboatomfeedinfoidStr);
 		boolean raster = "SIP4D-IMAGE".equals(format.toUpperCase());

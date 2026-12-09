@@ -43,6 +43,7 @@ import jp.ecom_plat.saigaitask.service.db.MenutaskInfoService;
 import jp.ecom_plat.saigaitask.service.db.MenutasktypeInfoService;
 import jp.ecom_plat.saigaitask.service.ecommap.EcommapDataGetService;
 import jp.ecom_plat.saigaitask.util.Constants;
+import jp.ecom_plat.saigaitask.util.RequestParamUtil;
 
 
 @jp.ecom_plat.saigaitask.action.RequestScopeController
@@ -354,8 +355,8 @@ public class FilterSettingAction extends AbstractAdminAction<LocalgovInfo> {
 
 		try {
 			String keywords = (String)request.getParameter("keywords");
-			double buffer = Double.parseDouble(request.getParameter("buffer"));
-			int spatialType = Integer.parseInt(request.getParameter("spatial"));
+			double buffer = RequestParamUtil.getDouble(request, "buffer", 0, 100000);
+			int spatialType = RequestParamUtil.getInt(request, "spatial", 0, Short.MAX_VALUE);
 
 
 			MapDB mapDB = MapDB.getMapDB();
@@ -405,19 +406,19 @@ public class FilterSettingAction extends AbstractAdminAction<LocalgovInfo> {
 		JSONObject json = new JSONObject();
 		try {
 			String keywords = (String)request.getParameter("keywords");
-			double buffer = Double.parseDouble(request.getParameter("buffer"));
-			int spatialType = Integer.parseInt(request.getParameter("spatial"));
+			double buffer = RequestParamUtil.getDouble(request, "buffer", 0, 100000);
+			int spatialType = RequestParamUtil.getInt(request, "spatial", 0, Short.MAX_VALUE);
 			String strSpatialLayer = (String)request.getParameter("spatialLayer");	//JSON 形式
 
 			MapDB mapDB = MapDB.getMapDB();
 			String euser = (String)request.getParameter("user");
 			UserInfo userInfo = mapDB.getAuthIdUserInfo(euser);
 			String name = (String)request.getParameter("name");
-			long mapId = Long.parseLong(request.getParameter("mapId"));
+			long mapId = RequestParamUtil.getId(request, "mapId");
 			String layerId = (String)request.getParameter("layer");
 			LayerInfo layerInfo = mapDB.getLayerInfo(layerId);
 
-			int isNot = Integer.parseInt(request.getParameter("isnot"));
+			int isNot = RequestParamUtil.getInt(request, "isnot", 0, 1);
 
 			//キーワードをパースして検索条件文字列生成
 			StringBuilder keywordsString = new StringBuilder();
@@ -476,22 +477,22 @@ public class FilterSettingAction extends AbstractAdminAction<LocalgovInfo> {
 
 		JSONObject json = new JSONObject();
 		try {
-			long filterId = Long.parseLong(request.getParameter("filterid"));
+			long filterId = RequestParamUtil.getId(request, "filterid");
 
 			String keywords = (String)request.getParameter("keywords");
-			double buffer = Double.parseDouble(request.getParameter("buffer"));
-			int spatialType = Integer.parseInt(request.getParameter("spatial"));
+			double buffer = RequestParamUtil.getDouble(request, "buffer", 0, 100000);
+			int spatialType = RequestParamUtil.getInt(request, "spatial", 0, Short.MAX_VALUE);
 			String strSpatialLayer = (String)request.getParameter("spatialLayer");	//JSON 形式
 
 			MapDB mapDB = MapDB.getMapDB();
 			String euser = (String)request.getParameter("user");
 			UserInfo userInfo = mapDB.getAuthIdUserInfo(euser);
 			String name = (String)request.getParameter("name");
-			long mapId = Long.parseLong(request.getParameter("mapId"));
+			long mapId = RequestParamUtil.getId(request, "mapId");
 			String layerId = (String)request.getParameter("layer");
 			LayerInfo layerInfo = mapDB.getLayerInfo(layerId);
 
-			int isNot = Integer.parseInt(request.getParameter("isnot"));
+			int isNot = RequestParamUtil.getInt(request, "isnot", 0, 1);
 
 			//キーワードをパースして検索条件文字列生成
 			StringBuilder keywordsString = new StringBuilder();

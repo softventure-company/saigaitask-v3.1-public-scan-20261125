@@ -23,6 +23,7 @@ import jp.ecom_plat.saigaitask.entity.db.AdminbackupData;
 import jp.ecom_plat.saigaitask.service.db.AdminbackupDataService;
 import jp.ecom_plat.saigaitask.util.JqGridUtil;
 import jp.ecom_plat.saigaitask.util.TimeUtil;
+import jp.ecom_plat.saigaitask.util.RequestParamUtil;
 import net.sf.json.JSONArray;
 import net.sf.json.JSONObject;
 
@@ -127,7 +128,7 @@ public class AdminbackupDataAction extends AbstractAdminAction<AdminbackupData> 
 	@ResponseBody
     public String restore() throws Exception {
 		//リストア実行
-		String error = adminbackupDataService.restore(Long.parseLong(request.getParameter("id")));
+		String error = adminbackupDataService.restore(RequestParamUtil.getId(request, "id"));
 		adminbackupDataService.responseText(error);
 
 		return null;

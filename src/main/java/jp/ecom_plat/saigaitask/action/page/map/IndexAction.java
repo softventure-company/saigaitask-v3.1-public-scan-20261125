@@ -60,6 +60,7 @@ import org.springframework.web.bind.annotation.InitBinder;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.server.ResponseStatusException;
 
 import com.google.code.geocoder.Geocoder;
 import com.google.code.geocoder.GeocoderRequestBuilder;
@@ -1728,8 +1729,14 @@ public class IndexAction extends AbstractPageAction {
 		String lat = request.getParameter("lat");
 		String lon = request.getParameter("lon");
 		if (lat == null || lon == null) return null;
-		double dlon = Double.parseDouble(lon);
-		double dlat = Double.parseDouble(lat);
+		// CodeQL java/tainted-numeric-cast(#149, #150)対応:
+		// 外部入力の経緯度を検証してから使う。NaN/Infinity/範囲外の緯度は 400 を返す。
+		// 経度は地図の横方向の繰り返し表示(wrapX)で ±180 を超えて届くことがあるため、-180〜180 に正規化する。
+		double dlon = normalizeLongitude(parseCoordinate(lon));
+		double dlat = parseCoordinate(lat);
+		if (dlat < -90.0 || dlat > 90.0) {
+			throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "invalid coordinate");
+		}
 
 		//住所
 		String geocoderType = Config.getGeocoder();
@@ -1777,20 +1784,15 @@ public class IndexAction extends AbstractPageAction {
 			String xy = df.format(dlon)+","+ df.format(dlat);
 			if (!loginDataDto.getLocalgovInfo().coordinatedecimal) {//60進法で表示
 				df = new DecimalFormat("0.0");
-				int hx = (int)dlon;
-				int mx = (int)((dlon-hx)*60);
-				String sx = df.format(((dlon-hx)*60-mx)*60);
-				int hy = (int)dlat;
-				int my = (int)((dlat-hy)*60);
-				String sy = df.format(((dlat-hy)*60-my)*60);
-				xy = ""+hx+"°"+mx+"'"+sx+" "+hy+"°"+my+"'"+sy;
+				xy = toDms(dlon, df)+" "+toDms(dlat, df);
 			}
 			JSONObject jobj = pointinfoJSON(lang.__("Coordinates<!--2-->"), w, xy);
 			ary.put(jobj);
 		} catch (Exception e) {
 			logger.error(loginDataDto.logInfo(), e);
 		}
-		String wkt = "POINT("+lon+" "+lat+")";
+		// 入力文字列をそのまま連結せず、検証済みの数値から WKT を組み立てる
+		String wkt = "POINT("+BigDecimal.valueOf(dlon).toPlainString()+" "+BigDecimal.valueOf(dlat).toPlainString()+")";
 		//グリッド
 		try {
 			// 17/07/25 自衛隊は３ケタまでしか使わないので4桁を3桁に変更
@@ -1816,6 +1818,57 @@ public class IndexAction extends AbstractPageAction {
 		//}
 
 		//return null;
+	}
+
+	/**
+	 * 経度・緯度の文字列を数値に変換する.
+	 * 数値でない値、NaN、Infinity は 400(Bad Request)とする。
+	 * 例外メッセージに入力値は含めない。
+	 * @param value 経度または緯度の文字列
+	 * @return 有限の double 値
+	 */
+	static double parseCoordinate(String value) {
+		double d;
+		try {
+			d = Double.parseDouble(value);
+		} catch (NumberFormatException e) {
+			throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "invalid coordinate");
+		}
+		if (Double.isNaN(d) || Double.isInfinite(d)) {
+			throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "invalid coordinate");
+		}
+		return d;
+	}
+
+	/**
+	 * 経度を -180〜180 の範囲に正規化する.
+	 * 範囲内の値はそのまま返す。
+	 * @param lon 有限の経度
+	 * @return 正規化した経度
+	 */
+	static double normalizeLongitude(double lon) {
+		if (-180.0 <= lon && lon <= 180.0) return lon;
+		double n = ((lon + 180.0) % 360.0 + 360.0) % 360.0 - 180.0;
+		return n;
+	}
+
+	/**
+	 * 度(10進)を度分秒(60進)の文字列にする.
+	 * 正の値は従来と同じ表示になる。負の値は符号を先頭にだけ付ける(例: -139°30'0.0)。
+	 * @param deg 経度または緯度(-180〜180)
+	 * @param df 秒の書式
+	 * @return 度分秒の文字列
+	 */
+	static String toDms(double deg, DecimalFormat df) {
+		double a = Math.abs(deg);
+		// int へ縮小する前に範囲を確認する(NaN もここで弾く)
+		if (Double.isNaN(a) || a > 180.0) {
+			throw new IllegalArgumentException("coordinate out of range");
+		}
+		int d = (int) a;
+		int m = (int) ((a - d) * 60);
+		String s = df.format(((a - d) * 60 - m) * 60);
+		return (deg < 0 ? "-" : "") + d + "°" + m + "'" + s;
 	}
 
 	/**

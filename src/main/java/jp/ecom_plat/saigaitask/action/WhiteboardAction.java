@@ -21,6 +21,7 @@ import jp.ecom_plat.saigaitask.entity.db.WhiteboardData;
 import jp.ecom_plat.saigaitask.form.WhiteboardForm;
 import jp.ecom_plat.saigaitask.service.db.GroupInfoService;
 import jp.ecom_plat.saigaitask.service.db.WhiteboardDataService;
+import jp.ecom_plat.saigaitask.util.RequestParamUtil;
 
 /**
  * ホワイトボード機能アクションクラス
@@ -88,7 +89,7 @@ public class WhiteboardAction extends AbstractAction {
 		message = message.replace("\n", "");
 		message = message.replace("\r\n", "");
 		// スレッドのID
-		Long groupid = Long.parseLong(request.getParameter("groupid"));
+		Long groupid = RequestParamUtil.getId(request, "groupid");
 
 		WhiteboardData whiteboardData = new WhiteboardData();
 		whiteboardData.groupid = groupid;
