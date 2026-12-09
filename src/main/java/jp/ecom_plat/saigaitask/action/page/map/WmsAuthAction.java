@@ -64,6 +64,7 @@ import jp.ecom_plat.saigaitask.dto.FilterDto;
 import jp.ecom_plat.saigaitask.form.page.map.WmsAuthForm;
 import jp.ecom_plat.saigaitask.util.Config;
 import jp.ecom_plat.saigaitask.util.TimeUtil;
+import jp.ecom_plat.saigaitask.util.UrlSchemeValidator;
 import jp.ecom_plat.saigaitask.util.WMSUtil;
 
 /**
@@ -317,6 +318,8 @@ public class WmsAuthAction extends AbstractAction {
 		try {
 			//<div lang="ja">コネクション取得</div>
 			//<div lang="en">Get connection</div>
+			// SSRF対策: 接続前にURIスキーム(http/https)を検証する
+			UrlSchemeValidator.checkHttpUrl(url);
 			httpConnection = (HttpURLConnection) url.openConnection();
 			httpConnection.setAllowUserInteraction(false);
 			httpConnection.setDoOutput(false);

@@ -71,7 +71,9 @@ public class HttpUtil {
 			String authorization) throws Exception {
 		System.out.println("httpProxy: "+url);
 
-		HttpURLConnection http = (HttpURLConnection) new URL(url).openConnection();
+		// SSRF対策: 接続前にURIスキーム(http/https)を検証する
+		URL checkedUrl = UrlSchemeValidator.toHttpUrl(url);
+		HttpURLConnection http = (HttpURLConnection) checkedUrl.openConnection();
 
 		// HTTPリクエスト 接続準備
 		http.setRequestMethod(method);

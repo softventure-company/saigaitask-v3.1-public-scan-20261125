@@ -120,6 +120,7 @@ import jp.ecom_plat.saigaitask.util.Config;
 import jp.ecom_plat.saigaitask.util.SaigaiTaskDBLang;
 import jp.ecom_plat.saigaitask.util.SaigaiTaskLangUtils;
 import jp.ecom_plat.saigaitask.util.SpringContext;
+import jp.ecom_plat.saigaitask.util.UrlSchemeValidator;
 
 @org.springframework.stereotype.Service
 public class GeojsonImportService {
@@ -956,7 +957,8 @@ public class GeojsonImportService {
 			HttpURLConnection urlcon = null;
 			JSONObject result = new JSONObject();
 			try {
-				URL urlobj = new URL(url);
+				// SSRF対策: 接続前にURIスキーム(http/https)を検証する
+				URL urlobj = UrlSchemeValidator.toHttpUrl(url);
 				urlcon = (HttpURLConnection)urlobj.openConnection();
 				urlcon.setUseCaches(false);
 				urlcon.setDefaultUseCaches(false);
@@ -1035,6 +1037,8 @@ public class GeojsonImportService {
 			try {
 
 				// URL 解析
+				// SSRF対策: 接続前にURIスキーム(ftp/ftps)を検証する
+				UrlSchemeValidator.checkScheme(url, UrlSchemeValidator.FTP_SCHEMES);
 				URL urlObj = new URL(url.replaceAll("^ftps:", "ftp:"));
 				String ftpHost = urlObj.getHost();
 				int ftpPort = urlObj.getPort();
@@ -1168,6 +1172,8 @@ public class GeojsonImportService {
 			try {
 
 				// URL 解析
+				// SSRF対策: 接続前にURIスキーム(sftp)を検証する
+				UrlSchemeValidator.checkScheme(url, UrlSchemeValidator.SFTP_SCHEMES);
 				URL urlObj = new URL(url.replaceAll("^sftp:", "ftp:"));
 				String sftpHost = urlObj.getHost();
 				int sftpPort = urlObj.getPort();

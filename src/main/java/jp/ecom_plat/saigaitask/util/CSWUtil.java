@@ -1535,7 +1535,8 @@ public class CSWUtil {
     	LinkedHashMap<String,Object> items = new LinkedHashMap<String,Object>();	//Data for JSON
 
     	try {
-	    	URL urlobj = new URL(wmsCapsUrl);
+	    	// SSRF対策: 接続前にURIスキーム(http/https)を検証する
+	    	URL urlobj = UrlSchemeValidator.toHttpUrl(wmsCapsUrl);
 	        urlcon = (HttpURLConnection)urlobj.openConnection();
 	        urlcon.setUseCaches(false);
 	        urlcon.setDefaultUseCaches(false);
