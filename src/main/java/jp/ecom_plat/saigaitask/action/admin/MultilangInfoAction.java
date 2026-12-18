@@ -37,7 +37,7 @@ import jp.ecom_plat.saigaitask.util.EnvUtil;
 import jp.ecom_plat.saigaitask.util.JqGridUtil;
 import jp.ecom_plat.saigaitask.util.SaigaiTaskLangUtils;
 import jp.ecom_plat.saigaitask.util.StringUtil;
-import net.sf.json.JSONObject;
+import org.json.JSONObject;
 import static jp.ecom_plat.saigaitask.entity.Names.multilangInfo;
 
 /**
@@ -165,7 +165,7 @@ public class MultilangInfoAction extends AbstractAdminAction<MultilangInfo> {
 				printList.add(multiLangInfoDto);
 
 			}
-			json.put(JQG_PAGER_ROWS, jsonForCyclicalReferences(printList));   //結果一覧
+			json.put(JQG_PAGER_ROWS, StringUtil.jsonArrayForCyclicalReferences(list));   //結果一覧
 
 			//レスポンスへ出力
 			responseService.responseJson(json);
@@ -217,7 +217,7 @@ public class MultilangInfoAction extends AbstractAdminAction<MultilangInfo> {
 				}
 				//採番したキー値を返却
 				JSONObject json = new JSONObject();
-				json.put(JQG_NEW_ENTITY, StringUtil.jsonForCyclicalReferences(entity));
+				json.put(JQG_NEW_ENTITY, StringUtil.jsonObjectForCyclicalReferences(entity));
 				responseService.responseJson(json);
 			//編集
 			}else if(JQG_OPER_EDIT.equals(oper)) {
@@ -244,7 +244,7 @@ public class MultilangInfoAction extends AbstractAdminAction<MultilangInfo> {
 							updateExcludesAry = updateExcludesList.toArray(new PropertyName[updateExcludesList.size()]);
 							//更新実行
 							multilangInfoService.update(entity, updateExcludesAry);
-							json.put(JQG_EDIT_ENTITY, StringUtil.jsonForCyclicalReferences(entity));
+							json.put(JQG_EDIT_ENTITY, StringUtil.jsonObjectForCyclicalReferences(entity));
 							responseService.responseJson(json);
 						}else{
 							//変更されている場合、更新せずにリフレッシュをユーザーに促すメッセージを返却。
@@ -407,9 +407,9 @@ public class MultilangInfoAction extends AbstractAdminAction<MultilangInfo> {
 
 				//返却値セット
 				if("localgov_info".equals(tableName)){
-					json.put(JQG_SELECT_TAG, StringUtil.json(JqGridUtil.createSelectTagList(parentList, codeColumn, Names.localgovInfo().pref().toString(), Names.localgovInfo().city().toString())));   //結果一覧
+					json.put(JQG_SELECT_TAG, StringUtil.jsonArray(JqGridUtil.createSelectTagList(parentList, codeColumn, Names.localgovInfo().pref().toString(), Names.localgovInfo().city().toString())));   //結果一覧
 				}else{
-					json.put(JQG_SELECT_TAG, StringUtil.json(JqGridUtil.createSelectTagList(parentList, codeColumn, decodeColumn)));   //結果一覧
+					json.put(JQG_SELECT_TAG, StringUtil.jsonArray(JqGridUtil.createSelectTagList(parentList, codeColumn, decodeColumn)));   //結果一覧
 				}
 			}
 
@@ -455,7 +455,7 @@ public class MultilangInfoAction extends AbstractAdminAction<MultilangInfo> {
                 map.put("value", codeValue);
 	            selectTagList.add(map);
 	        }
-			json.put(JQG_SELECT_TAG, StringUtil.json(selectTagList));   //結果一覧
+			json.put(JQG_SELECT_TAG, StringUtil.jsonArray(selectTagList));   //結果一覧
 
 			//レスポンスへ出力
 			responseService.responseJson(json);

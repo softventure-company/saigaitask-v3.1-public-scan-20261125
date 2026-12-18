@@ -41,7 +41,7 @@ import jp.ecom_plat.saigaitask.util.XicsUtil;
 @org.springframework.stereotype.Service
 public class AlertMessageXicsService {
 	private static final String[] XICS_ALERTMSG_TABLE = { "xedge_alertmsg", "xedge_training_alertmsg" };
-	private Logger logger = LogManager.getLogger(DeviceLocationXicsService.class);
+	private Logger logger = LogManager.getLogger(AlertMessageXicsService.class);
 	private MapDB mapDB = MapDB.getMapDB();
 
 	private static int ALERTMAG_MIN_INTERVAL = Integer.parseInt(Config.getString("DEVICELOCATION_ALERTMAG_MIN_INTERVAL", "0"));

@@ -46,7 +46,7 @@ import jp.ecom_plat.saigaitask.service.db.NoticegroupuserInfoService;
 import jp.ecom_plat.saigaitask.service.db.UnitInfoService;
 import jp.ecom_plat.saigaitask.service.db.UserInfoService;
 import jp.ecom_plat.saigaitask.util.MailUtil;
-import net.sf.json.JSONObject;
+import org.json.JSONObject;
 
 /**
  * 職員参集のアクションクラス

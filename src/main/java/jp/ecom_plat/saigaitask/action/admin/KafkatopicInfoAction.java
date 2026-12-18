@@ -33,7 +33,7 @@ import jp.ecom_plat.saigaitask.service.db.KafkatopicInfoService;
 import jp.ecom_plat.saigaitask.util.EnvUtil;
 import jp.ecom_plat.saigaitask.util.JqGridUtil;
 import jp.ecom_plat.saigaitask.util.StringUtil;
-import net.sf.json.JSONObject;
+import org.json.JSONObject;
 
 /**
  * Kafkatopic情報のアクションクラス
@@ -117,7 +117,7 @@ public class KafkatopicInfoAction extends AbstractAdminAction<KafkatopicInfo> {
             json.put(JQG_PAGER_RECORDS, count);
             json.put(JQG_PAGER_TOTAL, totalPages);
             json.put(JQG_USERDATA, userdata);
-            json.put(JQG_PAGER_ROWS, jsonForCyclicalReferences(list));
+            json.put(JQG_PAGER_ROWS, StringUtil.jsonArrayForCyclicalReferences(list));
             responseService.responseJson(json);
 
         } catch (Exception e) {
@@ -154,7 +154,7 @@ public class KafkatopicInfoAction extends AbstractAdminAction<KafkatopicInfo> {
                 entity = Beans.createAndCopy(KafkatopicInfo.class, kafkatopicInfoForm).dateConverter(DATE_FORMAT_PATTERN).execute();
                 kafkatopicInfoService.insert(entity);
                 JSONObject json = new JSONObject();
-                json.put(JQG_NEW_ENTITY, StringUtil.jsonForCyclicalReferences(entity));
+                json.put(JQG_NEW_ENTITY, StringUtil.jsonObjectForCyclicalReferences(entity));
                 responseService.responseJson(json);
             } else if (JQG_OPER_EDIT.equals(oper)) {
                 String serializedPreEditData = (String) request.getParameter(JQG_SERIALIZED_PRE_EDIT_DATA);
@@ -170,7 +170,7 @@ public class KafkatopicInfoAction extends AbstractAdminAction<KafkatopicInfo> {
                             PropertyName<?>[] updateExcludesAry = null;
                             List<PropertyName<?>> updateExcludesList = new ArrayList<PropertyName<?>>();
                             kafkatopicInfoService.update(entity, updateExcludesAry);
-                            json.put(JQG_EDIT_ENTITY, StringUtil.jsonForCyclicalReferences(entity));
+                            json.put(JQG_EDIT_ENTITY, StringUtil.jsonObjectForCyclicalReferences(entity));
                             responseService.responseJson(json);
                         } else {
                             json.put(JQG_MESSAGE, lang.__("It may have been changed by another user.\n You need modify the data on edit form."));
@@ -264,9 +264,9 @@ public class KafkatopicInfoAction extends AbstractAdminAction<KafkatopicInfo> {
                 List<?> parentList = (ArrayList<?>) result;
 
                 if ("localgov_info".equals(tableName)) {
-                    json.put(JQG_SELECT_TAG, StringUtil.json(JqGridUtil.createSelectTagList(parentList, codeColumn, Names.localgovInfo().pref().toString(), Names.localgovInfo().city().toString())));
+                    json.put(JQG_SELECT_TAG, StringUtil.jsonArray(JqGridUtil.createSelectTagList(parentList, codeColumn, Names.localgovInfo().pref().toString(), Names.localgovInfo().city().toString())));
                 } else {
-                    json.put(JQG_SELECT_TAG, StringUtil.json(JqGridUtil.createSelectTagList(parentList, codeColumn, decodeColumn)));
+                    json.put(JQG_SELECT_TAG, StringUtil.jsonArray(JqGridUtil.createSelectTagList(parentList, codeColumn, decodeColumn)));
                 }
             }
 

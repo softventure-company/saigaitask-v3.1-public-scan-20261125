@@ -61,7 +61,7 @@ import jp.ecom_plat.saigaitask.util.Constants;
 import jp.ecom_plat.saigaitask.util.FileUtil;
 import jp.ecom_plat.saigaitask.util.SpringContext;
 import jp.ecom_plat.saigaitask.util.TimeUtil;
-import net.sf.json.JSONObject;
+import org.json.JSONObject;
 
 
 
@@ -225,7 +225,7 @@ public class ExcellistAction extends PageBaseAction {
 		String userinputs = (String)request.getParameter(Constants.EXCELLIST_USERINPUTPREFIX);
 		JSONObject userinputsJson = null;
 		if(! StringUtil.isEmpty(userinputs)){
-			userinputsJson = JSONObject.fromObject(userinputs);
+			userinputsJson = new JSONObject(userinputs);
 		}
 
 
@@ -360,7 +360,7 @@ public class ExcellistAction extends PageBaseAction {
 		String userinputs = (String)request.getParameter(Constants.EXCELLIST_USERINPUTPREFIX);
 		JSONObject userinputsJson = null;
 		if(! StringUtil.isEmpty(userinputs)){
-			userinputsJson = JSONObject.fromObject(userinputs);
+			userinputsJson = new JSONObject(userinputs);
 		}
 
 

@@ -25,12 +25,15 @@ import org.springframework.security.web.RedirectStrategy;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+
 import jp.ecom_plat.saigaitask.action.AbstractAction;
 import jp.ecom_plat.saigaitask.action.ServiceException;
 import jp.ecom_plat.saigaitask.dto.ApiDto;
-import net.sf.json.JSON;
-import net.sf.json.JSONObject;
-import net.sf.json.JsonConfig;
+
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
 
 /**
  * APIアクションの抽象クラス.
@@ -82,7 +85,10 @@ public abstract class AbstractApiAction extends AbstractAction {
 	 * @param json レスポンスとして返すJSONObject
 	 * @return 戻り先URL
 	 */
-	public String responseJSONObject(JSON json) {
+	public String responseJSONObject(JSONObject json) {
+		return responseJSONObject(json, 0);
+	}
+	public String responseJSONObject(JSONArray json) {
 		return responseJSONObject(json, 0);
 	}
 
@@ -91,7 +97,7 @@ public abstract class AbstractApiAction extends AbstractAction {
 	 * @param status HTTPステータスコード
 	 * @return 戻り先URL
 	 */
-	public String responseJSONObject(JSON json, int status) {
+	public String responseJSONObject(Object json, int status) {
 		if(0<status) response.setStatus(status);
 		try {
 			// 出力の準備
@@ -281,22 +287,34 @@ public abstract class AbstractApiAction extends AbstractAction {
 	public static JSONObject toJSONObject(Object entity) {
 		if(entity instanceof String) {
 			if(((String) entity).length()==0) return new JSONObject();
+			return new JSONObject((String) entity);
 		}
+		/*
 		JsonConfig config = new JsonConfig();
 		// publicフィールドは対象としない(getter/setterが用意されているはずなので）
 		config.setIgnorePublicFields(true);
+		*/
+		JSONObject jsonObject = new JSONObject();
 		// Columnフィールド以外は除く
-		List<String> excludes = new ArrayList<String>();
+		//List<String> excludes = new ArrayList<String>();
 		if(entity!=null) {
 			Class<?> entityClass = entity.getClass();
 			for(Field field : entityClass.getFields()) {
-				if(field.getAnnotation(Column.class)==null) {
-					excludes.add(field.getName());
+				if(field.getAnnotation(Column.class)==null)
+					//excludes.add(field.getName());
+					continue;
+				try {
+					Object value = field.get(entity);
+					if (value == null)
+						jsonObject.put(field.getName(), JSONObject.NULL);
+					else
+						jsonObject.put(field.getName(), value);
+				} catch (Exception e) {
 				}
 			}
 		}
-		config.setExcludes(excludes.toArray(new String[excludes.size()]));
-		JSONObject jsonObject = JSONObject.fromObject(entity, config);
+		//config.setExcludes(excludes.toArray(new String[excludes.size()]));
+		//JSONObject jsonObject = JSONObject.fromObject(entity, config);
 		return jsonObject;
 	}
 }

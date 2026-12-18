@@ -25,8 +25,8 @@ import jp.ecom_plat.saigaitask.service.db.MenuprocessInfoService;
 import jp.ecom_plat.saigaitask.service.db.MenutaskInfoService;
 import jp.ecom_plat.saigaitask.service.db.MenutaskmenuInfoService;
 import jp.ecom_plat.saigaitask.service.db.MobileqrcodeInfoService;
-import net.sf.json.JSONArray;
-import net.sf.json.JSONObject;
+import org.json.JSONArray;
+import org.json.JSONObject;
 
 /**
  * メニュータスク情報のAPIアクション
@@ -148,17 +148,17 @@ public class MenutaskInfosAction extends AbstractApiAction
 							jsonmenuprocessInfo.put("menuprocess_name", menuprocessInfo.name);
 							jsonmenutaskInfo.put("menutaskinfoid", menutaskInfo.id);
 							jsonmenutaskInfo.put("menutask_name", menutaskInfo.name);
-							jsonmenutaskInfos.add(jsonmenutaskInfo);
+							jsonmenutaskInfos.put(jsonmenutaskInfo);
 						}
 					}
 					jsonmenuprocessInfo.put("menutaskinfos", jsonmenutaskInfos);
-					if(!jsonmenuprocessInfo.isEmpty() && jsonmenutaskInfos.size() > 0 )
-						results.add(jsonmenuprocessInfo);
+					if(!jsonmenuprocessInfo.isEmpty() && jsonmenutaskInfos.length() > 0 )
+						results.put(jsonmenuprocessInfo);
 				}
 			}
 
 			JSONObject jsonresult = new JSONObject();
-			jsonresult.put("total", results.size());
+			jsonresult.put("total", results.length());
 			jsonresult.put("results", results);
 			responseJSONObject(jsonresult);
 		} catch (NumberFormatException e) {

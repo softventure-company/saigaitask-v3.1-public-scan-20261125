@@ -11709,7 +11709,6 @@ CREATE TABLE adminbackup_data (
 );
 
 
-ALTER TABLE public.adminbackup_data OWNER TO postgres;
 
 --
 -- Name: adminbackup_data_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
@@ -11723,7 +11722,6 @@ CREATE SEQUENCE adminbackup_data_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.adminbackup_data_id_seq OWNER TO postgres;
 
 --
 -- Name: adminbackup_data_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -11748,7 +11746,6 @@ CREATE TABLE adminmenu_info (
 );
 
 
-ALTER TABLE public.adminmenu_info OWNER TO postgres;
 
 --
 -- Name: adminmenu_info_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
@@ -11762,7 +11759,6 @@ CREATE SEQUENCE adminmenu_info_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.adminmenu_info_id_seq OWNER TO postgres;
 
 --
 -- Name: adminmenu_info_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -11783,7 +11779,6 @@ CREATE TABLE alarmdefaultgroup_info (
 );
 
 
-ALTER TABLE public.alarmdefaultgroup_info OWNER TO postgres;
 
 --
 -- Name: TABLE alarmdefaultgroup_info; Type: COMMENT; Schema: public; Owner: postgres
@@ -11832,7 +11827,6 @@ CREATE SEQUENCE alarmdefaultgroup_info_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.alarmdefaultgroup_info_id_seq OWNER TO postgres;
 
 --
 -- Name: alarmdefaultgroup_info_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -11863,7 +11857,6 @@ CREATE TABLE alarmmessage_data (
 );
 
 
-ALTER TABLE public.alarmmessage_data OWNER TO postgres;
 
 --
 -- Name: TABLE alarmmessage_data; Type: COMMENT; Schema: public; Owner: postgres
@@ -11982,7 +11975,6 @@ CREATE SEQUENCE alarmmessage_data_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.alarmmessage_data_id_seq OWNER TO postgres;
 
 --
 -- Name: alarmmessage_data_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -12010,7 +12002,6 @@ CREATE TABLE alarmmessage_info (
 );
 
 
-ALTER TABLE public.alarmmessage_info OWNER TO postgres;
 
 --
 -- Name: TABLE alarmmessage_info; Type: COMMENT; Schema: public; Owner: postgres
@@ -12108,7 +12099,6 @@ CREATE SEQUENCE alarmmessage_info_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.alarmmessage_info_id_seq OWNER TO postgres;
 
 --
 -- Name: alarmmessage_info_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -12129,7 +12119,6 @@ CREATE TABLE alarmshow_data (
 );
 
 
-ALTER TABLE public.alarmshow_data OWNER TO postgres;
 
 --
 -- Name: TABLE alarmshow_data; Type: COMMENT; Schema: public; Owner: postgres
@@ -12178,7 +12167,6 @@ CREATE SEQUENCE alarmshow_data_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.alarmshow_data_id_seq OWNER TO postgres;
 
 --
 -- Name: alarmshow_data_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -12198,7 +12186,6 @@ CREATE TABLE alarmtype_master (
 );
 
 
-ALTER TABLE public.alarmtype_master OWNER TO postgres;
 
 --
 -- Name: TABLE alarmtype_master; Type: COMMENT; Schema: public; Owner: postgres
@@ -12240,7 +12227,6 @@ CREATE SEQUENCE alarmtype_master_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.alarmtype_master_id_seq OWNER TO postgres;
 
 --
 -- Name: alarmtype_master_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -12265,7 +12251,6 @@ CREATE TABLE assemble_info (
 );
 
 
-ALTER TABLE public.assemble_info OWNER TO postgres;
 
 --
 -- Name: TABLE assemble_info; Type: COMMENT; Schema: public; Owner: postgres
@@ -12342,7 +12327,6 @@ CREATE SEQUENCE assemble_info_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.assemble_info_id_seq OWNER TO postgres;
 
 --
 -- Name: assemble_info_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -12370,7 +12354,6 @@ CREATE TABLE assemblestate_data (
 );
 
 
-ALTER TABLE public.assemblestate_data OWNER TO postgres;
 
 --
 -- Name: TABLE assemblestate_data; Type: COMMENT; Schema: public; Owner: postgres
@@ -12468,7 +12451,6 @@ CREATE SEQUENCE assemblestate_data_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.assemblestate_data_id_seq OWNER TO postgres;
 
 --
 -- Name: assemblestate_data_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -12498,7 +12480,6 @@ CREATE TABLE assemblestate_history (
 );
 
 
-ALTER TABLE public.assemblestate_history OWNER TO postgres;
 
 --
 -- Name: TABLE assemblestate_history; Type: COMMENT; Schema: public; Owner: postgres
@@ -12596,7 +12577,6 @@ CREATE SEQUENCE assemblestate_history_log_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.assemblestate_history_log_id_seq OWNER TO postgres;
 
 --
 -- Name: assemblestate_history_log_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -12618,7 +12598,6 @@ CREATE TABLE autocomplete_data (
 );
 
 
-ALTER TABLE public.autocomplete_data OWNER TO postgres;
 
 --
 -- Name: TABLE autocomplete_data; Type: COMMENT; Schema: public; Owner: postgres
@@ -12674,7 +12653,6 @@ CREATE SEQUENCE autocomplete_data_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.autocomplete_data_id_seq OWNER TO postgres;
 
 --
 -- Name: autocomplete_data_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -12697,7 +12675,6 @@ CREATE TABLE autocomplete_info (
 );
 
 
-ALTER TABLE public.autocomplete_info OWNER TO postgres;
 
 --
 -- Name: TABLE autocomplete_info; Type: COMMENT; Schema: public; Owner: postgres
@@ -12760,7 +12737,6 @@ CREATE SEQUENCE autocomplete_info_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.autocomplete_info_id_seq OWNER TO postgres;
 
 --
 -- Name: autocomplete_info_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -12783,7 +12759,6 @@ CREATE TABLE clearinghousemetadata_info (
 );
 
 
-ALTER TABLE public.clearinghousemetadata_info OWNER TO postgres;
 
 --
 -- Name: TABLE clearinghousemetadata_info; Type: COMMENT; Schema: public; Owner: postgres
@@ -12846,7 +12821,6 @@ CREATE SEQUENCE clearinghousemetadata_info_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.clearinghousemetadata_info_id_seq OWNER TO postgres;
 
 --
 -- Name: clearinghousemetadata_info_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -12869,7 +12843,6 @@ CREATE TABLE clearinghousemetadatadefault_info (
 );
 
 
-ALTER TABLE public.clearinghousemetadatadefault_info OWNER TO postgres;
 
 --
 -- Name: TABLE clearinghousemetadatadefault_info; Type: COMMENT; Schema: public; Owner: postgres
@@ -12932,7 +12905,6 @@ CREATE SEQUENCE clearinghousemetadatadefault_info_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.clearinghousemetadatadefault_info_id_seq OWNER TO postgres;
 
 --
 -- Name: clearinghousemetadatadefault_info_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -12954,7 +12926,6 @@ CREATE TABLE clearinghousesearch_info (
 );
 
 
-ALTER TABLE public.clearinghousesearch_info OWNER TO postgres;
 
 --
 -- Name: TABLE clearinghousesearch_info; Type: COMMENT; Schema: public; Owner: postgres
@@ -13010,7 +12981,6 @@ CREATE SEQUENCE clearinghousesearch_info_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.clearinghousesearch_info_id_seq OWNER TO postgres;
 
 --
 -- Name: clearinghousesearch_info_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -13035,7 +13005,6 @@ CREATE TABLE demo_info (
 );
 
 
-ALTER TABLE public.demo_info OWNER TO postgres;
 
 --
 -- Name: TABLE demo_info; Type: COMMENT; Schema: public; Owner: postgres
@@ -13112,7 +13081,6 @@ CREATE SEQUENCE demo_info_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.demo_info_id_seq OWNER TO postgres;
 
 --
 -- Name: demo_info_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -13132,7 +13100,6 @@ CREATE TABLE disaster_master (
 );
 
 
-ALTER TABLE public.disaster_master OWNER TO postgres;
 
 --
 -- Name: TABLE disaster_master; Type: COMMENT; Schema: public; Owner: postgres
@@ -13174,7 +13141,6 @@ CREATE SEQUENCE disaster_master_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.disaster_master_id_seq OWNER TO postgres;
 
 --
 -- Name: disaster_master_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -13198,7 +13164,6 @@ CREATE TABLE disasterbuild_data (
 );
 
 
-ALTER TABLE public.disasterbuild_data OWNER TO postgres;
 
 --
 -- Name: TABLE disasterbuild_data; Type: COMMENT; Schema: public; Owner: postgres
@@ -13268,7 +13233,6 @@ CREATE SEQUENCE disasterbuild_data_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.disasterbuild_data_id_seq OWNER TO postgres;
 
 --
 -- Name: disasterbuild_data_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -13294,7 +13258,6 @@ CREATE TABLE disasterbuild_history (
 );
 
 
-ALTER TABLE public.disasterbuild_history OWNER TO postgres;
 
 --
 -- Name: TABLE disasterbuild_history; Type: COMMENT; Schema: public; Owner: postgres
@@ -13364,7 +13327,6 @@ CREATE SEQUENCE disasterbuild_history_log_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.disasterbuild_history_log_id_seq OWNER TO postgres;
 
 --
 -- Name: disasterbuild_history_log_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -13389,7 +13351,6 @@ CREATE TABLE disastercasualties_data (
 );
 
 
-ALTER TABLE public.disastercasualties_data OWNER TO postgres;
 
 --
 -- Name: TABLE disastercasualties_data; Type: COMMENT; Schema: public; Owner: postgres
@@ -13466,7 +13427,6 @@ CREATE SEQUENCE disastercasualties_data_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.disastercasualties_data_id_seq OWNER TO postgres;
 
 --
 -- Name: disastercasualties_data_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -13493,7 +13453,6 @@ CREATE TABLE disastercasualties_history (
 );
 
 
-ALTER TABLE public.disastercasualties_history OWNER TO postgres;
 
 --
 -- Name: TABLE disastercasualties_history; Type: COMMENT; Schema: public; Owner: postgres
@@ -13570,7 +13529,6 @@ CREATE SEQUENCE disastercasualties_history_log_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.disastercasualties_history_log_id_seq OWNER TO postgres;
 
 --
 -- Name: disastercasualties_history_log_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -13596,7 +13554,6 @@ CREATE TABLE disasterfarm_data (
 );
 
 
-ALTER TABLE public.disasterfarm_data OWNER TO postgres;
 
 --
 -- Name: TABLE disasterfarm_data; Type: COMMENT; Schema: public; Owner: postgres
@@ -13680,7 +13637,6 @@ CREATE SEQUENCE disasterfarm_data_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.disasterfarm_data_id_seq OWNER TO postgres;
 
 --
 -- Name: disasterfarm_data_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -13708,7 +13664,6 @@ CREATE TABLE disasterfarm_history (
 );
 
 
-ALTER TABLE public.disasterfarm_history OWNER TO postgres;
 
 --
 -- Name: TABLE disasterfarm_history; Type: COMMENT; Schema: public; Owner: postgres
@@ -13792,7 +13747,6 @@ CREATE SEQUENCE disasterfarm_history_log_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.disasterfarm_history_log_id_seq OWNER TO postgres;
 
 --
 -- Name: disasterfarm_history_log_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -13817,7 +13771,6 @@ CREATE TABLE disasterfire_data (
 );
 
 
-ALTER TABLE public.disasterfire_data OWNER TO postgres;
 
 --
 -- Name: TABLE disasterfire_data; Type: COMMENT; Schema: public; Owner: postgres
@@ -13887,7 +13840,6 @@ CREATE SEQUENCE disasterfire_data_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.disasterfire_data_id_seq OWNER TO postgres;
 
 --
 -- Name: disasterfire_data_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -13914,7 +13866,6 @@ CREATE TABLE disasterfire_history (
 );
 
 
-ALTER TABLE public.disasterfire_history OWNER TO postgres;
 
 --
 -- Name: TABLE disasterfire_history; Type: COMMENT; Schema: public; Owner: postgres
@@ -13984,7 +13935,6 @@ CREATE SEQUENCE disasterfire_history_log_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.disasterfire_history_log_id_seq OWNER TO postgres;
 
 --
 -- Name: disasterfire_history_log_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -14007,7 +13957,6 @@ CREATE TABLE disasterhospital_data (
 );
 
 
-ALTER TABLE public.disasterhospital_data OWNER TO postgres;
 
 --
 -- Name: TABLE disasterhospital_data; Type: COMMENT; Schema: public; Owner: postgres
@@ -14070,7 +14019,6 @@ CREATE SEQUENCE disasterhospital_data_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.disasterhospital_data_id_seq OWNER TO postgres;
 
 --
 -- Name: disasterhospital_data_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -14095,7 +14043,6 @@ CREATE TABLE disasterhospital_history (
 );
 
 
-ALTER TABLE public.disasterhospital_history OWNER TO postgres;
 
 --
 -- Name: TABLE disasterhospital_history; Type: COMMENT; Schema: public; Owner: postgres
@@ -14158,7 +14105,6 @@ CREATE SEQUENCE disasterhospital_history_log_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.disasterhospital_history_log_id_seq OWNER TO postgres;
 
 --
 -- Name: disasterhospital_history_log_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -14184,7 +14130,6 @@ CREATE TABLE disasterhouse_data (
 );
 
 
-ALTER TABLE public.disasterhouse_data OWNER TO postgres;
 
 --
 -- Name: TABLE disasterhouse_data; Type: COMMENT; Schema: public; Owner: postgres
@@ -14268,7 +14213,6 @@ CREATE SEQUENCE disasterhouse_data_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.disasterhouse_data_id_seq OWNER TO postgres;
 
 --
 -- Name: disasterhouse_data_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -14296,7 +14240,6 @@ CREATE TABLE disasterhouse_history (
 );
 
 
-ALTER TABLE public.disasterhouse_history OWNER TO postgres;
 
 --
 -- Name: TABLE disasterhouse_history; Type: COMMENT; Schema: public; Owner: postgres
@@ -14380,7 +14323,6 @@ CREATE SEQUENCE disasterhouse_history_log_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.disasterhouse_history_log_id_seq OWNER TO postgres;
 
 --
 -- Name: disasterhouse_history_log_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -14406,7 +14348,6 @@ CREATE TABLE disasterhousehold_data (
 );
 
 
-ALTER TABLE public.disasterhousehold_data OWNER TO postgres;
 
 --
 -- Name: TABLE disasterhousehold_data; Type: COMMENT; Schema: public; Owner: postgres
@@ -14490,7 +14431,6 @@ CREATE SEQUENCE disasterhousehold_data_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.disasterhousehold_data_id_seq OWNER TO postgres;
 
 --
 -- Name: disasterhousehold_data_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -14518,7 +14458,6 @@ CREATE TABLE disasterhousehold_history (
 );
 
 
-ALTER TABLE public.disasterhousehold_history OWNER TO postgres;
 
 --
 -- Name: disasterhousehold_history_log_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
@@ -14532,7 +14471,6 @@ CREATE SEQUENCE disasterhousehold_history_log_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.disasterhousehold_history_log_id_seq OWNER TO postgres;
 
 --
 -- Name: disasterhousehold_history_log_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -14558,7 +14496,6 @@ CREATE TABLE disasterhouseregident_data (
 );
 
 
-ALTER TABLE public.disasterhouseregident_data OWNER TO postgres;
 
 --
 -- Name: TABLE disasterhouseregident_data; Type: COMMENT; Schema: public; Owner: postgres
@@ -14642,7 +14579,6 @@ CREATE SEQUENCE disasterhouseregident_data_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.disasterhouseregident_data_id_seq OWNER TO postgres;
 
 --
 -- Name: disasterhouseregident_data_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -14670,7 +14606,6 @@ CREATE TABLE disasterhouseregident_history (
 );
 
 
-ALTER TABLE public.disasterhouseregident_history OWNER TO postgres;
 
 --
 -- Name: disasterhouseregident_history_log_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
@@ -14684,7 +14619,6 @@ CREATE SEQUENCE disasterhouseregident_history_log_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.disasterhouseregident_history_log_id_seq OWNER TO postgres;
 
 --
 -- Name: disasterhouseregident_history_log_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -14709,7 +14643,6 @@ CREATE TABLE disasterlifeline_data (
 );
 
 
-ALTER TABLE public.disasterlifeline_data OWNER TO postgres;
 
 --
 -- Name: TABLE disasterlifeline_data; Type: COMMENT; Schema: public; Owner: postgres
@@ -14786,7 +14719,6 @@ CREATE SEQUENCE disasterlifeline_data_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.disasterlifeline_data_id_seq OWNER TO postgres;
 
 --
 -- Name: disasterlifeline_data_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -14813,7 +14745,6 @@ CREATE TABLE disasterlifeline_history (
 );
 
 
-ALTER TABLE public.disasterlifeline_history OWNER TO postgres;
 
 --
 -- Name: TABLE disasterlifeline_history; Type: COMMENT; Schema: public; Owner: postgres
@@ -14890,7 +14821,6 @@ CREATE SEQUENCE disasterlifeline_history_log_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.disasterlifeline_history_log_id_seq OWNER TO postgres;
 
 --
 -- Name: disasterlifeline_history_log_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -14921,7 +14851,6 @@ CREATE TABLE disasterroad_data (
 );
 
 
-ALTER TABLE public.disasterroad_data OWNER TO postgres;
 
 --
 -- Name: TABLE disasterroad_data; Type: COMMENT; Schema: public; Owner: postgres
@@ -15040,7 +14969,6 @@ CREATE SEQUENCE disasterroad_data_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.disasterroad_data_id_seq OWNER TO postgres;
 
 --
 -- Name: disasterroad_data_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -15073,7 +15001,6 @@ CREATE TABLE disasterroad_history (
 );
 
 
-ALTER TABLE public.disasterroad_history OWNER TO postgres;
 
 --
 -- Name: TABLE disasterroad_history; Type: COMMENT; Schema: public; Owner: postgres
@@ -15192,7 +15119,6 @@ CREATE SEQUENCE disasterroad_history_log_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.disasterroad_history_log_id_seq OWNER TO postgres;
 
 --
 -- Name: disasterroad_history_log_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -15215,7 +15141,6 @@ CREATE TABLE disasterschool_data (
 );
 
 
-ALTER TABLE public.disasterschool_data OWNER TO postgres;
 
 --
 -- Name: TABLE disasterschool_data; Type: COMMENT; Schema: public; Owner: postgres
@@ -15278,7 +15203,6 @@ CREATE SEQUENCE disasterschool_data_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.disasterschool_data_id_seq OWNER TO postgres;
 
 --
 -- Name: disasterschool_data_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -15303,7 +15227,6 @@ CREATE TABLE disasterschool_history (
 );
 
 
-ALTER TABLE public.disasterschool_history OWNER TO postgres;
 
 --
 -- Name: TABLE disasterschool_history; Type: COMMENT; Schema: public; Owner: postgres
@@ -15366,7 +15289,6 @@ CREATE SEQUENCE disasterschool_history_log_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.disasterschool_history_log_id_seq OWNER TO postgres;
 
 --
 -- Name: disasterschool_history_log_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -15390,7 +15312,6 @@ CREATE TABLE disasterwelfare_data (
 );
 
 
-ALTER TABLE public.disasterwelfare_data OWNER TO postgres;
 
 --
 -- Name: TABLE disasterwelfare_data; Type: COMMENT; Schema: public; Owner: postgres
@@ -15460,7 +15381,6 @@ CREATE SEQUENCE disasterwelfare_data_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.disasterwelfare_data_id_seq OWNER TO postgres;
 
 --
 -- Name: disasterwelfare_data_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -15486,7 +15406,6 @@ CREATE TABLE disasterwelfare_history (
 );
 
 
-ALTER TABLE public.disasterwelfare_history OWNER TO postgres;
 
 --
 -- Name: TABLE disasterwelfare_history; Type: COMMENT; Schema: public; Owner: postgres
@@ -15556,7 +15475,6 @@ CREATE SEQUENCE disasterwelfare_history_log_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.disasterwelfare_history_log_id_seq OWNER TO postgres;
 
 --
 -- Name: disasterwelfare_history_log_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -15581,7 +15499,6 @@ CREATE TABLE externalmapdata_info (
 );
 
 
-ALTER TABLE public.externalmapdata_info OWNER TO postgres;
 
 --
 -- Name: TABLE externalmapdata_info; Type: COMMENT; Schema: public; Owner: postgres
@@ -15658,7 +15575,6 @@ CREATE SEQUENCE externalmapdata_info_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.externalmapdata_info_id_seq OWNER TO postgres;
 
 --
 -- Name: externalmapdata_info_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -15679,7 +15595,6 @@ CREATE TABLE externaltabledata_info (
 );
 
 
-ALTER TABLE public.externaltabledata_info OWNER TO postgres;
 
 --
 -- Name: TABLE externaltabledata_info; Type: COMMENT; Schema: public; Owner: postgres
@@ -15728,7 +15643,6 @@ CREATE SEQUENCE externaltabledata_info_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.externaltabledata_info_id_seq OWNER TO postgres;
 
 --
 -- Name: externaltabledata_info_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -15749,7 +15663,6 @@ CREATE SEQUENCE f_table_name_seq
     CACHE 1;
 
 
-ALTER TABLE public.f_table_name_seq OWNER TO postgres;
 
 --
 -- Name: facebook_info; Type: TABLE; Schema: public; Owner: postgres; Tablespace:
@@ -15762,7 +15675,6 @@ CREATE TABLE facebook_info (
 );
 
 
-ALTER TABLE public.facebook_info OWNER TO postgres;
 
 --
 -- Name: facebook_info_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
@@ -15776,7 +15688,6 @@ CREATE SEQUENCE facebook_info_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.facebook_info_id_seq OWNER TO postgres;
 
 --
 -- Name: facebook_info_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -15796,7 +15707,6 @@ CREATE TABLE facebook_master (
 );
 
 
-ALTER TABLE public.facebook_master OWNER TO postgres;
 
 --
 -- Name: facebook_master_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
@@ -15810,7 +15720,6 @@ CREATE SEQUENCE facebook_master_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.facebook_master_id_seq OWNER TO postgres;
 
 --
 -- Name: facebook_master_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -15838,7 +15747,6 @@ CREATE TABLE group_info (
 );
 
 
-ALTER TABLE public.group_info OWNER TO postgres;
 
 --
 -- Name: TABLE group_info; Type: COMMENT; Schema: public; Owner: postgres
@@ -15936,7 +15844,6 @@ CREATE SEQUENCE group_info_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.group_info_id_seq OWNER TO postgres;
 
 --
 -- Name: group_info_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -15960,7 +15867,6 @@ CREATE TABLE headoffice_data (
 );
 
 
-ALTER TABLE public.headoffice_data OWNER TO postgres;
 
 --
 -- Name: TABLE headoffice_data; Type: COMMENT; Schema: public; Owner: postgres
@@ -16030,7 +15936,6 @@ CREATE SEQUENCE headoffice_data_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.headoffice_data_id_seq OWNER TO postgres;
 
 --
 -- Name: headoffice_data_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -16056,7 +15961,6 @@ CREATE TABLE headoffice_history (
 );
 
 
-ALTER TABLE public.headoffice_history OWNER TO postgres;
 
 --
 -- Name: TABLE headoffice_history; Type: COMMENT; Schema: public; Owner: postgres
@@ -16126,7 +16030,6 @@ CREATE SEQUENCE headoffice_history_log_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.headoffice_history_log_id_seq OWNER TO postgres;
 
 --
 -- Name: headoffice_history_log_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -16149,7 +16052,6 @@ CREATE TABLE historycolumnlist_info (
 );
 
 
-ALTER TABLE public.historycolumnlist_info OWNER TO postgres;
 
 --
 -- Name: TABLE historycolumnlist_info; Type: COMMENT; Schema: public; Owner: postgres
@@ -16212,7 +16114,6 @@ CREATE SEQUENCE historycolumnlist_info_historytableinfoid_seq
     CACHE 1;
 
 
-ALTER TABLE public.historycolumnlist_info_historytableinfoid_seq OWNER TO postgres;
 
 --
 -- Name: historycolumnlist_info_historytableinfoid_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -16233,7 +16134,6 @@ CREATE SEQUENCE historycolumnlist_info_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.historycolumnlist_info_id_seq OWNER TO postgres;
 
 --
 -- Name: historycolumnlist_info_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -16255,7 +16155,6 @@ CREATE TABLE historytable_info (
 );
 
 
-ALTER TABLE public.historytable_info OWNER TO postgres;
 
 --
 -- Name: TABLE historytable_info; Type: COMMENT; Schema: public; Owner: postgres
@@ -16311,7 +16210,6 @@ CREATE SEQUENCE historytable_info_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.historytable_info_id_seq OWNER TO postgres;
 
 --
 -- Name: historytable_info_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -16332,7 +16230,6 @@ CREATE TABLE issuelayer_info (
 );
 
 
-ALTER TABLE public.issuelayer_info OWNER TO postgres;
 
 --
 -- Name: TABLE issuelayer_info; Type: COMMENT; Schema: public; Owner: postgres
@@ -16381,7 +16278,6 @@ CREATE SEQUENCE issuelayer_info_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.issuelayer_info_id_seq OWNER TO postgres;
 
 --
 -- Name: issuelayer_info_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -16407,7 +16303,6 @@ CREATE TABLE judge_info (
 );
 
 
-ALTER TABLE public.judge_info OWNER TO postgres;
 
 --
 -- Name: TABLE judge_info; Type: COMMENT; Schema: public; Owner: postgres
@@ -16491,7 +16386,6 @@ CREATE SEQUENCE judge_info_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.judge_info_id_seq OWNER TO postgres;
 
 --
 -- Name: judge_info_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -16513,7 +16407,6 @@ CREATE TABLE judgealarm_info (
 );
 
 
-ALTER TABLE public.judgealarm_info OWNER TO postgres;
 
 --
 -- Name: TABLE judgealarm_info; Type: COMMENT; Schema: public; Owner: postgres
@@ -16569,7 +16462,6 @@ CREATE SEQUENCE judgealarm_info_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.judgealarm_info_id_seq OWNER TO postgres;
 
 --
 -- Name: judgealarm_info_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -16590,7 +16482,6 @@ CREATE TABLE judgeformula_master (
 );
 
 
-ALTER TABLE public.judgeformula_master OWNER TO postgres;
 
 --
 -- Name: TABLE judgeformula_master; Type: COMMENT; Schema: public; Owner: postgres
@@ -16639,7 +16530,6 @@ CREATE SEQUENCE judgeformula_master_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.judgeformula_master_id_seq OWNER TO postgres;
 
 --
 -- Name: judgeformula_master_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -16665,7 +16555,6 @@ CREATE TABLE judgeman_info (
 );
 
 
-ALTER TABLE public.judgeman_info OWNER TO postgres;
 
 --
 -- Name: TABLE judgeman_info; Type: COMMENT; Schema: public; Owner: postgres
@@ -16742,7 +16631,6 @@ CREATE SEQUENCE judgeman_info_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.judgeman_info_id_seq OWNER TO postgres;
 
 --
 -- Name: judgeman_info_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -16764,7 +16652,6 @@ CREATE TABLE judgenotice_info (
 );
 
 
-ALTER TABLE public.judgenotice_info OWNER TO postgres;
 
 --
 -- Name: TABLE judgenotice_info; Type: COMMENT; Schema: public; Owner: postgres
@@ -16820,7 +16707,6 @@ CREATE SEQUENCE judgenotice_info_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.judgenotice_info_id_seq OWNER TO postgres;
 
 --
 -- Name: judgenotice_info_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -16843,7 +16729,6 @@ CREATE TABLE judgeresult_data (
 );
 
 
-ALTER TABLE public.judgeresult_data OWNER TO postgres;
 
 --
 -- Name: TABLE judgeresult_data; Type: COMMENT; Schema: public; Owner: postgres
@@ -16906,7 +16791,6 @@ CREATE SEQUENCE judgeresult_data_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.judgeresult_data_id_seq OWNER TO postgres;
 
 --
 -- Name: judgeresult_data_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -16926,7 +16810,6 @@ CREATE TABLE judgeresultstyle_data (
 );
 
 
-ALTER TABLE public.judgeresultstyle_data OWNER TO postgres;
 
 --
 -- Name: TABLE judgeresultstyle_data; Type: COMMENT; Schema: public; Owner: postgres
@@ -16968,7 +16851,6 @@ CREATE SEQUENCE judgeresultstyle_data_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.judgeresultstyle_data_id_seq OWNER TO postgres;
 
 --
 -- Name: judgeresultstyle_data_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -16990,7 +16872,6 @@ CREATE TABLE judgeresultstyle_info (
 );
 
 
-ALTER TABLE public.judgeresultstyle_info OWNER TO postgres;
 
 --
 -- Name: TABLE judgeresultstyle_info; Type: COMMENT; Schema: public; Owner: postgres
@@ -17046,7 +16927,6 @@ CREATE SEQUENCE judgeresultstyle_info_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.judgeresultstyle_info_id_seq OWNER TO postgres;
 
 --
 -- Name: judgeresultstyle_info_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -17079,7 +16959,6 @@ CREATE TABLE localgov_info (
 );
 
 
-ALTER TABLE public.localgov_info OWNER TO postgres;
 
 --
 -- Name: TABLE localgov_info; Type: COMMENT; Schema: public; Owner: postgres
@@ -17198,7 +17077,6 @@ CREATE SEQUENCE localgov_info_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.localgov_info_id_seq OWNER TO postgres;
 
 --
 -- Name: localgov_info_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -17218,7 +17096,6 @@ CREATE TABLE localgovtype_master (
 );
 
 
-ALTER TABLE public.localgovtype_master OWNER TO postgres;
 
 --
 -- Name: TABLE localgovtype_master; Type: COMMENT; Schema: public; Owner: postgres
@@ -17260,7 +17137,6 @@ CREATE SEQUENCE localgovtype_master_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.localgovtype_master_id_seq OWNER TO postgres;
 
 --
 -- Name: localgovtype_master_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -17284,7 +17160,6 @@ CREATE TABLE login_data (
 );
 
 
-ALTER TABLE public.login_data OWNER TO postgres;
 
 --
 -- Name: TABLE login_data; Type: COMMENT; Schema: public; Owner: postgres
@@ -17354,7 +17229,6 @@ CREATE SEQUENCE login_data_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.login_data_id_seq OWNER TO postgres;
 
 --
 -- Name: login_data_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -17377,7 +17251,6 @@ CREATE TABLE mapbaselayer_info (
 );
 
 
-ALTER TABLE public.mapbaselayer_info OWNER TO postgres;
 
 --
 -- Name: TABLE mapbaselayer_info; Type: COMMENT; Schema: public; Owner: postgres
@@ -17440,7 +17313,6 @@ CREATE SEQUENCE mapbaselayer_info_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.mapbaselayer_info_id_seq OWNER TO postgres;
 
 --
 -- Name: mapbaselayer_info_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -17468,7 +17340,6 @@ CREATE TABLE maplayer_info (
 );
 
 
-ALTER TABLE public.maplayer_info OWNER TO postgres;
 
 --
 -- Name: TABLE maplayer_info; Type: COMMENT; Schema: public; Owner: postgres
@@ -17566,7 +17437,6 @@ CREATE SEQUENCE maplayer_info_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.maplayer_info_id_seq OWNER TO postgres;
 
 --
 -- Name: maplayer_info_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -17591,7 +17461,6 @@ CREATE TABLE maplayerattr_info (
 );
 
 
-ALTER TABLE public.maplayerattr_info OWNER TO postgres;
 
 --
 -- Name: TABLE maplayerattr_info; Type: COMMENT; Schema: public; Owner: postgres
@@ -17668,7 +17537,6 @@ CREATE SEQUENCE maplayerattr_info_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.maplayerattr_info_id_seq OWNER TO postgres;
 
 --
 -- Name: maplayerattr_info_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -17690,7 +17558,6 @@ CREATE TABLE mapmaster_info (
 );
 
 
-ALTER TABLE public.mapmaster_info OWNER TO postgres;
 
 --
 -- Name: TABLE mapmaster_info; Type: COMMENT; Schema: public; Owner: postgres
@@ -17746,7 +17613,6 @@ CREATE SEQUENCE mapmaster_info_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.mapmaster_info_id_seq OWNER TO postgres;
 
 --
 -- Name: mapmaster_info_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -17770,7 +17636,6 @@ CREATE TABLE mapreferencelayer_info (
 );
 
 
-ALTER TABLE public.mapreferencelayer_info OWNER TO postgres;
 
 --
 -- Name: TABLE mapreferencelayer_info; Type: COMMENT; Schema: public; Owner: postgres
@@ -17840,7 +17705,6 @@ CREATE SEQUENCE mapreferencelayer_info_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.mapreferencelayer_info_id_seq OWNER TO postgres;
 
 --
 -- Name: mapreferencelayer_info_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -17866,7 +17730,6 @@ CREATE TABLE menu_info (
 );
 
 
-ALTER TABLE public.menu_info OWNER TO postgres;
 
 --
 -- Name: TABLE menu_info; Type: COMMENT; Schema: public; Owner: postgres
@@ -17950,7 +17813,6 @@ CREATE SEQUENCE menu_info_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.menu_info_id_seq OWNER TO postgres;
 
 --
 -- Name: menu_info_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -17972,7 +17834,6 @@ CREATE TABLE menulogin_info (
 );
 
 
-ALTER TABLE public.menulogin_info OWNER TO postgres;
 
 --
 -- Name: TABLE menulogin_info; Type: COMMENT; Schema: public; Owner: postgres
@@ -18028,7 +17889,6 @@ CREATE SEQUENCE menulogin_info_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.menulogin_info_id_seq OWNER TO postgres;
 
 --
 -- Name: menulogin_info_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -18050,7 +17910,6 @@ CREATE TABLE menumap_info (
 );
 
 
-ALTER TABLE public.menumap_info OWNER TO postgres;
 
 --
 -- Name: TABLE menumap_info; Type: COMMENT; Schema: public; Owner: postgres
@@ -18106,7 +17965,6 @@ CREATE SEQUENCE menumap_info_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.menumap_info_id_seq OWNER TO postgres;
 
 --
 -- Name: menumap_info_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -18130,7 +17988,6 @@ CREATE TABLE menuprocess_info (
 );
 
 
-ALTER TABLE public.menuprocess_info OWNER TO postgres;
 
 --
 -- Name: TABLE menuprocess_info; Type: COMMENT; Schema: public; Owner: postgres
@@ -18200,7 +18057,6 @@ CREATE SEQUENCE menuprocess_info_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.menuprocess_info_id_seq OWNER TO postgres;
 
 --
 -- Name: menuprocess_info_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -18223,7 +18079,6 @@ CREATE TABLE menutable_info (
 );
 
 
-ALTER TABLE public.menutable_info OWNER TO postgres;
 
 --
 -- Name: TABLE menutable_info; Type: COMMENT; Schema: public; Owner: postgres
@@ -18286,7 +18141,6 @@ CREATE SEQUENCE menutable_info_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.menutable_info_id_seq OWNER TO postgres;
 
 --
 -- Name: menutable_info_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -18311,7 +18165,6 @@ CREATE TABLE menutask_info (
 );
 
 
-ALTER TABLE public.menutask_info OWNER TO postgres;
 
 --
 -- Name: TABLE menutask_info; Type: COMMENT; Schema: public; Owner: postgres
@@ -18388,7 +18241,6 @@ CREATE SEQUENCE menutask_info_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.menutask_info_id_seq OWNER TO postgres;
 
 --
 -- Name: menutask_info_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -18409,7 +18261,6 @@ CREATE TABLE menutaskmenu_info (
 );
 
 
-ALTER TABLE public.menutaskmenu_info OWNER TO postgres;
 
 --
 -- Name: TABLE menutaskmenu_info; Type: COMMENT; Schema: public; Owner: postgres
@@ -18458,7 +18309,6 @@ CREATE SEQUENCE menutaskmenu_info_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.menutaskmenu_info_id_seq OWNER TO postgres;
 
 --
 -- Name: menutaskmenu_info_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -18480,7 +18330,6 @@ CREATE TABLE menutasktype_info (
 );
 
 
-ALTER TABLE public.menutasktype_info OWNER TO postgres;
 
 --
 -- Name: menutasktype_info_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
@@ -18494,7 +18343,6 @@ CREATE SEQUENCE menutasktype_info_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.menutasktype_info_id_seq OWNER TO postgres;
 
 --
 -- Name: menutasktype_info_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -18514,7 +18362,6 @@ CREATE TABLE menutype_master (
 );
 
 
-ALTER TABLE public.menutype_master OWNER TO postgres;
 
 --
 -- Name: TABLE menutype_master; Type: COMMENT; Schema: public; Owner: postgres
@@ -18556,7 +18403,6 @@ CREATE SEQUENCE menutype_master_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.menutype_master_id_seq OWNER TO postgres;
 
 --
 -- Name: menutype_master_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -18578,7 +18424,6 @@ CREATE TABLE meteo_data (
 );
 
 
-ALTER TABLE public.meteo_data OWNER TO postgres;
 
 --
 -- Name: TABLE meteo_data; Type: COMMENT; Schema: public; Owner: postgres
@@ -18634,7 +18479,6 @@ CREATE SEQUENCE meteo_data_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.meteo_data_id_seq OWNER TO postgres;
 
 --
 -- Name: meteo_data_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -18656,7 +18500,6 @@ CREATE TABLE meteolandslidearea_master (
 );
 
 
-ALTER TABLE public.meteolandslidearea_master OWNER TO postgres;
 
 --
 -- Name: TABLE meteolandslidearea_master; Type: COMMENT; Schema: public; Owner: postgres
@@ -18712,7 +18555,6 @@ CREATE SEQUENCE meteolandslidearea_master_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.meteolandslidearea_master_id_seq OWNER TO postgres;
 
 --
 -- Name: meteolandslidearea_master_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -18734,7 +18576,6 @@ CREATE TABLE meteorainarea_master (
 );
 
 
-ALTER TABLE public.meteorainarea_master OWNER TO postgres;
 
 --
 -- Name: TABLE meteorainarea_master; Type: COMMENT; Schema: public; Owner: postgres
@@ -18790,7 +18631,6 @@ CREATE SEQUENCE meteorainarea_master_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.meteorainarea_master_id_seq OWNER TO postgres;
 
 --
 -- Name: meteorainarea_master_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -18817,7 +18657,6 @@ CREATE TABLE meteorequest_info (
 );
 
 
-ALTER TABLE public.meteorequest_info OWNER TO postgres;
 
 --
 -- Name: TABLE meteorequest_info; Type: COMMENT; Schema: public; Owner: postgres
@@ -18908,7 +18747,6 @@ CREATE SEQUENCE meteorequest_info_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.meteorequest_info_id_seq OWNER TO postgres;
 
 --
 -- Name: meteorequest_info_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -18930,7 +18768,6 @@ CREATE TABLE meteoriver_master (
 );
 
 
-ALTER TABLE public.meteoriver_master OWNER TO postgres;
 
 --
 -- Name: TABLE meteoriver_master; Type: COMMENT; Schema: public; Owner: postgres
@@ -18986,7 +18823,6 @@ CREATE SEQUENCE meteoriver_master_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.meteoriver_master_id_seq OWNER TO postgres;
 
 --
 -- Name: meteoriver_master_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -19008,7 +18844,6 @@ CREATE TABLE meteoriverarea_master (
 );
 
 
-ALTER TABLE public.meteoriverarea_master OWNER TO postgres;
 
 --
 -- Name: TABLE meteoriverarea_master; Type: COMMENT; Schema: public; Owner: postgres
@@ -19064,7 +18899,6 @@ CREATE SEQUENCE meteoriverarea_master_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.meteoriverarea_master_id_seq OWNER TO postgres;
 
 --
 -- Name: meteoriverarea_master_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -19086,7 +18920,6 @@ CREATE TABLE meteoseismicarea1_master (
 );
 
 
-ALTER TABLE public.meteoseismicarea1_master OWNER TO postgres;
 
 --
 -- Name: TABLE meteoseismicarea1_master; Type: COMMENT; Schema: public; Owner: postgres
@@ -19142,7 +18975,6 @@ CREATE SEQUENCE meteoseismicarea1_master_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.meteoseismicarea1_master_id_seq OWNER TO postgres;
 
 --
 -- Name: meteoseismicarea1_master_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -19164,7 +18996,6 @@ CREATE TABLE meteotatsumakiarea_master (
 );
 
 
-ALTER TABLE public.meteotatsumakiarea_master OWNER TO postgres;
 
 --
 -- Name: TABLE meteotatsumakiarea_master; Type: COMMENT; Schema: public; Owner: postgres
@@ -19220,7 +19051,6 @@ CREATE SEQUENCE meteotatsumakiarea_master_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.meteotatsumakiarea_master_id_seq OWNER TO postgres;
 
 --
 -- Name: meteotatsumakiarea_master_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -19251,7 +19081,6 @@ CREATE TABLE meteotrigger_data (
 );
 
 
-ALTER TABLE public.meteotrigger_data OWNER TO postgres;
 
 --
 -- Name: TABLE meteotrigger_data; Type: COMMENT; Schema: public; Owner: postgres
@@ -19370,7 +19199,6 @@ CREATE SEQUENCE meteotrigger_data_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.meteotrigger_data_id_seq OWNER TO postgres;
 
 --
 -- Name: meteotrigger_data_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -19402,7 +19230,6 @@ CREATE TABLE meteotrigger_info (
 );
 
 
-ALTER TABLE public.meteotrigger_info OWNER TO postgres;
 
 --
 -- Name: TABLE meteotrigger_info; Type: COMMENT; Schema: public; Owner: postgres
@@ -19528,7 +19355,6 @@ CREATE SEQUENCE meteotrigger_info_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.meteotrigger_info_id_seq OWNER TO postgres;
 
 --
 -- Name: meteotrigger_info_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -19550,7 +19376,6 @@ CREATE TABLE meteotsunamiarea_master (
 );
 
 
-ALTER TABLE public.meteotsunamiarea_master OWNER TO postgres;
 
 --
 -- Name: TABLE meteotsunamiarea_master; Type: COMMENT; Schema: public; Owner: postgres
@@ -19606,7 +19431,6 @@ CREATE SEQUENCE meteotsunamiarea_master_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.meteotsunamiarea_master_id_seq OWNER TO postgres;
 
 --
 -- Name: meteotsunamiarea_master_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -19628,7 +19452,6 @@ CREATE TABLE meteotype_master (
 );
 
 
-ALTER TABLE public.meteotype_master OWNER TO postgres;
 
 --
 -- Name: TABLE meteotype_master; Type: COMMENT; Schema: public; Owner: postgres
@@ -19684,7 +19507,6 @@ CREATE SEQUENCE meteotype_master_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.meteotype_master_id_seq OWNER TO postgres;
 
 --
 -- Name: meteotype_master_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -19706,7 +19528,6 @@ CREATE TABLE meteovolcano_master (
 );
 
 
-ALTER TABLE public.meteovolcano_master OWNER TO postgres;
 
 --
 -- Name: TABLE meteovolcano_master; Type: COMMENT; Schema: public; Owner: postgres
@@ -19762,7 +19583,6 @@ CREATE SEQUENCE meteovolcano_master_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.meteovolcano_master_id_seq OWNER TO postgres;
 
 --
 -- Name: meteovolcano_master_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -19784,7 +19604,6 @@ CREATE TABLE meteowarnarea_master (
 );
 
 
-ALTER TABLE public.meteowarnarea_master OWNER TO postgres;
 
 --
 -- Name: TABLE meteowarnarea_master; Type: COMMENT; Schema: public; Owner: postgres
@@ -19840,7 +19659,6 @@ CREATE SEQUENCE meteowarnarea_master_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.meteowarnarea_master_id_seq OWNER TO postgres;
 
 --
 -- Name: meteowarnarea_master_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -19862,7 +19680,6 @@ CREATE TABLE meteoxslt_info (
 );
 
 
-ALTER TABLE public.meteoxslt_info OWNER TO postgres;
 
 --
 -- Name: TABLE meteoxslt_info; Type: COMMENT; Schema: public; Owner: postgres
@@ -19918,7 +19735,6 @@ CREATE SEQUENCE meteoxslt_info_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.meteoxslt_info_id_seq OWNER TO postgres;
 
 --
 -- Name: meteoxslt_info_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -19942,7 +19758,6 @@ CREATE TABLE notice2_template (
 );
 
 
-ALTER TABLE public.notice2_template OWNER TO postgres;
 
 --
 -- Name: notice_template; Type: TABLE; Schema: public; Owner: postgres; Tablespace:
@@ -19961,7 +19776,6 @@ CREATE TABLE notice_template (
 );
 
 
-ALTER TABLE public.notice_template OWNER TO postgres;
 
 --
 -- Name: TABLE notice_template; Type: COMMENT; Schema: public; Owner: postgres
@@ -20038,7 +19852,6 @@ CREATE SEQUENCE notice_template_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.notice_template_id_seq OWNER TO postgres;
 
 --
 -- Name: notice_template_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -20065,7 +19878,6 @@ CREATE TABLE noticeaddress_info (
 );
 
 
-ALTER TABLE public.noticeaddress_info OWNER TO postgres;
 
 --
 -- Name: TABLE noticeaddress_info; Type: COMMENT; Schema: public; Owner: postgres
@@ -20156,7 +19968,6 @@ CREATE SEQUENCE noticeaddress_info_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.noticeaddress_info_id_seq OWNER TO postgres;
 
 --
 -- Name: noticeaddress_info_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -20177,7 +19988,6 @@ CREATE TABLE noticedefault_info (
 );
 
 
-ALTER TABLE public.noticedefault_info OWNER TO postgres;
 
 --
 -- Name: TABLE noticedefault_info; Type: COMMENT; Schema: public; Owner: postgres
@@ -20226,7 +20036,6 @@ CREATE SEQUENCE noticedefault_info_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.noticedefault_info_id_seq OWNER TO postgres;
 
 --
 -- Name: noticedefault_info_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -20247,7 +20056,6 @@ CREATE TABLE noticedefaultgroup_info (
 );
 
 
-ALTER TABLE public.noticedefaultgroup_info OWNER TO postgres;
 
 --
 -- Name: TABLE noticedefaultgroup_info; Type: COMMENT; Schema: public; Owner: postgres
@@ -20296,7 +20104,6 @@ CREATE SEQUENCE noticedefaultgroup_info_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.noticedefaultgroup_info_id_seq OWNER TO postgres;
 
 --
 -- Name: noticedefaultgroup_info_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -20319,7 +20126,6 @@ CREATE TABLE noticegroup_info (
 );
 
 
-ALTER TABLE public.noticegroup_info OWNER TO postgres;
 
 --
 -- Name: TABLE noticegroup_info; Type: COMMENT; Schema: public; Owner: postgres
@@ -20382,7 +20188,6 @@ CREATE SEQUENCE noticegroup_info_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.noticegroup_info_id_seq OWNER TO postgres;
 
 --
 -- Name: noticegroup_info_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -20402,7 +20207,6 @@ CREATE TABLE noticegroupaddress_info (
 );
 
 
-ALTER TABLE public.noticegroupaddress_info OWNER TO postgres;
 
 --
 -- Name: TABLE noticegroupaddress_info; Type: COMMENT; Schema: public; Owner: postgres
@@ -20444,7 +20248,6 @@ CREATE SEQUENCE noticegroupaddress_info_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.noticegroupaddress_info_id_seq OWNER TO postgres;
 
 --
 -- Name: noticegroupaddress_info_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -20464,7 +20267,6 @@ CREATE TABLE noticegroupuser_info (
 );
 
 
-ALTER TABLE public.noticegroupuser_info OWNER TO postgres;
 
 --
 -- Name: TABLE noticegroupuser_info; Type: COMMENT; Schema: public; Owner: postgres
@@ -20506,7 +20308,6 @@ CREATE SEQUENCE noticegroupuser_info_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.noticegroupuser_info_id_seq OWNER TO postgres;
 
 --
 -- Name: noticegroupuser_info_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -20533,7 +20334,6 @@ CREATE TABLE noticemail_data (
 );
 
 
-ALTER TABLE public.noticemail_data OWNER TO postgres;
 
 --
 -- Name: TABLE noticemail_data; Type: COMMENT; Schema: public; Owner: postgres
@@ -20617,7 +20417,6 @@ CREATE SEQUENCE noticemail_data_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.noticemail_data_id_seq OWNER TO postgres;
 
 --
 -- Name: noticemail_data_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -20637,7 +20436,6 @@ CREATE TABLE noticemailsend_data (
 );
 
 
-ALTER TABLE public.noticemailsend_data OWNER TO postgres;
 
 --
 -- Name: TABLE noticemailsend_data; Type: COMMENT; Schema: public; Owner: postgres
@@ -20679,7 +20477,6 @@ CREATE SEQUENCE noticemailsend_data_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.noticemailsend_data_id_seq OWNER TO postgres;
 
 --
 -- Name: noticemailsend_data_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -20699,7 +20496,6 @@ CREATE TABLE noticetemplatetype_master (
 );
 
 
-ALTER TABLE public.noticetemplatetype_master OWNER TO postgres;
 
 --
 -- Name: TABLE noticetemplatetype_master; Type: COMMENT; Schema: public; Owner: postgres
@@ -20741,7 +20537,6 @@ CREATE SEQUENCE noticetemplatetype_master_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.noticetemplatetype_master_id_seq OWNER TO postgres;
 
 --
 -- Name: noticetemplatetype_master_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -20761,7 +20556,6 @@ CREATE TABLE noticetype_master (
 );
 
 
-ALTER TABLE public.noticetype_master OWNER TO postgres;
 
 --
 -- Name: TABLE noticetype_master; Type: COMMENT; Schema: public; Owner: postgres
@@ -20803,7 +20597,6 @@ CREATE SEQUENCE noticetype_master_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.noticetype_master_id_seq OWNER TO postgres;
 
 --
 -- Name: noticetype_master_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -20823,7 +20616,6 @@ CREATE TABLE observ_master (
 );
 
 
-ALTER TABLE public.observ_master OWNER TO postgres;
 
 --
 -- Name: TABLE observ_master; Type: COMMENT; Schema: public; Owner: postgres
@@ -20865,7 +20657,6 @@ CREATE SEQUENCE observ_master_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.observ_master_id_seq OWNER TO postgres;
 
 --
 -- Name: observ_master_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -20903,7 +20694,6 @@ CREATE TABLE observatorydam_info (
 );
 
 
-ALTER TABLE public.observatorydam_info OWNER TO postgres;
 
 --
 -- Name: TABLE observatorydam_info; Type: COMMENT; Schema: public; Owner: postgres
@@ -21071,7 +20861,6 @@ CREATE SEQUENCE observatorydam_info_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.observatorydam_info_id_seq OWNER TO postgres;
 
 --
 -- Name: observatorydam_info_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -21095,7 +20884,6 @@ CREATE TABLE observatorydamlayer_info (
 );
 
 
-ALTER TABLE public.observatorydamlayer_info OWNER TO postgres;
 
 --
 -- Name: TABLE observatorydamlayer_info; Type: COMMENT; Schema: public; Owner: postgres
@@ -21165,7 +20953,6 @@ CREATE SEQUENCE observatorydamlayer_info_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.observatorydamlayer_info_id_seq OWNER TO postgres;
 
 --
 -- Name: observatorydamlayer_info_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -21206,7 +20993,6 @@ CREATE TABLE observatoryrain_info (
 );
 
 
-ALTER TABLE public.observatoryrain_info OWNER TO postgres;
 
 --
 -- Name: TABLE observatoryrain_info; Type: COMMENT; Schema: public; Owner: postgres
@@ -21395,7 +21181,6 @@ CREATE SEQUENCE observatoryrain_info_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.observatoryrain_info_id_seq OWNER TO postgres;
 
 --
 -- Name: observatoryrain_info_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -21419,7 +21204,6 @@ CREATE TABLE observatoryrainlayer_info (
 );
 
 
-ALTER TABLE public.observatoryrainlayer_info OWNER TO postgres;
 
 --
 -- Name: TABLE observatoryrainlayer_info; Type: COMMENT; Schema: public; Owner: postgres
@@ -21489,7 +21273,6 @@ CREATE SEQUENCE observatoryrainlayer_info_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.observatoryrainlayer_info_id_seq OWNER TO postgres;
 
 --
 -- Name: observatoryrainlayer_info_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -21538,7 +21321,6 @@ CREATE TABLE observatoryriver_info (
 );
 
 
-ALTER TABLE public.observatoryriver_info OWNER TO postgres;
 
 --
 -- Name: TABLE observatoryriver_info; Type: COMMENT; Schema: public; Owner: postgres
@@ -21783,7 +21565,6 @@ CREATE SEQUENCE observatoryriver_info_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.observatoryriver_info_id_seq OWNER TO postgres;
 
 --
 -- Name: observatoryriver_info_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -21807,7 +21588,6 @@ CREATE TABLE observatoryriverlayer_info (
 );
 
 
-ALTER TABLE public.observatoryriverlayer_info OWNER TO postgres;
 
 --
 -- Name: TABLE observatoryriverlayer_info; Type: COMMENT; Schema: public; Owner: postgres
@@ -21877,7 +21657,6 @@ CREATE SEQUENCE observatoryriverlayer_info_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.observatoryriverlayer_info_id_seq OWNER TO postgres;
 
 --
 -- Name: observatoryriverlayer_info_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -21901,7 +21680,6 @@ CREATE TABLE observlist_info (
 );
 
 
-ALTER TABLE public.observlist_info OWNER TO postgres;
 
 --
 -- Name: TABLE observlist_info; Type: COMMENT; Schema: public; Owner: postgres
@@ -21971,7 +21749,6 @@ CREATE SEQUENCE observlist_info_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.observlist_info_id_seq OWNER TO postgres;
 
 --
 -- Name: observlist_info_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -21992,7 +21769,6 @@ CREATE TABLE observmenu_info (
 );
 
 
-ALTER TABLE public.observmenu_info OWNER TO postgres;
 
 --
 -- Name: TABLE observmenu_info; Type: COMMENT; Schema: public; Owner: postgres
@@ -22041,7 +21817,6 @@ CREATE SEQUENCE observmenu_info_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.observmenu_info_id_seq OWNER TO postgres;
 
 --
 -- Name: observmenu_info_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -22062,7 +21837,6 @@ CREATE TABLE pagebutton_master (
 );
 
 
-ALTER TABLE public.pagebutton_master OWNER TO postgres;
 
 --
 -- Name: TABLE pagebutton_master; Type: COMMENT; Schema: public; Owner: postgres
@@ -22111,7 +21885,6 @@ CREATE SEQUENCE pagebutton_master_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.pagebutton_master_id_seq OWNER TO postgres;
 
 --
 -- Name: pagebutton_master_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -22135,7 +21908,6 @@ CREATE TABLE pagemenubutton_info (
 );
 
 
-ALTER TABLE public.pagemenubutton_info OWNER TO postgres;
 
 --
 -- Name: TABLE pagemenubutton_info; Type: COMMENT; Schema: public; Owner: postgres
@@ -22205,7 +21977,6 @@ CREATE SEQUENCE pagemenubutton_info_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.pagemenubutton_info_id_seq OWNER TO postgres;
 
 --
 -- Name: pagemenubutton_info_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -22238,7 +22009,6 @@ CREATE TABLE publiccommons_report_data (
 );
 
 
-ALTER TABLE public.publiccommons_report_data OWNER TO postgres;
 
 --
 -- Name: TABLE publiccommons_report_data; Type: COMMENT; Schema: public; Owner: postgres
@@ -22371,7 +22141,6 @@ CREATE SEQUENCE publiccommons_report_data_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.publiccommons_report_data_id_seq OWNER TO postgres;
 
 --
 -- Name: publiccommons_report_data_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -22396,7 +22165,6 @@ CREATE TABLE publiccommons_report_refuge_info (
 );
 
 
-ALTER TABLE public.publiccommons_report_refuge_info OWNER TO postgres;
 
 --
 -- Name: TABLE publiccommons_report_refuge_info; Type: COMMENT; Schema: public; Owner: postgres
@@ -22473,7 +22241,6 @@ CREATE SEQUENCE publiccommons_report_refuge_info_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.publiccommons_report_refuge_info_id_seq OWNER TO postgres;
 
 --
 -- Name: publiccommons_report_refuge_info_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -22503,7 +22270,6 @@ CREATE TABLE publiccommons_report_shelter_info (
 );
 
 
-ALTER TABLE public.publiccommons_report_shelter_info OWNER TO postgres;
 
 --
 -- Name: TABLE publiccommons_report_shelter_info; Type: COMMENT; Schema: public; Owner: postgres
@@ -22615,7 +22381,6 @@ CREATE SEQUENCE publiccommons_report_shelter_info_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.publiccommons_report_shelter_info_id_seq OWNER TO postgres;
 
 --
 -- Name: publiccommons_report_shelter_info_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -22637,7 +22402,6 @@ CREATE TABLE publiccommons_send_history_data (
 );
 
 
-ALTER TABLE public.publiccommons_send_history_data OWNER TO postgres;
 
 --
 -- Name: TABLE publiccommons_send_history_data; Type: COMMENT; Schema: public; Owner: postgres
@@ -22693,7 +22457,6 @@ CREATE SEQUENCE publiccommons_send_history_data_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.publiccommons_send_history_data_id_seq OWNER TO postgres;
 
 --
 -- Name: publiccommons_send_history_data_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -22719,7 +22482,6 @@ CREATE TABLE publiccommons_send_to_info (
 );
 
 
-ALTER TABLE public.publiccommons_send_to_info OWNER TO postgres;
 
 --
 -- Name: TABLE publiccommons_send_to_info; Type: COMMENT; Schema: public; Owner: postgres
@@ -22782,7 +22544,6 @@ CREATE SEQUENCE publiccommons_send_to_info_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.publiccommons_send_to_info_id_seq OWNER TO postgres;
 
 --
 -- Name: publiccommons_send_to_info_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -22804,7 +22565,6 @@ CREATE TABLE report_data (
 );
 
 
-ALTER TABLE public.report_data OWNER TO postgres;
 
 --
 -- Name: TABLE report_data; Type: COMMENT; Schema: public; Owner: postgres
@@ -22860,7 +22620,6 @@ CREATE SEQUENCE report_data_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.report_data_id_seq OWNER TO postgres;
 
 --
 -- Name: report_data_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -22884,7 +22643,6 @@ CREATE TABLE report_history (
 );
 
 
-ALTER TABLE public.report_history OWNER TO postgres;
 
 --
 -- Name: TABLE report_history; Type: COMMENT; Schema: public; Owner: postgres
@@ -22933,7 +22691,6 @@ CREATE SEQUENCE report_history_log_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.report_history_log_id_seq OWNER TO postgres;
 
 --
 -- Name: report_history_log_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -23025,7 +22782,6 @@ CREATE TABLE reportcontent2_data (
 );
 
 
-ALTER TABLE public.reportcontent2_data OWNER TO postgres;
 
 --
 -- Name: TABLE reportcontent2_data; Type: COMMENT; Schema: public; Owner: postgres
@@ -23557,7 +23313,6 @@ CREATE SEQUENCE reportcontent2_data_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.reportcontent2_data_id_seq OWNER TO postgres;
 
 --
 -- Name: reportcontent2_data_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -23598,7 +23353,6 @@ CREATE TABLE reportcontent_data (
 );
 
 
-ALTER TABLE public.reportcontent_data OWNER TO postgres;
 
 --
 -- Name: TABLE reportcontent_data; Type: COMMENT; Schema: public; Owner: postgres
@@ -23787,7 +23541,6 @@ CREATE SEQUENCE reportcontent_data_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.reportcontent_data_id_seq OWNER TO postgres;
 
 --
 -- Name: reportcontent_data_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -23807,7 +23560,6 @@ CREATE TABLE safetystate_master (
 );
 
 
-ALTER TABLE public.safetystate_master OWNER TO postgres;
 
 --
 -- Name: TABLE safetystate_master; Type: COMMENT; Schema: public; Owner: postgres
@@ -23849,7 +23601,6 @@ CREATE SEQUENCE safetystate_master_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.safetystate_master_id_seq OWNER TO postgres;
 
 --
 -- Name: safetystate_master_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -23869,7 +23620,6 @@ CREATE TABLE station_master (
 );
 
 
-ALTER TABLE public.station_master OWNER TO postgres;
 
 --
 -- Name: TABLE station_master; Type: COMMENT; Schema: public; Owner: postgres
@@ -23911,7 +23661,6 @@ CREATE SEQUENCE station_master_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.station_master_id_seq OWNER TO postgres;
 
 --
 -- Name: station_master_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -23934,7 +23683,6 @@ CREATE TABLE stationalarm_info (
 );
 
 
-ALTER TABLE public.stationalarm_info OWNER TO postgres;
 
 --
 -- Name: TABLE stationalarm_info; Type: COMMENT; Schema: public; Owner: postgres
@@ -23997,7 +23745,6 @@ CREATE SEQUENCE stationalarm_info_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.stationalarm_info_id_seq OWNER TO postgres;
 
 --
 -- Name: stationalarm_info_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -24023,7 +23770,6 @@ CREATE TABLE stationclass_info (
 );
 
 
-ALTER TABLE public.stationclass_info OWNER TO postgres;
 
 --
 -- Name: TABLE stationclass_info; Type: COMMENT; Schema: public; Owner: postgres
@@ -24107,7 +23853,6 @@ CREATE SEQUENCE stationclass_info_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.stationclass_info_id_seq OWNER TO postgres;
 
 --
 -- Name: stationclass_info_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -24131,7 +23876,6 @@ CREATE TABLE stationorder_data (
 );
 
 
-ALTER TABLE public.stationorder_data OWNER TO postgres;
 
 --
 -- Name: TABLE stationorder_data; Type: COMMENT; Schema: public; Owner: postgres
@@ -24201,7 +23945,6 @@ CREATE SEQUENCE stationorder_data_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.stationorder_data_id_seq OWNER TO postgres;
 
 --
 -- Name: stationorder_data_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -24227,7 +23970,6 @@ CREATE TABLE stationorder_history (
 );
 
 
-ALTER TABLE public.stationorder_history OWNER TO postgres;
 
 --
 -- Name: TABLE stationorder_history; Type: COMMENT; Schema: public; Owner: postgres
@@ -24297,7 +24039,6 @@ CREATE SEQUENCE stationorder_history_log_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.stationorder_history_log_id_seq OWNER TO postgres;
 
 --
 -- Name: stationorder_history_log_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -24317,7 +24058,6 @@ CREATE TABLE tablecalculate_info (
 );
 
 
-ALTER TABLE public.tablecalculate_info OWNER TO postgres;
 
 --
 -- Name: TABLE tablecalculate_info; Type: COMMENT; Schema: public; Owner: postgres
@@ -24359,7 +24099,6 @@ CREATE SEQUENCE tablecalculate_info_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.tablecalculate_info_id_seq OWNER TO postgres;
 
 --
 -- Name: tablecalculate_info_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -24379,7 +24118,6 @@ CREATE TABLE tablecalculatecolumn_info (
 );
 
 
-ALTER TABLE public.tablecalculatecolumn_info OWNER TO postgres;
 
 --
 -- Name: TABLE tablecalculatecolumn_info; Type: COMMENT; Schema: public; Owner: postgres
@@ -24421,7 +24159,6 @@ CREATE SEQUENCE tablecalculatecolumn_info_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.tablecalculatecolumn_info_id_seq OWNER TO postgres;
 
 --
 -- Name: tablecalculatecolumn_info_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -24442,7 +24179,6 @@ CREATE TABLE tablecolumn_master (
 );
 
 
-ALTER TABLE public.tablecolumn_master OWNER TO postgres;
 
 --
 -- Name: TABLE tablecolumn_master; Type: COMMENT; Schema: public; Owner: postgres
@@ -24491,7 +24227,6 @@ CREATE SEQUENCE tablecolumn_master_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.tablecolumn_master_id_seq OWNER TO postgres;
 
 --
 -- Name: tablecolumn_master_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -24512,7 +24247,6 @@ CREATE TABLE tablecolumnsort_info (
 );
 
 
-ALTER TABLE public.tablecolumnsort_info OWNER TO postgres;
 
 --
 -- Name: TABLE tablecolumnsort_info; Type: COMMENT; Schema: public; Owner: postgres
@@ -24561,7 +24295,6 @@ CREATE SEQUENCE tablecolumnsort_info_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.tablecolumnsort_info_id_seq OWNER TO postgres;
 
 --
 -- Name: tablecolumnsort_info_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -24590,7 +24323,6 @@ CREATE TABLE tablelistcolumn_info (
 );
 
 
-ALTER TABLE public.tablelistcolumn_info OWNER TO postgres;
 
 --
 -- Name: TABLE tablelistcolumn_info; Type: COMMENT; Schema: public; Owner: postgres
@@ -24695,7 +24427,6 @@ CREATE SEQUENCE tablelistcolumn_info_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.tablelistcolumn_info_id_seq OWNER TO postgres;
 
 --
 -- Name: tablelistcolumn_info_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -24725,7 +24456,6 @@ CREATE TABLE tablemaster_info (
 );
 
 
-ALTER TABLE public.tablemaster_info OWNER TO postgres;
 
 --
 -- Name: TABLE tablemaster_info; Type: COMMENT; Schema: public; Owner: postgres
@@ -24837,7 +24567,6 @@ CREATE SEQUENCE tablemaster_info_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.tablemaster_info_id_seq OWNER TO postgres;
 
 --
 -- Name: tablemaster_info_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -24858,7 +24587,6 @@ CREATE TABLE tablerowstyle_info (
 );
 
 
-ALTER TABLE public.tablerowstyle_info OWNER TO postgres;
 
 --
 -- Name: TABLE tablerowstyle_info; Type: COMMENT; Schema: public; Owner: postgres
@@ -24907,7 +24635,6 @@ CREATE SEQUENCE tablerowstyle_info_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.tablerowstyle_info_id_seq OWNER TO postgres;
 
 --
 -- Name: tablerowstyle_info_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -24930,7 +24657,6 @@ CREATE TABLE telemeter_data (
 );
 
 
-ALTER TABLE public.telemeter_data OWNER TO postgres;
 
 --
 -- Name: TABLE telemeter_data; Type: COMMENT; Schema: public; Owner: postgres
@@ -24993,7 +24719,6 @@ CREATE SEQUENCE telemeter_data_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.telemeter_data_id_seq OWNER TO postgres;
 
 --
 -- Name: telemeter_data_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -25014,7 +24739,6 @@ CREATE TABLE telemeterfile_data (
 );
 
 
-ALTER TABLE public.telemeterfile_data OWNER TO postgres;
 
 --
 -- Name: TABLE telemeterfile_data; Type: COMMENT; Schema: public; Owner: postgres
@@ -25063,7 +24787,6 @@ CREATE SEQUENCE telemeterfile_data_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.telemeterfile_data_id_seq OWNER TO postgres;
 
 --
 -- Name: telemeterfile_data_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -25086,7 +24809,6 @@ CREATE TABLE telemeteroffice_info (
 );
 
 
-ALTER TABLE public.telemeteroffice_info OWNER TO postgres;
 
 --
 -- Name: TABLE telemeteroffice_info; Type: COMMENT; Schema: public; Owner: postgres
@@ -25149,7 +24871,6 @@ CREATE SEQUENCE telemeteroffice_info_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.telemeteroffice_info_id_seq OWNER TO postgres;
 
 --
 -- Name: telemeteroffice_info_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -25173,7 +24894,6 @@ CREATE TABLE telemeterpoint_info (
 );
 
 
-ALTER TABLE public.telemeterpoint_info OWNER TO postgres;
 
 --
 -- Name: TABLE telemeterpoint_info; Type: COMMENT; Schema: public; Owner: postgres
@@ -25243,7 +24963,6 @@ CREATE SEQUENCE telemeterpoint_info_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.telemeterpoint_info_id_seq OWNER TO postgres;
 
 --
 -- Name: telemeterpoint_info_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -25269,7 +24988,6 @@ CREATE TABLE telemeterserver_info (
 );
 
 
-ALTER TABLE public.telemeterserver_info OWNER TO postgres;
 
 --
 -- Name: TABLE telemeterserver_info; Type: COMMENT; Schema: public; Owner: postgres
@@ -25353,7 +25071,6 @@ CREATE SEQUENCE telemeterserver_info_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.telemeterserver_info_id_seq OWNER TO postgres;
 
 --
 -- Name: telemeterserver_info_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -25376,7 +25093,6 @@ CREATE TABLE telemetertime_data (
 );
 
 
-ALTER TABLE public.telemetertime_data OWNER TO postgres;
 
 --
 -- Name: TABLE telemetertime_data; Type: COMMENT; Schema: public; Owner: postgres
@@ -25439,7 +25155,6 @@ CREATE SEQUENCE telemetertime_data_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.telemetertime_data_id_seq OWNER TO postgres;
 
 --
 -- Name: telemetertime_data_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -25462,7 +25177,6 @@ CREATE TABLE telop_data (
 );
 
 
-ALTER TABLE public.telop_data OWNER TO postgres;
 
 --
 -- Name: TABLE telop_data; Type: COMMENT; Schema: public; Owner: postgres
@@ -25525,7 +25239,6 @@ CREATE SEQUENCE telop_data_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.telop_data_id_seq OWNER TO postgres;
 
 --
 -- Name: telop_data_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -25545,7 +25258,6 @@ CREATE TABLE teloptype_master (
 );
 
 
-ALTER TABLE public.teloptype_master OWNER TO postgres;
 
 --
 -- Name: TABLE teloptype_master; Type: COMMENT; Schema: public; Owner: postgres
@@ -25587,7 +25299,6 @@ CREATE SEQUENCE teloptype_master_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.teloptype_master_id_seq OWNER TO postgres;
 
 --
 -- Name: teloptype_master_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -25607,7 +25318,6 @@ CREATE TABLE timelinemenue_master (
 );
 
 
-ALTER TABLE public.timelinemenue_master OWNER TO postgres;
 
 --
 -- Name: TABLE timelinemenue_master; Type: COMMENT; Schema: public; Owner: postgres
@@ -25649,7 +25359,6 @@ CREATE SEQUENCE timelinemenue_master_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.timelinemenue_master_id_seq OWNER TO postgres;
 
 --
 -- Name: timelinemenue_master_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -25673,7 +25382,6 @@ CREATE TABLE timelinetable_info (
 );
 
 
-ALTER TABLE public.timelinetable_info OWNER TO postgres;
 
 --
 -- Name: TABLE timelinetable_info; Type: COMMENT; Schema: public; Owner: postgres
@@ -25715,7 +25423,6 @@ CREATE SEQUENCE timelinetable_info_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.timelinetable_info_id_seq OWNER TO postgres;
 
 --
 -- Name: timelinetable_info_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -25741,7 +25448,6 @@ CREATE TABLE track_data (
 );
 
 
-ALTER TABLE public.track_data OWNER TO postgres;
 
 --
 -- Name: TABLE track_data; Type: COMMENT; Schema: public; Owner: postgres
@@ -25825,7 +25531,6 @@ CREATE SEQUENCE track_data_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.track_data_id_seq OWNER TO postgres;
 
 --
 -- Name: track_data_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -25847,7 +25552,6 @@ CREATE TABLE trackmap_info (
 );
 
 
-ALTER TABLE public.trackmap_info OWNER TO postgres;
 
 --
 -- Name: TABLE trackmap_info; Type: COMMENT; Schema: public; Owner: postgres
@@ -25903,7 +25607,6 @@ CREATE SEQUENCE trackmap_info_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.trackmap_info_id_seq OWNER TO postgres;
 
 --
 -- Name: trackmap_info_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -25925,7 +25628,6 @@ CREATE TABLE tracktable_info (
 );
 
 
-ALTER TABLE public.tracktable_info OWNER TO postgres;
 
 --
 -- Name: TABLE tracktable_info; Type: COMMENT; Schema: public; Owner: postgres
@@ -25981,7 +25683,6 @@ CREATE SEQUENCE tracktable_info_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.tracktable_info_id_seq OWNER TO postgres;
 
 --
 -- Name: tracktable_info_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -26002,7 +25703,6 @@ CREATE TABLE twitter_info (
 );
 
 
-ALTER TABLE public.twitter_info OWNER TO postgres;
 
 --
 -- Name: TABLE twitter_info; Type: COMMENT; Schema: public; Owner: postgres
@@ -26051,7 +25751,6 @@ CREATE SEQUENCE twitter_info_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.twitter_info_id_seq OWNER TO postgres;
 
 --
 -- Name: twitter_info_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -26071,7 +25770,6 @@ CREATE TABLE twitter_master (
 );
 
 
-ALTER TABLE public.twitter_master OWNER TO postgres;
 
 --
 -- Name: TABLE twitter_master; Type: COMMENT; Schema: public; Owner: postgres
@@ -26113,7 +25811,6 @@ CREATE SEQUENCE twitter_master_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.twitter_master_id_seq OWNER TO postgres;
 
 --
 -- Name: twitter_master_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -26139,7 +25836,6 @@ CREATE TABLE unit_info (
 );
 
 
-ALTER TABLE public.unit_info OWNER TO postgres;
 
 --
 -- Name: TABLE unit_info; Type: COMMENT; Schema: public; Owner: postgres
@@ -26223,7 +25919,6 @@ CREATE SEQUENCE unit_info_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.unit_info_id_seq OWNER TO postgres;
 
 --
 -- Name: unit_info_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -26252,7 +25947,6 @@ CREATE TABLE user_info (
 );
 
 
-ALTER TABLE public.user_info OWNER TO postgres;
 
 --
 -- Name: TABLE user_info; Type: COMMENT; Schema: public; Owner: postgres
@@ -26357,7 +26051,6 @@ CREATE SEQUENCE user_info_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.user_info_id_seq OWNER TO postgres;
 
 --
 -- Name: user_info_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -29891,8 +29584,6 @@ ALTER TABLE ONLY user_info
 --
 
 REVOKE ALL ON SCHEMA public FROM PUBLIC;
-REVOKE ALL ON SCHEMA public FROM postgres;
-GRANT ALL ON SCHEMA public TO postgres;
 GRANT ALL ON SCHEMA public TO PUBLIC;
 
 

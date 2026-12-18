@@ -39,7 +39,7 @@ import jp.ecom_plat.saigaitask.service.db.Sip4dinfotypeInfoService;
 import jp.ecom_plat.saigaitask.service.db.Sip4duploadInfoService;
 import jp.ecom_plat.saigaitask.service.db.TrackDataService;
 import jp.ecom_plat.saigaitask.service.ecommap.FileUploadService;
-import net.sf.json.JSONObject;
+import org.json.JSONObject;
 
 /**
  * GeoTIFF登録機能
@@ -250,7 +250,7 @@ public class GeotiffAction extends AbstractAction {
 		// 地図追加の選択状況を取得
 		TrackData trackData = trackDataService.findById(loginDataDto.getTrackdataid());
 		boolean isTraining = trackData!=null && trackData.trainingplandataid!=null && trackData.trainingplandataid > 0;
-		net.sf.json.JSONObject sessionMetadatas = isTraining ? sessionmetadataDataService.getTrainingsessionMetadatas() : sessionmetadataDataService.getSessionMetadatas();
+		org.json.JSONObject sessionMetadatas = isTraining ? sessionmetadataDataService.getTrainingsessionMetadatas() : sessionmetadataDataService.getSessionMetadatas();
 		// メニューIDパラメータが指定されないので、全部渡す
 		model.put("sessionMetadatas", sessionMetadatas);
 

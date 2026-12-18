@@ -1163,6 +1163,7 @@ SaigaiTask.Page.Map = function(option) {
 				: originalWmsSource.getUrls()[0];
 			var wmsParams = $.extend(true, {}, originalWmsSource.getParams());
 			wmsParams.LAYERS = layerData.layerId;
+			if (!!time) wmsParams.time = time.toISOString();
 			wmsParams.keys = sourceLayerInfo.authkey;
 			wmsParams.STYLES = sourceLayerInfo.styleId || "";
 			var featureIdColumn = sourceLayerInfo.timeSeriesType == SaigaiTask.Map.Layer.TimeSeriesType.HISTORY

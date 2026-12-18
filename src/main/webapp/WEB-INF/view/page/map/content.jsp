@@ -104,9 +104,9 @@ Ext.onReady(function() {
 			initialized = true;
 			try {
 				$("#copilot-question").text(options.questionText || "");
-				SaigaiTask.PageURL.setInitParams({
-					questionId: "${questionId}", copilot: true, fullscreen: true
-				});
+				var initParams = { questionId: "${questionId}", copilot: true, fullscreen: true };
+				if (options.time) initParams.time = options.time;
+				SaigaiTask.PageURL.setInitParams(initParams);
 				SaigaiTask.Page.fullscreen = true;
 				SaigaiTask.Page.othermenu = true;
 				SaigaiTask.Page.training = options.training;
@@ -151,7 +151,11 @@ Ext.onReady(function() {
 				console.error("Failed to initialize Copilot map", error);
 			}
 		});
-	}).fail(function() {
+	}).fail(function(xhr) {
+		if (xhr.status === 403) {
+			status.text("この相談は別の災害で行われたものです。該当の災害に切り替えてから開いてください。").prop("hidden", false);
+			return;
+		}
 		status.text(lang.__("Failed to load map.")).prop("hidden", false);
 	});
 });

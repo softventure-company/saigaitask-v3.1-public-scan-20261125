@@ -10,7 +10,6 @@ CREATE TABLE multilangmes_info(
   message         text      not null,
   CONSTRAINT multilangmes_info_pkey PRIMARY KEY (id)
 );
-ALTER TABLE multilangmes_info OWNER TO postgres;
 COMMENT ON TABLE  multilangmes_info IS '言語メッセージ情報';
 COMMENT ON COLUMN multilangmes_info.id              IS 'ID';
 COMMENT ON COLUMN multilangmes_info.multilanginfoid IS '言語情報ID';

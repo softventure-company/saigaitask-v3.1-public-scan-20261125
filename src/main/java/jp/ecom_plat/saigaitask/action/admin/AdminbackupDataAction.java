@@ -24,8 +24,9 @@ import jp.ecom_plat.saigaitask.service.db.AdminbackupDataService;
 import jp.ecom_plat.saigaitask.util.JqGridUtil;
 import jp.ecom_plat.saigaitask.util.TimeUtil;
 import jp.ecom_plat.saigaitask.util.RequestParamUtil;
-import net.sf.json.JSONArray;
-import net.sf.json.JSONObject;
+
+import org.json.JSONArray;
+import org.json.JSONObject;
 
 @jp.ecom_plat.saigaitask.action.RequestScopeController
 @RequestMapping("/admin/adminbackupData")
@@ -85,7 +86,7 @@ public class AdminbackupDataAction extends AbstractAdminAction<AdminbackupData> 
 				jsonRec.put("admin", rec.admin ? "○" : "");
 				jsonRec.put("path", rec.path);
 				jsonRec.put("registtime", TimeUtil.convertTimestamp2(rec.registtime.toString()));				
-				jsonList.add(jsonRec);
+				jsonList.put(jsonRec);
 			}
         }
         

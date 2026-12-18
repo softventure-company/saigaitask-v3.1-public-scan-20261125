@@ -13,7 +13,6 @@ CREATE TABLE meteowarningcode_master (
     disporder integer NOT NULL,
     valid boolean DEFAULT true NOT NULL
 );
-ALTER TABLE public.meteowarningcode_master OWNER TO postgres;
 
 COMMENT ON TABLE meteowarningcode_master IS '警戒情報コードマスタ';
 COMMENT ON COLUMN meteowarningcode_master.id IS 'ID';
@@ -51,7 +50,6 @@ CREATE TABLE en.meteowarningcode_master (
     disporder integer NOT NULL,
     valid boolean DEFAULT true NOT NULL
 );
-ALTER TABLE en.meteowarningcode_master OWNER TO postgres;
 
 COMMENT ON TABLE en.meteowarningcode_master IS '警戒情報コードマスタ';
 COMMENT ON COLUMN en.meteowarningcode_master.id IS 'ID';

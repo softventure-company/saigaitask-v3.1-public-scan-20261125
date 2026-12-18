@@ -52,7 +52,7 @@ public class LocationInfoAction extends AbstractAction {
 			// 同一の入力者名どうしで排他を行う
 			synchronized (syncObj) {
 				// 位置情報の更新
-				JSONObject ret = locationInfoService.update(loginDataDto, loginDataDto.getLocalgovInfo(), longitude, latitude, null, null, false, xicsOnly);
+				JSONObject ret = locationInfoService.update(loginDataDto, loginDataDto.getLocalgovInfo(), longitude, latitude, null, xicsOnly);
 				result.put("update", ret);
 				if (ret.has("deviceId"))
 					deviceId = ret.optString("deviceId");

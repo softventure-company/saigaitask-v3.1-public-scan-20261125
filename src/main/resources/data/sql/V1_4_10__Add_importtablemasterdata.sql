@@ -24,7 +24,6 @@ CREATE TABLE importtablemaster_data (
 );
 
 
-ALTER TABLE public.importtablemaster_data OWNER TO postgres;
 COMMENT ON TABLE importtablemaster_data IS 'インポートテーブルマスター情報';
 COMMENT ON COLUMN importtablemaster_data.id IS 'ID';
 COMMENT ON COLUMN importtablemaster_data.localgovinfoid IS '自治体ID';

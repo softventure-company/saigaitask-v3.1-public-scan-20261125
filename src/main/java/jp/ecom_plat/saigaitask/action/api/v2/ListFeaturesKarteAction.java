@@ -35,8 +35,8 @@ import jp.ecom_plat.saigaitask.service.db.MobileqrcodeInfoService;
 import jp.ecom_plat.saigaitask.service.db.TablelistcolumnInfoService;
 import jp.ecom_plat.saigaitask.service.db.TablelistkarteInfoService;
 import jp.ecom_plat.saigaitask.service.db.TablemasterInfoService;
-import net.sf.json.JSONArray;
-import net.sf.json.JSONObject;
+import org.json.JSONArray;
+import org.json.JSONObject;
 
 @RequestScopeController
 public class ListFeaturesKarteAction extends AbstractApiAction {
@@ -145,7 +145,7 @@ public class ListFeaturesKarteAction extends AbstractApiAction {
 			result.put("attrinfos", new JSONArray());
 			result.put("values", new JSONArray());
 			result.put("files", new JSONArray());
-			results.add(result);
+			results.put(result);
 			return responseJSONObject(results);
 		}
 		long menuinfoid = menutaskmenuInfo.menuinfoid;
@@ -191,7 +191,7 @@ public class ListFeaturesKarteAction extends AbstractApiAction {
 						obj.put("editable", tablelistkarteInfo.editable);
 						// 値をカラム情報と一緒に格納
 						obj.put("value", value);
-						attrInfos.add(obj);
+						attrInfos.put(obj);
 					}
 				}
 				// カルテ情報がなければ、テーブルリストカラム情報の設定を流用
@@ -199,6 +199,7 @@ public class ListFeaturesKarteAction extends AbstractApiAction {
 					List<TablelistcolumnInfo> tablelistcolumnInfos = tablelistcolumnInfoService.findByMenutableInfoId(menutableInfo.id);
 
 					for(TablelistcolumnInfo colinfo : tablelistcolumnInfos) {
+						//JSONObject obj = new JSONObject();
 						JSONObject obj = new JSONObject();
 						String attrid = colinfo.attrid;
 						String value = resultList == null ? "" : resultList.getAttrResult(attrid).getAttrValue();
@@ -215,7 +216,7 @@ public class ListFeaturesKarteAction extends AbstractApiAction {
 						obj.put("editable", colinfo.editable);
 						// 値をカラム情報と一緒に格納
 						obj.put("value", value);
-						attrInfos.add(obj);
+						attrInfos.put(obj);
 					}
 				}
 				// 出力準備
@@ -225,7 +226,7 @@ public class ListFeaturesKarteAction extends AbstractApiAction {
 				result.put("gid", gid);
 				result.put("attrinfos", attrInfos);
 				result.put("files", files);
-				results.add(result);
+				results.put(result);
 				responseJSONObject(results);
 			}
 		}catch (Exception e) {
@@ -250,7 +251,7 @@ public class ListFeaturesKarteAction extends AbstractApiAction {
 			FileResult fileResult = resultList.getFileResult(i);
 			obj.put("title", fileResult.title);
 			obj.put("url", fileResult.url);
-			files.add(obj);
+			files.put(obj);
 		}
 		return files;
 	}

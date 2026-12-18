@@ -138,7 +138,6 @@ import jp.ecom_plat.saigaitask.util.PublicCommonsUtils;
 //import jp.ecom_plat.saigaitask.util.StringUtil;
 import jp.ne.publiccommons.xml.pcxml1._1_5.body.antidisasterheadquarter.EnumTypeStatus;
 import jp.ne.publiccommons.xml.pcxml1._1_5.body.evacuation.EnumTypeIssueOrLift;
-import net.sf.saxon.TransformerFactoryImpl;
 import oasis.names.tc.emergency.edxl.de._1.EDXLDistributionType;
 
 
@@ -2133,7 +2132,7 @@ public class PublicCommonsService extends AbstractPublicCommonsService {
 		InputStream in = null;
 		try {
 			in = getResource("pcommons_template.xsl").openStream();
-			TransformerFactory transformerFactory = new TransformerFactoryImpl();
+			TransformerFactory transformerFactory = TransformerFactory.newInstance();
 			StreamSource transSource = new StreamSource(in);
 			Transformer transformer = transformerFactory.newTransformer(transSource);
 			StreamSource source = new StreamSource(file);

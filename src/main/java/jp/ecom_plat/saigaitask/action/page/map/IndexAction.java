@@ -317,6 +317,11 @@ public class IndexAction extends AbstractPageAction {
 	public String createEMapContents(Map<String,Object>model, @Valid @ModelAttribute MapApiForm mapApiForm){
 		boolean success = false;
 		String msg = null;
+		boolean isTraining = false;
+		if(loginDataDto.getTrackdataid()!=0L) {
+			TrackData trackData = trackDataService.findById(loginDataDto.getTrackdataid());
+			isTraining = trackData!=null&&trackData.trainingplandataid!=null && trackData.trainingplandataid > 0;
+		}
 
 		try {
 			String layerId = mapApiForm.layer;
@@ -462,14 +467,13 @@ public class IndexAction extends AbstractPageAction {
 						triggerAlertService.trigger(master.id, attrId, afterValue);
 					}
 				}
-
 				//データ転送
 				DatatransferInfo transinfo = datatransferInfoService.findByTablemasterInfoIdAndValid(master.id);
 				if (transinfo != null)
 					dataTransferService.transferData(transinfo, loginDataDto.getTrackdataid());
 
 				success = true;
-				testAskMaplayer(layerId, String.valueOf(featureId));
+				testAskMaplayer(layerId, String.valueOf(featureId), isTraining);
 			} catch (Exception e) {
 				success = false;
 				msg = e.getMessage();
@@ -562,6 +566,11 @@ public class IndexAction extends AbstractPageAction {
 	public String updateEMapContents(Map<String,Object>model, @Valid @ModelAttribute MapApiForm mapApiForm){
 		boolean success = false;
 		String msg = null;
+		boolean isTraining = false;
+		if(loginDataDto.getTrackdataid() != 0L) {
+			TrackData trackData = trackDataService.findById(loginDataDto.getTrackdataid());
+			isTraining = trackData!=null&&trackData.trainingplandataid!=null && trackData.trainingplandataid > 0;
+		}
 
 		try {
 			try {
@@ -657,7 +666,7 @@ public class IndexAction extends AbstractPageAction {
 				 }
 				logger.info("Update success: " + success);
 				if (success) {
-					testAskMaplayer(realLayerId, String.valueOf(featureId));
+					testAskMaplayer(realLayerId, String.valueOf(featureId), isTraining);
 				}
 
 			} catch(ServiceException e) {
@@ -692,13 +701,21 @@ public class IndexAction extends AbstractPageAction {
 		return null;
 	}
 
-	private void testAskMaplayer(String realLayerId, String featureId) {
+	private void testAskMaplayer(String realLayerId, String featureId, boolean isTraining) {
 		try {
 			long localgovinfoid = loginDataDto.getLocalgovinfoid();
 			List<TablemasterInfo> tablemasterInfos = tablemasterInfoService.findByAiflagtype(1, localgovinfoid);
+			String layerId ="";
 			for (TablemasterInfo tmi : tablemasterInfos) {
-				logger.info("tablemasterInfo:"+tmi.layerid + "realLayerId: " + realLayerId + " featureId: " + featureId);
-				if (!realLayerId.equals(tmi.layerid)) continue;
+				layerId = tmi.layerid;
+				if(isTraining){
+					layerId = tmi.traininglayerid;
+				}
+				logger.info("tablemasterInfo:"+ layerId + "realLayerId: " + realLayerId + " featureId: " + featureId);
+				if (!realLayerId.equals(layerId)){
+					logger.info("realLayerId does not match tablemasterInfo layerid, skipping.");
+					continue; // レイヤIDが一致しない場合はスキップ
+				} 
 				List<UUID> uuids = new ArrayList<>();
 				String sql = "SELECT _uuid FROM " + jp.ecom_plat.map.util.StringUtils.escapeSql(realLayerId) + " WHERE _orgid = ? order by time_to desc limit 1";
 				try (Connection conn = dataSource.getConnection();
@@ -715,7 +732,7 @@ public class IndexAction extends AbstractPageAction {
 				}
 				if (!uuids.isEmpty()) {
 					askGeminiService.askMaplayerAsync(List.copyOf(uuids), localgovinfoid,
-						loginDataDto.getEcomUser(), loginDataDto.getLoginName());
+						loginDataDto.getEcomUser(), loginDataDto.getLoginName(), loginDataDto.getTrackdataid());
 				}
 				break;
 			}
@@ -1408,13 +1425,13 @@ public class IndexAction extends AbstractPageAction {
 					JSONObject json = new JSONObject(param);
 					if(0<json.length()) {
 						// セッションに保存されたデータを用意する
-						net.sf.json.JSONObject layerandback = loginDataDto.getLayerandback();
+						org.json.JSONObject layerandback = loginDataDto.getLayerandback();
 						if(layerandback==null) {
-							layerandback = new net.sf.json.JSONObject();
+							layerandback = new org.json.JSONObject();
 							loginDataDto.setLayerandback(layerandback);
 						}
-						if(!layerandback.has(key)) layerandback.put(key, new net.sf.json.JSONObject());
-						net.sf.json.JSONObject sessionJSON = (net.sf.json.JSONObject) layerandback.get(key);
+						if(!layerandback.has(key)) layerandback.put(key, new org.json.JSONObject());
+						org.json.JSONObject sessionJSON = (org.json.JSONObject) layerandback.get(key);
 
 						// ユーザから送られた状態で上書き保存する
 						@SuppressWarnings("unchecked")
@@ -1439,13 +1456,13 @@ public class IndexAction extends AbstractPageAction {
 					JSONObject json = new JSONObject(param);
 					if(0<json.length()) {
 						// セッションに保存されたデータを用意する
-						net.sf.json.JSONObject expandedlayers = loginDataDto.getExpandedlayers();
+						org.json.JSONObject expandedlayers = loginDataDto.getExpandedlayers();
 						if(expandedlayers==null) {
-							expandedlayers = new net.sf.json.JSONObject();
+							expandedlayers = new org.json.JSONObject();
 							loginDataDto.setExpandedlayers(expandedlayers);
 						}
-						if(!expandedlayers.has(key)) expandedlayers.put(key, new net.sf.json.JSONObject());
-						net.sf.json.JSONObject sessionJSON = (net.sf.json.JSONObject) expandedlayers.get(key);
+						if(!expandedlayers.has(key)) expandedlayers.put(key, new org.json.JSONObject());
+						org.json.JSONObject sessionJSON = (org.json.JSONObject) expandedlayers.get(key);
 
 						// ユーザから送られた状態で上書き保存する
 						@SuppressWarnings("unchecked")
@@ -1485,25 +1502,26 @@ public class IndexAction extends AbstractPageAction {
 			}
 
 			//net.sf.json.JSONArray records = mapApiForm.records;
-			net.sf.json.JSONArray records = (net.sf.json.JSONArray)net.sf.json.JSONSerializer.toJSON(mapApiForm.records);
+			//org.json.JSONArray records = (org.json.JSONArray)net.sf.json.JSONSerializer.toJSON(mapApiForm.records);
+			org.json.JSONArray records = new JSONArray(mapApiForm.records);
 
-			if(records.size()==1) {
+			if(records.length()==1) {
 				// net.sf.json.JSONArray の場合、配列が2重になってしまうことがあるので、
 				// 2重になってたら外す
 				Object first = records.get(0);
-				if(first instanceof net.sf.json.JSONArray) {
-					records = (net.sf.json.JSONArray) first;
+				if(first instanceof org.json.JSONArray) {
+					records = (org.json.JSONArray) first;
 				}
 			}
 			// net.sf.json.JSONObject sessionMetadatas = isTraining ? loginDataDto.getTrainingsessionMetadatas() : loginDataDto.getSessionMetadatas();
-			net.sf.json.JSONObject sessionMetadatas = isTraining ? sessionmetadataDataService.getTrainingsessionMetadatas() : sessionmetadataDataService.getSessionMetadatas();
+			org.json.JSONObject sessionMetadatas = isTraining ? sessionmetadataDataService.getTrainingsessionMetadatas() : sessionmetadataDataService.getSessionMetadatas();
 			ISO8601Formatter formatter = new ISO8601Formatter();
 			String userUpdateTime = formatter.format(new Date());
-			for(int i=0; i<records.size(); i++) {
+			for(int i=0; i<records.length(); i++) {
 				try {
-					net.sf.json.JSONObject record =  records.getJSONObject(i);
+					org.json.JSONObject record =  records.getJSONObject(i);
 					// eコミマップのレイヤ
-					if(record.containsKey("layerId")) {
+					if(record.has("layerId")) {
 						Long menuinfoid = record.getLong("menuinfoid");
 						String layerId = record.getString("layerId");
 						String state = record.getString("state");
@@ -1529,7 +1547,7 @@ public class IndexAction extends AbstractPageAction {
 					else {
 						// セッションに保存された外部地図レイヤか
 						boolean sessionExternalMapLayer = true;
-						if(record.containsKey("sessionExternalMapLayer")) sessionExternalMapLayer = record.getBoolean("sessionExternalMapLayer");
+						if(record.has("sessionExternalMapLayer")) sessionExternalMapLayer = record.getBoolean("sessionExternalMapLayer");
 						if(sessionExternalMapLayer){
 							Long menuinfoid = record.getLong("menuinfoid");
 							String metadataid = record.getString("metadataid");
@@ -1544,9 +1562,9 @@ public class IndexAction extends AbstractPageAction {
 								keys.add("all"); // すべての地図に追加したレコードを取得
 								for(String key : keys) {
 									if(sessionMetadatas.has(key)) {
-										net.sf.json.JSONObject sessionRecords = sessionMetadatas.getJSONObject(key);
+										org.json.JSONObject sessionRecords = sessionMetadatas.getJSONObject(key);
 										if(sessionRecords.has(sessionRecordsKey)) {
-											net.sf.json.JSONObject sessionRecord = sessionRecords.getJSONObject(sessionRecordsKey);
+											org.json.JSONObject sessionRecord = sessionRecords.getJSONObject(sessionRecordsKey);
 											// 透過度を更新
 											String recordKey = "layeropacity";
 											if(record.has(recordKey)) {
@@ -1567,9 +1585,9 @@ public class IndexAction extends AbstractPageAction {
 								if("add-all".equals(state) || "add-map".equals(state) || "remove-map".equals(state)) key = "all"; // 全ての地図に追加の場合は、メニューIDではなく、allに追加する
 								// なければ作成
 								if(sessionMetadatas.has(key)==false) {
-									sessionMetadatas.put(key, new net.sf.json.JSONObject());
+									sessionMetadatas.put(key, new org.json.JSONObject());
 								}
-								net.sf.json.JSONObject sessionRecords = sessionMetadatas.getJSONObject(key);
+								org.json.JSONObject sessionRecords = sessionMetadatas.getJSONObject(key);
 								// 更新
 								sessionRecords.put(sessionRecordsKey, record);
 								// すべてに追加時に削除レコードがあるメニューには追加されないので、削除レコードを消しておく
@@ -1582,7 +1600,7 @@ public class IndexAction extends AbstractPageAction {
 											// メニューごとの設定は削除しておく（removeもaddも）
 											// 余計なデータが溜まらないように add もついでに削除する
 											sessionRecords = sessionMetadatas.getJSONObject(key);
-											if(sessionRecords.containsKey(sessionRecordsKey)) {
+											if(sessionRecords.has(sessionRecordsKey)) {
 												sessionRecords.remove(sessionRecordsKey);
 											}
 										}
@@ -1595,7 +1613,7 @@ public class IndexAction extends AbstractPageAction {
 							externalmapdataInfoService.setLayeropacity(record.getString("metadataid"), record.getDouble("layeropacity"));
 						}
 					}
-				} catch (net.sf.json.JSONException e) {
+				} catch (org.json.JSONException e) {
 					logger.error(loginDataDto.logInfo(), e);
 				}
 			}
@@ -2161,21 +2179,22 @@ public class IndexAction extends AbstractPageAction {
 			//有効
 			if(lInfo != null && lInfo.valid){
 
-				net.sf.json.JSONArray landmarkData = (net.sf.json.JSONArray)net.sf.json.JSONSerializer.toJSON(mapApiForm.landmarkData);
+				//org.json.JSONArray landmarkData = (org.json.JSONArray)net.sf.json.JSONSerializer.toJSON(mapApiForm.landmarkData);
+				org.json.JSONArray landmarkData = new JSONArray(mapApiForm.landmarkData);
 
-				if(landmarkData.size()==1) {
+				if(landmarkData.length()==1) {
 					// net.sf.json.JSONArray の場合、配列が2重になってしまうことがあるので、
 					// 2重になってたら外す
 					Object first = landmarkData.get(0);
-					if(first instanceof net.sf.json.JSONArray) {
-						landmarkData = (net.sf.json.JSONArray) first;
+					if(first instanceof org.json.JSONArray) {
+						landmarkData = (org.json.JSONArray) first;
 					}
 				}
 
 				String landmark = "";//返り値用
 
-				for(int i=0; i<landmarkData.size(); i++) {
-					net.sf.json.JSONObject record = landmarkData.getJSONObject(i);
+				for(int i=0; i<landmarkData.length(); i++) {
+					org.json.JSONObject record = landmarkData.getJSONObject(i);
 					landmark = record.getString("landmark");
 					double lon = record.getDouble("lon");
 					double lat = record.getDouble("lat");
@@ -2245,22 +2264,23 @@ public class IndexAction extends AbstractPageAction {
 			if(lInfo != null && lInfo.valid){
 
 				//net.sf.json.JSONArray landmarkData = mapApiForm.landmarkData;
-				net.sf.json.JSONArray landmarkData = (net.sf.json.JSONArray)net.sf.json.JSONSerializer.toJSON(mapApiForm.landmarkData);
+				//org.json.JSONArray landmarkData = (org.json.JSONArray)net.sf.json.JSONSerializer.toJSON(mapApiForm.landmarkData);
+				org.json.JSONArray landmarkData = new JSONArray(mapApiForm.landmarkData);
 
-				if(landmarkData.size()==1) {
+				if(landmarkData.length()==1) {
 					// net.sf.json.JSONArray の場合、配列が2重になってしまうことがあるので、
 					// 2重になってたら外す
 					Object first = landmarkData.get(0);
-					if(first instanceof net.sf.json.JSONArray) {
-						landmarkData = (net.sf.json.JSONArray) first;
+					if(first instanceof org.json.JSONArray) {
+						landmarkData = (org.json.JSONArray) first;
 					}
 				}
 
 				//結果をjsonArrayで出力
 				JSONArray jsonArr = new JSONArray();
 
-				for(int i=0; i<landmarkData.size(); i++) {
-					net.sf.json.JSONObject record = landmarkData.getJSONObject(i);
+				for(int i=0; i<landmarkData.length(); i++) {
+					org.json.JSONObject record = landmarkData.getJSONObject(i);
 
 					//データセット
 					LandmarkData lData = new LandmarkData();

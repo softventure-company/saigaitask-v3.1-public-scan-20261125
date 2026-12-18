@@ -43,7 +43,7 @@ import jp.ecom_plat.saigaitask.service.ecommap.FileUploadService;
 import jp.ecom_plat.saigaitask.service.multilang.ImportService;
 import jp.ecom_plat.saigaitask.util.FileUtil;
 import jp.ecom_plat.saigaitask.util.SaigaiTaskLangUtils;
-import net.sf.json.JSONObject;
+import org.json.JSONObject;
 
 @jp.ecom_plat.saigaitask.action.RequestScopeController
 @RequestMapping(value="/admin/multilang/import")

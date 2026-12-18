@@ -33,7 +33,7 @@ import jp.ecom_plat.saigaitask.service.db.NoticedefaultInfoService;
 import jp.ecom_plat.saigaitask.util.EnvUtil;
 import jp.ecom_plat.saigaitask.util.JqGridUtil;
 import jp.ecom_plat.saigaitask.util.StringUtil;
-import net.sf.json.JSONObject;
+import org.json.JSONObject;
 
 /**
  * 通知デフォルト情報のアクションクラス
@@ -139,7 +139,7 @@ public class NoticedefaultInfoAction extends AbstractAdminAction<NoticedefaultIn
 			json.put(JQG_PAGER_RECORDS, count); //総結果件数
 			json.put(JQG_PAGER_TOTAL, totalPages);  //総ページ数
 			json.put(JQG_USERDATA, userdata); //ユーザーデータ
-			json.put(JQG_PAGER_ROWS, jsonForCyclicalReferences(list));   //結果一覧
+			json.put(JQG_PAGER_ROWS, StringUtil.jsonArrayForCyclicalReferences(list));   //結果一覧
 
 			//レスポンスへ出力
 			responseService.responseJson(json);
@@ -184,7 +184,7 @@ public class NoticedefaultInfoAction extends AbstractAdminAction<NoticedefaultIn
 				noticedefaultInfoService.insert(entity);
 				//採番したキー値を返却
 				JSONObject json = new JSONObject();
-				json.put(JQG_NEW_ENTITY, StringUtil.jsonForCyclicalReferences(entity));
+				json.put(JQG_NEW_ENTITY, StringUtil.jsonObjectForCyclicalReferences(entity));
 				responseService.responseJson(json);
 			//編集
 			}else if(JQG_OPER_EDIT.equals(oper)) {
@@ -208,7 +208,7 @@ public class NoticedefaultInfoAction extends AbstractAdminAction<NoticedefaultIn
 							List<PropertyName<?>> updateExcludesList = new ArrayList<PropertyName<?>>();
 							//更新実行
 							noticedefaultInfoService.update(entity, updateExcludesAry);
-							json.put(JQG_EDIT_ENTITY, StringUtil.jsonForCyclicalReferences(entity));
+							json.put(JQG_EDIT_ENTITY, StringUtil.jsonObjectForCyclicalReferences(entity));
 							responseService.responseJson(json);
 						}else{
 							//変更されている場合、更新せずにリフレッシュをユーザーに促すメッセージを返却。
@@ -328,9 +328,9 @@ public class NoticedefaultInfoAction extends AbstractAdminAction<NoticedefaultIn
 
 				//返却値セット
 				if("localgov_info".equals(tableName)){
-					json.put(JQG_SELECT_TAG, StringUtil.json(JqGridUtil.createSelectTagList(parentList, codeColumn, Names.localgovInfo().pref().toString(), Names.localgovInfo().city().toString())));   //結果一覧
+					json.put(JQG_SELECT_TAG, StringUtil.jsonArray(JqGridUtil.createSelectTagList(parentList, codeColumn, Names.localgovInfo().pref().toString(), Names.localgovInfo().city().toString())));   //結果一覧
 				}else{
-					json.put(JQG_SELECT_TAG, StringUtil.json(JqGridUtil.createSelectTagList(parentList, codeColumn, decodeColumn)));   //結果一覧
+					json.put(JQG_SELECT_TAG, StringUtil.jsonArray(JqGridUtil.createSelectTagList(parentList, codeColumn, decodeColumn)));   //結果一覧
 				}
 			}
 

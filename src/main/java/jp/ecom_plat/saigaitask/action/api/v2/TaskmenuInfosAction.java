@@ -25,8 +25,8 @@ import jp.ecom_plat.saigaitask.service.db.MenuprocessInfoService;
 import jp.ecom_plat.saigaitask.service.db.MenutaskInfoService;
 import jp.ecom_plat.saigaitask.service.db.MenutaskmenuInfoService;
 import jp.ecom_plat.saigaitask.service.db.MobileqrcodeInfoService;
-import net.sf.json.JSONArray;
-import net.sf.json.JSONObject;
+import org.json.JSONArray;
+import org.json.JSONObject;
 
 /**
  * メニュータスク情報のAPIアクション
@@ -135,10 +135,10 @@ public class TaskmenuInfosAction extends AbstractApiAction
 				jsonobj.put("name", menuInfo.name);
 				jsonobj.put("menutypeid", menuInfo.menutypeid);
 				jsonobj.put("menuid", menuInfo.id);
-				results.add(jsonobj);
+				results.put(jsonobj);
 			}
 		}
-		jsonresult.put("total", results.size());
+		jsonresult.put("total", results.length());
 		jsonresult.put("results", results);
 		responseJSONObject(jsonresult);
 	}

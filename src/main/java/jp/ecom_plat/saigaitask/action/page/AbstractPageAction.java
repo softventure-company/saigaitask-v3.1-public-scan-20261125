@@ -378,8 +378,8 @@ public abstract class AbstractPageAction extends AbstractAction {
 		} catch(UnsupportedEncodingException e) {
 			throw new ServiceException(e);
 		}
-		if(pageDto.getFormJSON()==null) pageDto.setFormJSON(new net.sf.json.JSONObject());
-		pageDto.getFormJSON().putAll(param);
+		if(pageDto.getFormJSON()==null) pageDto.setFormJSON(new org.json.JSONObject());
+		param.forEach(pageDto.getFormJSON()::put);
 
 		//アラームの間隔
 		pageDto.setAlarmInterval(loginDataDto.getAlarmInterval()*1000);

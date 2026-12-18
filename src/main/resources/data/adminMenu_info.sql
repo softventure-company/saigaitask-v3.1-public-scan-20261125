@@ -92,8 +92,8 @@ insert into adminmenu_info (classify,name,level,publicmode,groupid,unitid,url,va
 insert into adminmenu_info (classify,name,level,publicmode,groupid,unitid,url,valid) values('001014005000000000000','Tool box info',3,1,0,0,'../toolboxData', TRUE);
 insert into adminmenu_info (classify,name,level,publicmode,groupid,unitid,url,valid) values('001014006000000000000','post-appli authorized QR setting',3,1,0,0,'../mobileqrcodeInfo', TRUE);
 insert into adminmenu_info (classify,name,level,publicmode,groupid,unitid,url,valid) values('001014007000000000000','Status monitor',3,1,0,0,'../statusmonitorInfo', TRUE);	/* 追加 2019/01 SV */
-insert into adminMenu_info (classify,name,level,publicmode,groupid,unitid,url,valid) values('001015000000000000000','AI',2,0,0,0,'',TRUE);
-insert into adminMenu_info (classify,name,level,publicmode,groupid,unitid,url,valid) values('001015001000000000000','AIプロンプト管理',3,0,0,0,'../aipromptmngInfo',TRUE);
+insert into adminMenu_info (classify,name,level,publicmode,groupid,unitid,url,valid) values('001015000000000000000','AI',2,1,0,0,'',TRUE);
+insert into adminMenu_info (classify,name,level,publicmode,groupid,unitid,url,valid) values('001015001000000000000','AIプロンプト管理',3,1,0,0,'../aipromptmngInfo',TRUE);
 insert into adminMenu_info (classify,name,level,publicmode,groupid,unitid,url,valid) values('002000000000000000000','System<!--2-->',1,0,0,0,'',TRUE);
 insert into adminMenu_info (classify,name,level,publicmode,groupid,unitid,url,valid) values('002001000000000000000','Login',2,0,0,0,'',TRUE);
 insert into adminMenu_info (classify,name,level,publicmode,groupid,unitid,url,valid) values('002001001000000000000','Disaster type',3,0,0,0,'../disasterMaster',FALSE);

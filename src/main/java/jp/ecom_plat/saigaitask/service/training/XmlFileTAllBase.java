@@ -42,8 +42,8 @@ import org.jdom2.xpath.XPathExpression;
 import jp.ecom_plat.saigaitask.util.SecureXml;
 import jp.ecom_plat.saigaitask.util.StringUtil;
 import jp.ecom_plat.saigaitask.util.TimeUtil;
-import net.sf.json.JSONArray;
-import net.sf.json.JSONObject;
+import org.json.JSONArray;
+import org.json.JSONObject;
 
 /**
  * XMLファイル編集
@@ -158,7 +158,7 @@ public class XmlFileTAllBase extends XmlFileBase{
 
 
 	/* (非 Javadoc)
-	 * @see jp.ecom_plat.saigaitask.service.training.XmlFileBase#jsonDataToFile(net.sf.json.JSONObject)
+	 * @see jp.ecom_plat.saigaitask.service.training.XmlFileBase#jsonDataToFile(org.json.JSONObject)
 	 */
 	@Override
 	boolean jsonDataToFile(JSONObject jsonIn, String strFileName, String strOrgFileName) throws Exception {
@@ -239,7 +239,7 @@ public class XmlFileTAllBase extends XmlFileBase{
 	}
 
 	/* (非 Javadoc)
-	 * @see jp.ecom_plat.saigaitask.service.training.XmlFileBase#fileToJsonData(net.sf.json.JSONObject)
+	 * @see jp.ecom_plat.saigaitask.service.training.XmlFileBase#fileToJsonData(org.json.JSONObject)
 	 */
 	@Override
 	boolean fileToJsonData(JSONObject jsonIn) throws Exception {
@@ -1217,7 +1217,7 @@ public class XmlFileTAllBase extends XmlFileBase{
 			Map<String, String> mapT = tableData.get(i);
 			mapTemp.put(mapT.get(XmlFileEditHelper.strConstLineUID), mapT);
 		}
-		for(int i = 0; i < array.size(); i++) {
+		for(int i = 0; i < array.length(); i++) {
 			XmlFileEditHelper.outputLog("setTableValue 5 2 i=" + i);
 			JSONObject obj = (JSONObject)array.get(i);
 			String strUID = obj.getString("datauid");

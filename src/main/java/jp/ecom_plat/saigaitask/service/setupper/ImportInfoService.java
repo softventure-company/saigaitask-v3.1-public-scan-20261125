@@ -473,6 +473,8 @@ public class ImportInfoService extends AbstractImportService {
 			if(newMapId==null) throw new ServiceException(lang.__("Unable to get {0} map ID after restoration.", "mapid="+oldMapId));
 		}
 		logger.info("mapid: "+oldMapId+" -> "+newMapId);
+		if (newMapId == null)
+			return null;
 		// 地図タイトルの更新
 		try {
 			MapDB mapDB = MapDB.getMapDB();
@@ -1042,6 +1044,8 @@ public class ImportInfoService extends AbstractImportService {
 			Map<Long, Long> trainingMapIdMap = new HashMap<>();
 			Map<String, Object> record;
 			while ((record = reader.readLine()) != null) {
+				if ("true".equals((String)record.get("deleted")))
+					continue;
 				mapIdMap.put(Long.valueOf((String)record.get("id")), Long.valueOf((String)record.get("mapid")));
 				trainingMapIdMap.put(Long.valueOf((String)record.get("id")), Long.valueOf((String)record.get("trainingmapid")));
 			}

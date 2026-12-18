@@ -34,7 +34,7 @@ import jp.ecom_plat.saigaitask.service.db.TrackDataService;
 import jp.ecom_plat.saigaitask.service.tagfunction.TagFunctionException;
 import jp.ecom_plat.saigaitask.service.tagfunction.TagFunctionService;
 import jp.ecom_plat.saigaitask.util.Constants;
-import net.sf.json.JSONObject;
+import org.json.JSONObject;
 
 import org.apache.logging.log4j.Logger;
 import org.apache.logging.log4j.LogManager;

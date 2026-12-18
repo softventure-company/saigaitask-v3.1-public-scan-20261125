@@ -72,7 +72,7 @@ import jp.ecom_plat.saigaitask.util.Constants;
 import jp.ecom_plat.saigaitask.util.EnvUtil;
 import jp.ecom_plat.saigaitask.util.JqGridUtil;
 import jp.ecom_plat.saigaitask.util.StringUtil;
-import net.sf.json.JSONObject;
+import org.json.JSONObject;
 /**
  * 班情報のアクションクラス
  */
@@ -210,7 +210,7 @@ public class GroupInfoAction extends AbstractAdminAction<GroupInfo> {
 			json.put(JQG_PAGER_RECORDS, count); //総結果件数
 			json.put(JQG_PAGER_TOTAL, totalPages);  //総ページ数
 			json.put(JQG_USERDATA, userdata); //ユーザーデータ
-			json.put(JQG_PAGER_ROWS, jsonForCyclicalReferences(list));   //結果一覧
+			json.put(JQG_PAGER_ROWS, StringUtil.jsonArrayForCyclicalReferences(list));   //結果一覧
 
 			//レスポンスへ出力
 			responseService.responseJson(json);
@@ -273,7 +273,7 @@ public class GroupInfoAction extends AbstractAdminAction<GroupInfo> {
 				}
 				//採番したキー値を返却
 				JSONObject json = new JSONObject();
-				json.put(JQG_NEW_ENTITY, StringUtil.jsonForCyclicalReferences(entity));
+				json.put(JQG_NEW_ENTITY, StringUtil.jsonObjectForCyclicalReferences(entity));
 				responseService.responseJson(json);
 			//編集
 			}else if(JQG_OPER_EDIT.equals(oper)) {
@@ -332,7 +332,7 @@ public class GroupInfoAction extends AbstractAdminAction<GroupInfo> {
 							updateExcludesAry = updateExcludesList.toArray(new PropertyName[updateExcludesList.size()]);
 							//更新実行
 							groupInfoService.update(entity, updateExcludesAry);
-							json.put(JQG_EDIT_ENTITY, StringUtil.jsonForCyclicalReferences(entity));
+							json.put(JQG_EDIT_ENTITY, StringUtil.jsonObjectForCyclicalReferences(entity));
 							responseService.responseJson(json);
 							//ログイン情報を更新
 							// 班でログインしている場合のみ
@@ -501,9 +501,9 @@ public class GroupInfoAction extends AbstractAdminAction<GroupInfo> {
 
 				//返却値セット
 				if("localgov_info".equals(tableName)){
-					json.put(JQG_SELECT_TAG, StringUtil.json(JqGridUtil.createSelectTagList(parentList, codeColumn, Names.localgovInfo().pref().toString(), Names.localgovInfo().city().toString())));   //結果一覧
+					json.put(JQG_SELECT_TAG, StringUtil.jsonArray(JqGridUtil.createSelectTagList(parentList, codeColumn, Names.localgovInfo().pref().toString(), Names.localgovInfo().city().toString())));   //結果一覧
 				}else{
-					json.put(JQG_SELECT_TAG, StringUtil.json(JqGridUtil.createSelectTagList(parentList, codeColumn, decodeColumn)));   //結果一覧
+					json.put(JQG_SELECT_TAG, StringUtil.jsonArray(JqGridUtil.createSelectTagList(parentList, codeColumn, decodeColumn)));   //結果一覧
 				}
 			}
 
@@ -631,7 +631,7 @@ public class GroupInfoAction extends AbstractAdminAction<GroupInfo> {
 
 		JSONObject json = new JSONObject();
 		json.put(JQG_MESSAGE, lang.__("Logo image file upload complete."));
-		json.put(JQG_EDIT_ENTITY, StringUtil.jsonForCyclicalReferences(groupInfo));
+		json.put(JQG_EDIT_ENTITY, StringUtil.jsonObjectForCyclicalReferences(groupInfo));
 
 		responseService.responseJsonText(json);
 

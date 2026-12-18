@@ -17,8 +17,8 @@ import org.springframework.web.bind.annotation.ResponseBody;
 import jp.ecom_plat.saigaitask.action.api.AbstractApiAction;
 import jp.ecom_plat.saigaitask.entity.db.UnitInfo;
 import jp.ecom_plat.saigaitask.service.db.UnitInfoService;
-import net.sf.json.JSONArray;
-import net.sf.json.JSONObject;
+import org.json.JSONArray;
+import org.json.JSONObject;
 
 /**
  * ユニット情報のAPIアクション
@@ -60,12 +60,12 @@ public class UnitInfosAction extends AbstractApiAction{
 					JSONObject jsonobj = new JSONObject();
 					jsonobj.put("id", unitId);
 					jsonobj.put("name", unitName);
-					results.add(jsonobj);
+					results.put(jsonobj);
 				}
 			}
 
 			JSONObject jsonresult = new JSONObject();
-			jsonresult.put("total", results.size());
+			jsonresult.put("total", results.length());
 			jsonresult.put("results", results);
 			responseJSONObject(jsonresult);
 		}

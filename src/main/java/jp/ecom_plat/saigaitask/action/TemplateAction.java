@@ -47,8 +47,8 @@ import jp.ecom_plat.saigaitask.service.db.NoticeTemplateService;
 import jp.ecom_plat.saigaitask.service.db.NoticedefaultInfoService;
 import jp.ecom_plat.saigaitask.service.db.NoticetemplatetypeMasterService;
 import jp.ecom_plat.saigaitask.util.EnvUtil;
-import net.sf.json.JSONArray;
-import net.sf.json.JSONObject;
+import org.json.JSONArray;
+import org.json.JSONObject;
 
 /**
  * 定型文表示のアクションクラス
@@ -188,12 +188,12 @@ public class TemplateAction extends AbstractAction {
 					row.put("noticetypeid", type.name);
 					row.put("templateclass", template.templateclass);
 					String checked = templateId == template.id ? " checked" : "";
-					row.put("tempid", "<input id=\"templateid_" + (result.size() + 1) + "\" type=\"radio\" value=\"" + template.id + "\" name=\"templateid\"" + checked + " />");
+					row.put("tempid", "<input id=\"templateid_" + (result.length() + 1) + "\" type=\"radio\" value=\"" + template.id + "\" name=\"templateid\"" + checked + " />");
 					row.put("title", template.title);
 					row.put("content", template.content);
 					row.put("rowspan", rowspan);
 					rowspan = 0;
-					result.add(row);
+					result.put(row);
 				}
 			}
 
@@ -202,7 +202,7 @@ public class TemplateAction extends AbstractAction {
 			userData.put("templateclass", templateclass);
 
 			json.put(JQG_PAGER_PAGE, 1); //現在ページ番号
-			json.put(JQG_PAGER_RECORDS, result.size()); //総結果件数
+			json.put(JQG_PAGER_RECORDS, result.length()); //総結果件数
 			json.put(JQG_PAGER_TOTAL, 1);  //総ページ数
 			json.put(JQG_USERDATA, userData); //ユーザーデータ
 			json.put(JQG_PAGER_ROWS, result);   //結果一覧
@@ -250,18 +250,18 @@ public class TemplateAction extends AbstractAction {
 				//ラジオボタンの value に、テンプレート種別IDと区分を JSON 文字列で格納する
 				val.put("noticetemplatetypeid", template.noticetemplatetypeid);
 				val.put("templateclass", template.templateclass);
-				row.put("tempid", "<input id=\"templateid_" + (result.size() + 1) + "\" type=\"radio\" value=\""
+				row.put("tempid", "<input id=\"templateid_" + (result.length() + 1) + "\" type=\"radio\" value=\""
 						+ val.toString().replaceAll("\"", "&#34")
 						+ "\" name=\"templateid\" />");
 				row.put("noticetypeid", template.note);				//テンプレート種別名称（note を流用）
 				row.put("templateclass", template.templateclass);	//区分
-				result.add(row);
+				result.put(row);
 			}
 
 			json.put(JQG_PAGER_PAGE, 1); //現在ページ番号
-			json.put(JQG_PAGER_RECORDS, result.size()); //総結果件数
+			json.put(JQG_PAGER_RECORDS, result.length()); //総結果件数
 			json.put(JQG_PAGER_TOTAL, 1);  //総ページ数
-			json.put(JQG_USERDATA, null); //ユーザーデータ
+			json.put(JQG_USERDATA, JSONObject.NULL); //ユーザーデータ
 			json.put(JQG_PAGER_ROWS, result);   //結果一覧
 
 			//レスポンスへ出力
@@ -324,7 +324,7 @@ public class TemplateAction extends AbstractAction {
 				noticeTemplateService.insert(entity);
 				//採番したキー値を返却
 				JSONObject json = new JSONObject();
-				json.put(JQG_NEW_ENTITY, jp.ecom_plat.saigaitask.util.StringUtil.jsonForCyclicalReferences(entity));
+				json.put(JQG_NEW_ENTITY, jp.ecom_plat.saigaitask.util.StringUtil.jsonObjectForCyclicalReferences(entity));
 				//responseService.responseJson(json);
 				return new ResponseEntity<String>(json.toString(), httpHeaders, HttpStatus.OK);
 			}
@@ -353,7 +353,7 @@ public class TemplateAction extends AbstractAction {
 				noticeTemplateService.update(entity);
 				//テンプレートＩＤを返却
 				JSONObject json = new JSONObject();
-				json.put(JQG_NEW_ENTITY, jp.ecom_plat.saigaitask.util.StringUtil.jsonForCyclicalReferences(entity));
+				json.put(JQG_NEW_ENTITY, jp.ecom_plat.saigaitask.util.StringUtil.jsonObjectForCyclicalReferences(entity));
 				//responseService.responseJson(json);
 				return new ResponseEntity<String>(json.toString(), httpHeaders, HttpStatus.OK);
 			}

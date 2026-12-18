@@ -22,6 +22,7 @@ import jakarta.persistence.Table;
 @Entity
 @Table(name = "soboauth_info")
 @Generated(value = {"S2JDBC-Gen 2.4.45", "org.seasar.extension.jdbc.gen.internal.model.EntityModelFactoryImpl"}, date = "2025/07/04 15:30:04")
+@lombok.Getter @lombok.Setter
 public class SoboauthInfo implements Serializable {
 
     private static final long serialVersionUID = 1L;

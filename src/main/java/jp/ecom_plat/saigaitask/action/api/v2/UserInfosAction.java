@@ -18,8 +18,8 @@ import org.springframework.web.bind.annotation.ResponseBody;
 import jp.ecom_plat.saigaitask.action.api.AbstractApiAction;
 import jp.ecom_plat.saigaitask.entity.db.UserInfo;
 import jp.ecom_plat.saigaitask.service.db.UserInfoService;
-import net.sf.json.JSONArray;
-import net.sf.json.JSONObject;
+import org.json.JSONArray;
+import org.json.JSONObject;
 
 /**
  * ユーザ情報のAPIアクション
@@ -75,11 +75,11 @@ public class UserInfosAction extends AbstractApiAction
 				jsonobj.put("id", userId);
 				jsonobj.put("name", userName);
 				jsonobj.put("mobileno", userMobileno);
-				results.add(jsonobj);
+				results.put(jsonobj);
 			}
 
 			JSONObject jsonresult = new JSONObject();
-			jsonresult.put("total", results.size());
+			jsonresult.put("total", results.length());
 			jsonresult.put("results", results);
 			responseJSONObject(jsonresult);
 		}

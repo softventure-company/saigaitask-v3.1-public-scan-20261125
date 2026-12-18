@@ -117,8 +117,9 @@ public class AipromptmngInfoService extends AbstractService<AipromptmngInfo> {
 	 */
 	public AipromptmngInfo findByType(Integer type, long localgovinfoid) {
 		return selectNotDeleted()
-				.where(eq(aipromptmngInfo().type(), type), eq(aipromptmngInfo().localgovinfoid(), localgovinfoid))
-				.orderBy(asc(aipromptmngInfo().id()))
+				.where(eq(aipromptmngInfo().type(), type), eq(aipromptmngInfo().localgovinfoid(), localgovinfoid) ,eq(aipromptmngInfo().valid(), true))
+				.orderBy(asc(aipromptmngInfo().disporder()))
+				.limit(1)
 				.getSingleResult();
 	}
 }

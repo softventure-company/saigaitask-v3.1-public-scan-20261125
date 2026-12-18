@@ -34,7 +34,7 @@ import jp.ecom_plat.saigaitask.util.Config;
 import jp.ecom_plat.saigaitask.util.EnvUtil;
 import jp.ecom_plat.saigaitask.util.JqGridUtil;
 import jp.ecom_plat.saigaitask.util.StringUtil;
-import net.sf.json.JSONObject;
+import org.json.JSONObject;
 
 @jp.ecom_plat.saigaitask.action.RequestScopeController
 @RequestMapping("/admin/sip4dinfotypeInfo")
@@ -141,8 +141,8 @@ public class Sip4dinfotypeInfoAction extends AbstractAdminAction<Sip4dinfotypeIn
 			json.put(JQG_PAGER_RECORDS, count); //総結果件数
 			json.put(JQG_PAGER_TOTAL, totalPages);  //総ページ数
 			json.put(JQG_USERDATA, userdata); //ユーザーデータ
-			String rowsJson = jsonForCyclicalReferences(list);   //結果一覧
-			json.put(JQG_PAGER_ROWS, new org.json.JSONArray(rowsJson));
+			//String rowsJson = jsonForCyclicalReferences(list);   //結果一覧
+			json.put(JQG_PAGER_ROWS, StringUtil.jsonArrayForCyclicalReferences(list));
 
 			//レスポンスへ出力
 			response.setContentType("application/json");
@@ -189,7 +189,7 @@ public class Sip4dinfotypeInfoAction extends AbstractAdminAction<Sip4dinfotypeIn
 				sip4dinfotypeInfoService.insert(entity);
 				//採番したキー値を返却
 				JSONObject json = new JSONObject();
-				json.put(JQG_NEW_ENTITY, StringUtil.jsonForCyclicalReferences(entity));
+				json.put(JQG_NEW_ENTITY, StringUtil.jsonObjectForCyclicalReferences(entity));
 				// 公開ビューが設定されているか？
 				if (entity.tablemasterinfoid != null) {
 					LayerInfo layerInfo = mapDB.getLayerInfo(tablemasterInfoService.findById(entity.tablemasterinfoid).layerid);
@@ -221,7 +221,7 @@ public class Sip4dinfotypeInfoAction extends AbstractAdminAction<Sip4dinfotypeIn
 							List<PropertyName<?>> updateExcludesList = new ArrayList<PropertyName<?>>();
 							//更新実行
 							sip4dinfotypeInfoService.update(entity, updateExcludesAry);
-							json.put(JQG_EDIT_ENTITY, StringUtil.jsonForCyclicalReferences(entity));
+							json.put(JQG_EDIT_ENTITY, StringUtil.jsonObjectForCyclicalReferences(entity));
 							// 公開ビューが設定されているか？
 							if (entity.tablemasterinfoid != null) {
 								LayerInfo layerInfo = mapDB.getLayerInfo(tablemasterInfoService.findById(entity.tablemasterinfoid).layerid);
@@ -354,9 +354,9 @@ public class Sip4dinfotypeInfoAction extends AbstractAdminAction<Sip4dinfotypeIn
 
 				//返却値セット
 				if("localgov_info".equals(tableName)){
-					json.put(JQG_SELECT_TAG, StringUtil.json(JqGridUtil.createSelectTagList(parentList, codeColumn, Names.localgovInfo().pref().toString(), Names.localgovInfo().city().toString())));   //結果一覧
+					json.put(JQG_SELECT_TAG, StringUtil.jsonArray(JqGridUtil.createSelectTagList(parentList, codeColumn, Names.localgovInfo().pref().toString(), Names.localgovInfo().city().toString())));   //結果一覧
 				}else{
-					json.put(JQG_SELECT_TAG, StringUtil.json(JqGridUtil.createSelectTagList(parentList, codeColumn, decodeColumn)));   //結果一覧
+					json.put(JQG_SELECT_TAG, StringUtil.jsonArray(JqGridUtil.createSelectTagList(parentList, codeColumn, decodeColumn)));   //結果一覧
 				}
 			}
 

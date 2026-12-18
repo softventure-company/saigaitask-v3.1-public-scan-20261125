@@ -63,8 +63,8 @@ import jp.ecom_plat.saigaitask.util.CSWUtil;
 import jp.ecom_plat.saigaitask.util.Config;
 import jp.ecom_plat.saigaitask.util.SpringContext;
 import jp.ecom_plat.saigaitask.util.RequestParamUtil;
-import net.sf.json.JSONArray;
-import net.sf.json.JSONObject;
+import org.json.JSONArray;
+import org.json.JSONObject;
 
 /**
  * クリアリングハウスにメタデータを登録するアクション
@@ -365,7 +365,7 @@ public class UploadclearinghouseDataAction extends AbstractAdminAction<LocalgovI
 				for (int start = 1; start < 10000; start += 10) {
 					String xml = CSWUtil.getRecords(conditions, start, 10, 1);
 					String json = CSWUtil.GetRecordsResponseToJSON(xml);
-					JSONObject jsonObj = JSONObject.fromObject(json.replaceAll("\n", "\\n"));
+					JSONObject jsonObj = new JSONObject(json.replaceAll("\n", "\\n"));
 					if (jsonObj.get("numReturn").equals("0"))
 						break;
 					int recCnt = Integer.parseInt((String)jsonObj.get("numReturn"));
@@ -626,12 +626,12 @@ public class UploadclearinghouseDataAction extends AbstractAdminAction<LocalgovI
 			conditions.put("RESOURCEURL", wms.replaceAll("&", "&amp;"));
 			String xml = CSWUtil.getRecords(conditions, 1, 1, 1);
 			String json = CSWUtil.GetRecordsResponseToJSON(xml);
-			JSONObject jsonObj = JSONObject.fromObject(json.replaceAll("\n", "\\n"));
+			JSONObject jsonObj = new JSONObject(json.replaceAll("\n", "\\n"));
 			isRegistered = !jsonObj.get("numReturn").equals("0");
 			
-			if(jsonObj.has("record") && jsonObj.getJSONObject("record").isArray()) {
+			if(jsonObj.has("record") && jsonObj.get("record") instanceof JSONArray) {
 				JSONArray record = jsonObj.getJSONArray("record");
-				if(0<record.size()) {
+				if(0<record.length()) {
 					JSONObject result = record.getJSONObject(0);
 					metadataid = result.getString("metadataId");
 				}
@@ -643,7 +643,7 @@ public class UploadclearinghouseDataAction extends AbstractAdminAction<LocalgovI
 		if(isRegistered && StringUtil.isNotEmpty(metadataid) ) {
 			try {
 				String recordJSON = clearinghouseService.getRecordById(metadataid, /*isTraining*/false, null).toString();
-				obj = JSONObject.fromObject(recordJSON);
+				obj = new JSONObject(recordJSON);
 			} catch(Exception e) {
 				logger.error(e.getMessage(), e);
 			}

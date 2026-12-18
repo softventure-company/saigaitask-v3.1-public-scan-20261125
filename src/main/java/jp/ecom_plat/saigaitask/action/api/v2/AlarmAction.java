@@ -23,9 +23,8 @@ import jp.ecom_plat.saigaitask.service.db.AlarmmessageDataService;
 import jp.ecom_plat.saigaitask.service.db.AlarmshowDataService;
 import jp.ecom_plat.saigaitask.service.db.TrackDataService;
 import jp.ecom_plat.saigaitask.util.DatabaseUtil;
-import net.sf.json.JSONArray;
-import net.sf.json.JSONNull;
-import net.sf.json.JSONObject;
+import org.json.JSONArray;
+import org.json.JSONObject;
 
 /**
  * ポップアップのAPIアクション
@@ -58,10 +57,10 @@ public class AlarmAction extends AbstractApiAction{
 
 				// 必須パラメータチェック
 				// message
-				if(jsonObject.containsKey("message")==false || JSONNull.getInstance().equals(jsonObject.get("message"))) {
+				if(jsonObject.has("message")==false || null == jsonObject.get("message")) {
 					return Response.sendJSONError("invalid parameter: message", HttpServletResponse.SC_BAD_REQUEST).execute(response);
 				}
-				if(jsonObject.containsKey("groupids")==false || JSONNull.getInstance().equals(jsonObject.get("groupids"))) {
+				if(jsonObject.has("groupids")==false || null == jsonObject.get("groupids")) {
 					return Response.sendJSONError("invalid parameter: groupids", HttpServletResponse.SC_BAD_REQUEST).execute(response);
 				}
 
@@ -96,7 +95,7 @@ public class AlarmAction extends AbstractApiAction{
 					jsonObject = toJSONObject(alarm);
 
 					result.put("groupid", Long.parseLong(groupid.toString()));
-					results.add(result);
+					results.put(result);
 				}
 
 				return responseJSONObject(results);

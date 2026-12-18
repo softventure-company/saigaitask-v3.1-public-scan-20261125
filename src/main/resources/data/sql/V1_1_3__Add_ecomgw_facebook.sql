@@ -27,8 +27,6 @@ CREATE TABLE ecomgwpost_info
 WITH (
   OIDS=FALSE
 );
-ALTER TABLE ecomgwpost_info
-  OWNER TO postgres;
 COMMENT ON COLUMN ecomgwpost_info.id IS 'ID';
 COMMENT ON COLUMN ecomgwpost_info.localgovinfoid IS '自治体ID';
 COMMENT ON COLUMN ecomgwpost_info.name IS 'セット名';
@@ -56,8 +54,6 @@ CREATE TABLE ecomgwpostdefault_info
 WITH (
   OIDS=FALSE
 );
-ALTER TABLE ecomgwpostdefault_info
-  OWNER TO postgres;
 COMMENT ON COLUMN ecomgwpostdefault_info.id IS 'ID';
 COMMENT ON COLUMN ecomgwpostdefault_info.noticedefaultinfoid IS '通知デフォルトID';
 COMMENT ON COLUMN ecomgwpostdefault_info.ecomgwpostinfoid IS 'eコミグループウェア投稿先情報ID';
@@ -85,8 +81,6 @@ CREATE TABLE facebookpost_info
 WITH (
   OIDS=FALSE
 );
-ALTER TABLE facebookpost_info
-  OWNER TO postgres;
 COMMENT ON TABLE facebookpost_info
   IS 'Facebook投稿先情報';
 COMMENT ON COLUMN facebookpost_info.id IS 'ID';
@@ -118,8 +112,6 @@ CREATE TABLE facebookpostdefault_info
 WITH (
   OIDS=FALSE
 );
-ALTER TABLE facebookpostdefault_info
-  OWNER TO postgres;
 COMMENT ON COLUMN facebookpostdefault_info.id IS 'ID';
 COMMENT ON COLUMN facebookpostdefault_info.noticedefaultinfoid IS '通知デフォルトID';
 COMMENT ON COLUMN facebookpostdefault_info.facebookpostinfoid IS 'Facebook投稿先情報ID';

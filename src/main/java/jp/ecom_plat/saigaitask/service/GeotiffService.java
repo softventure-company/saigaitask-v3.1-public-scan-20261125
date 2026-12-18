@@ -41,8 +41,8 @@ import jp.ecom_plat.saigaitask.util.SaigaiTaskDBLang;
 import jp.ecom_plat.saigaitask.util.SaigaiTaskLangUtils;
 import jp.ecom_plat.saigaitask.util.SpringContext;
 import jp.ecom_plat.saigaitask.util.TimeUtil;
-import net.sf.json.JSONArray;
-import net.sf.json.JSONObject;
+import org.json.JSONArray;
+import org.json.JSONObject;
 
 /**
  * GeoTIFFレイヤ情報の関連サービス
@@ -448,7 +448,7 @@ public class GeotiffService extends BaseService {
 		String xyzUrl = getXYZUrl(geotifflayerInfo.id);
 		record.put("wmsurl", xyzUrl);
 		record.put("layeropacity", layeropacity==null?1:layeropacity);
-		records.add(record);
+		records.put(record);
 		
 		IndexAction indexAction = SpringContext.getApplicationContext().getBean(IndexAction.class);
 		MapApiForm mapApiForm = new MapApiForm();

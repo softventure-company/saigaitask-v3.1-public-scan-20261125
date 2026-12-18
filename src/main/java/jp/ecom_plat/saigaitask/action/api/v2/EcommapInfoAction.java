@@ -29,7 +29,7 @@ import jp.ecom_plat.saigaitask.service.db.GroupInfoService;
 import jp.ecom_plat.saigaitask.service.db.UnitInfoService;
 import jp.ecom_plat.saigaitask.util.Config;
 import jp.ecom_plat.saigaitask.util.SpringContext;
-import net.sf.json.JSONObject;
+import org.json.JSONObject;
 
 /**
  * eコミマップ情報のAPIアクション

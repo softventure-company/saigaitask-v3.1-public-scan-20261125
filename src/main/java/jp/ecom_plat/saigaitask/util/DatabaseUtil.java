@@ -32,8 +32,7 @@ import jp.ecom_plat.saigaitask.service.AbstractService;
 import jp.ecom_plat.saigaitask.service.db.LocalgovInfoService;
 import jp.ecom_plat.saigaitask.service.setupper.ExportService;
 import jp.ecom_plat.saigaitask.service.setupper.ExportService.EntityType;
-import net.sf.json.JSONNull;
-import net.sf.json.JSONObject;
+import org.json.JSONObject;
 
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.Logger;
@@ -332,8 +331,8 @@ public class DatabaseUtil {
 				if(jsonObject.has(columnField.getName())) {
 					Object value = jsonObject.get(columnField.getName());
 					// JSONデータが null の場合
-					if(value instanceof JSONNull) {
-						value = null;
+					if(value == null) {
+						//value = null;
 					}
 					// 適切な型にキャスト
 					else if(columnField.getType()==Long.class) {

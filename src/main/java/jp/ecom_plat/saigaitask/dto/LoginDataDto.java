@@ -23,7 +23,7 @@ import jp.ecom_plat.saigaitask.entity.db.UnitInfo;
 import jp.ecom_plat.saigaitask.util.Config;
 import jp.ecom_plat.saigaitask.util.SaigaiTaskDBLang;
 import jp.ecom_plat.saigaitask.util.SpringContext;
-import net.sf.json.JSONObject;
+import org.json.JSONObject;
 
 /**
  * ログイン情報をセッションで管理します.

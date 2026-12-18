@@ -8,12 +8,15 @@ import java.nio.charset.StandardCharsets;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.Date;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import java.util.Vector;
 
 import jakarta.annotation.Resource;
 import jakarta.servlet.ServletContext;
@@ -34,6 +37,7 @@ import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
+import org.springframework.util.StringUtils;
 import org.springframework.web.client.RestTemplate;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -42,21 +46,29 @@ import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 
 import jp.ecom_plat.saigaitask.entity.db.TablemasterInfo;
+import jp.ecom_plat.saigaitask.entity.db.TrackData;
 import jp.ecom_plat.map.db.AttrInfo;
 import jp.ecom_plat.map.db.FeatureDB;
 import jp.ecom_plat.map.db.FeatureDBWriter;
+import jp.ecom_plat.map.db.FeatureResult;
+import jp.ecom_plat.map.db.FeatureResultList;
 import jp.ecom_plat.map.db.LayerInfo;
 import jp.ecom_plat.map.db.MapDB;
 import jp.ecom_plat.map.db.UserInfo;
 import jp.ecom_plat.map.db.writer.FeatureGeoJSONWriter;
-import jp.ecom_plat.map.osw.WMSUtils;
 import jp.ecom_plat.saigaitask.dto.LoginDataDto;
 import jp.ecom_plat.saigaitask.dto.SlimerDto;
 import jp.ecom_plat.saigaitask.entity.db.AimapquestionData;
 import jp.ecom_plat.saigaitask.entity.db.AipromptmngInfo;
+import jp.ecom_plat.saigaitask.entity.db.MapmasterInfo;
+import jp.ecom_plat.saigaitask.entity.db.TrackmapInfo;
 import jp.ecom_plat.saigaitask.service.db.AimapquestionDataService;
 import jp.ecom_plat.saigaitask.service.db.AipromptmngInfoService;
+import jp.ecom_plat.saigaitask.service.db.MapmasterInfoService;
 import jp.ecom_plat.saigaitask.service.db.TablemasterInfoService;
+import jp.ecom_plat.saigaitask.service.db.TrackDataService;
+import jp.ecom_plat.saigaitask.service.db.TrackmapInfoService;
+import jp.ecom_plat.saigaitask.service.ecommap.FileUploadService;
 import jp.ecom_plat.saigaitask.service.ecommap.MapService;
 import jp.ecom_plat.saigaitask.util.Config;
 
@@ -72,6 +84,8 @@ public class AskGeminiService {
 	private static String layerConfidenceThresholdString = Config.getString("gemini.layer.confidence.threshold");
 	private static String attrConfidenceThresholdString = Config.getString("gemini.attr.confidence.threshold");
 	private static String findGeometryString = Config.getString("gemini.find.geometry");
+	private static String raisedbynameAttr = Config.getString("gemini.raisedbyname.attr");
+	private static String contentAttr = Config.getString("gemini.content.attr");
 	private static final String ACTION = "action";
 	private static final String CHECK_DISPLAY = "checkDisplay";
 	private static final String DATA_EXP = "dataExp";
@@ -84,6 +98,7 @@ public class AskGeminiService {
 	private static final String COORDINATES = "coordinates";
 	private static final String DATATYPE = "dataType";
 	private static final String FEATUREID = "featureid";
+	private static final String DISTANCE_M = "distance_m";
 	private static final String CODE = "code";
 	private static final String CONFIDENCE = "confidence";
 	private static final String MAX_LENGTH = "maxLength";
@@ -94,8 +109,11 @@ public class AskGeminiService {
 	private static final String UPDATED_ATTRIBUTES = "updatedAttributes";
 	private static final String TARGET_FEATURE_ID = "targetFeatureId";
 	private static final String _UUID = "_uuid";
-	private static final String CREATED_BY = "作成者";
-	private static final String CONTENT = "内容";
+	private static final String USAGEMETADATA = "usageMetadata";
+	private static final int JUDGE_LAYER = 1;
+	private static final int JUDGE_REGIST = 2;
+	private static final int JUDGE_ATTR = 3;
+	private static final int JUDGE_DOWNSTREAM = 4;
 
 	@Resource 
 	protected ObjectMapper mapper;
@@ -109,33 +127,49 @@ public class AskGeminiService {
 	protected AsyncUpcsvService asyncUpcsvService;
 	@Resource
 	protected MapService mapService;
+	@Resource
+	protected TrackDataService trackDataService;
+	@Resource
+	protected MapmasterInfoService mapmasterInfoService;
+	@Resource
+	protected TrackmapInfoService trackmapInfoService;
+	@Resource
+	protected FileUploadService fileUploadService;
 
 	// 前段処理
 	// X-ICSのtimer処理から呼び出すので、リクエストスコープの扱いに注意
 	public void askMaplayer(List<UUID> uuidList,LoginDataDto loginDataDto) {
-		askMaplayer(uuidList, loginDataDto.getLocalgovinfoid(), loginDataDto.getEcomUser(), loginDataDto.getLoginName());
+		askMaplayer(uuidList, loginDataDto.getLocalgovinfoid(), loginDataDto.getEcomUser(), loginDataDto.getLoginName(), loginDataDto.getTrackdataid());
 	}
 
 	//テスト用
 	@Async
-	public void askMaplayerAsync(List<UUID> uuidList, long localgovinfoid, String ecomUser, String loginName) {
-		askMaplayer(uuidList, localgovinfoid, ecomUser, loginName);
+	public void askMaplayerAsync(List<UUID> uuidList, long localgovinfoid, String ecomUser, String loginName,long trackdataid) {
+		askMaplayer(uuidList, localgovinfoid, ecomUser, loginName, trackdataid);
 	}
 
-	private void askMaplayer(List<UUID> uuidList, long localgovinfoid, String ecomUser, String loginName) {
-		String registGeoJson = "";
+	private void askMaplayer(List<UUID> uuidList, long localgovinfoid, String ecomUser, String loginName, long trackdataid) {
 		boolean otherLayerRegist = false;
-		String otherTableName = "";
+		String otherLayerId = "";
 		MapDB mapDB = MapDB.getMapDB();
 		JsonNode attrAnswer = null;
+		boolean isTraining = false;
 		UserInfo userInfo = mapDB.getAuthIdUserInfo(ecomUser);
-		double layerConfidenceThreshold = layerConfidenceThresholdString != null && !layerConfidenceThresholdString.isEmpty() ? Double.parseDouble(layerConfidenceThresholdString) : 0;
-		double attrConfidenceThreshold = attrConfidenceThresholdString != null && !attrConfidenceThresholdString.isEmpty() ? Double.parseDouble(attrConfidenceThresholdString) : 0;
-		int findGeometry = findGeometryString != null && !findGeometryString.isEmpty() ? Integer.parseInt(findGeometryString) : 50;
-		logger.info("started askMaplayer at : {}",LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy/MM/dd HH:mm:ss")));
+		double layerConfidenceThreshold = StringUtils.hasLength(layerConfidenceThresholdString) ? Double.parseDouble(layerConfidenceThresholdString) : 0;
+		double attrConfidenceThreshold = StringUtils.hasLength(attrConfidenceThresholdString) ? Double.parseDouble(attrConfidenceThresholdString) : 0;
+		int findGeometry = StringUtils.hasLength(findGeometryString) ? Integer.parseInt(findGeometryString) : 50; // デフォルトは50
+		logger.info("started UpStream at : {}",LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy/MM/dd HH:mm:ss")));
+		if(trackdataid!=0L) {
+			logger.info("Fetching track data for trackdataid: " + trackdataid);
+			TrackData trackData = trackDataService.findById(trackdataid);
+			isTraining = trackData!= null&&trackData.trainingplandataid!=null && trackData.trainingplandataid > 0;
+		}
+		logger.info("isTraining: " + isTraining);
 		for (UUID uuid : uuidList) {
 			String loginfo = localgovinfoid + ":" + uuid + ":" + loginName;
 			try {
+				String registGeoJson = null;
+				String sourceLayerId = null;
 				List<TablemasterInfo> firstLayerNames = tablemasterInfoService.findByAiflagtype(1, localgovinfoid);
 				if(firstLayerNames == null || firstLayerNames.isEmpty()) {
 					logger.debug(loginfo + " No first layer names found.");
@@ -143,7 +177,13 @@ public class AskGeminiService {
 				}
 				// 一次レイヤからuuidに合うGeoJsonを取得
 				for (TablemasterInfo layer : firstLayerNames) {
-					registGeoJson = getGeoJsonFromLayer(layer.layerid, uuid);
+					String layerId = isTraining ? layer.traininglayerid : layer.layerid;
+					String candidateGeoJson = getGeoJsonFromLayer(layerId, uuid);
+					if (StringUtils.hasLength(candidateGeoJson)) {
+						registGeoJson = candidateGeoJson;
+						sourceLayerId = layerId;
+						break;
+					}
 				}
 				if(registGeoJson == null || registGeoJson.isEmpty()){
 					logger.warn("result: " + loginfo + " No GeoJson found for UUID: " + uuid);
@@ -151,21 +191,32 @@ public class AskGeminiService {
 				}
 				JsonNode registGeoJsonNode = mapper.readTree(registGeoJson);
 				// GeoJSONから必要な情報を抽出する
-				String raisedbyname = registGeoJsonNode.path(PROPERTIES).path(CREATED_BY) != null
-						? registGeoJsonNode.path(PROPERTIES).path(CREATED_BY).asText()
+				String raisedbyname = registGeoJsonNode.path(PROPERTIES).path(raisedbynameAttr) != null
+						? registGeoJsonNode.path(PROPERTIES).path(raisedbynameAttr).asText()
 						: "";
-				String content = registGeoJsonNode.path(PROPERTIES).path(CONTENT).asText();
+				String content = registGeoJsonNode.path(PROPERTIES).path(contentAttr).asText();
 				double lon = registGeoJsonNode.path(GEOMETRY).path(COORDINATES).get(0).asDouble();
 				double lat = registGeoJsonNode.path(GEOMETRY).path(COORDINATES).get(1).asDouble();
 				JsonNode geometry = registGeoJsonNode.path(GEOMETRY);
 				JsonNode point = geometry.path(COORDINATES);
 				String wkt = String.format("POINT(%s %s)", point.get(0).asDouble(), point.get(1).asDouble());
-				
+				// AI判定対象レイヤをリスト化
+				StringBuilder sb = new StringBuilder();
+				List<TablemasterInfo> aiLayers = tablemasterInfoService.findByAiflagtype(2, localgovinfoid);
+				String selectLayerName = "";
+				for (TablemasterInfo layer : aiLayers) {
+					selectLayerName = layer.layerid;
+					if(isTraining) {
+						selectLayerName = layer.traininglayerid;
+					}
+					sb.append(selectLayerName).append(": ").append(layer.name).append("\r\n");
+				}
+				String layerDefinitions = sb.toString();
 				// 該当レイヤーをAIに質問文の組み立て
-				String questionSentence = makeQuestionSentence(content, 1, null, null, localgovinfoid,
+				String questionSentence = makeQuestionSentence(content, JUDGE_LAYER, layerDefinitions, null, localgovinfoid,
 						raisedbyname, null, registGeoJson);
 				// Gemini APIに質問して回答を得る
-				JsonNode layerAnswer = geminiAsk(questionSentence, uuid.toString(), "");
+				JsonNode layerAnswer = geminiAsk(questionSentence, uuid.toString(), "", JUDGE_LAYER);
 				JsonNode layers = layerAnswer.get(LAYERS);				
 				List<String> tableNames = new ArrayList<>();
 				for (JsonNode layer : layers) {
@@ -177,31 +228,35 @@ public class AskGeminiService {
 					}
 				}
 				if(tableNames.size() == 0){
-					otherTableName = findOtherLayer(localgovinfoid);
+					List<TablemasterInfo> otherLayers = tablemasterInfoService.findByAiflagtype(3, localgovinfoid);
+					for (TablemasterInfo otherLayer : otherLayers) {
+						logger.debug("Other layer: " + otherLayer.layerid);
+						otherLayerId = otherLayer.layerid;
+						if(isTraining) otherLayerId = otherLayer.traininglayerid;
+					}
 					// その他レイヤ未設定の場合
-					if(otherTableName == null || otherTableName.isEmpty()) {
+					if(otherLayerId == null || otherLayerId.isEmpty()) {
 						logger.info("result: " + loginfo + " No other layer found for localgovinfoid: " + localgovinfoid);
 						continue;
 					}
-					tableNames.add(otherTableName);
-					logger.debug(loginfo + " No layers found, adding other layer: " + otherTableName);
+					tableNames.add(otherLayerId);
+					logger.debug(loginfo + " No layers found, adding other layer: " + otherLayerId);
 				}
 				for (String tableName : tableNames) {
 					// その他レイヤであれば地物判定せず、新規登録のみの処理
-					if(tableName.equals(otherTableName)){
-						LayerInfo layerInfo = mapDB.getLayerInfo(otherTableName);
+					if(tableName.equals(otherLayerId)){
+						LayerInfo layerInfo = mapDB.getLayerInfo(otherLayerId);
 						if (layerInfo == null || otherLayerRegist){
-							logger.debug("result: " + loginfo + " LayerInfo is null or otherLayerRegist is true, skipping layer: " + otherTableName);
+							logger.debug("result: " + loginfo + " LayerInfo is null or otherLayerRegist is true, skipping layer: " + otherLayerId);
 							continue;
 						}
 						// レイヤーのジオメトリタイプを取得
-						TablemasterInfo aiSelectTable = tablemasterInfoService.findByLayerId(otherTableName);
-						String geometryType = aiSelectTable.getGeometrytype();
+						String geometryType = layerInfo.getGeometryType();
 						ArrayNode definitions = createAttributeDefinitions(layerInfo);
 						// 新規地物登録する場合の処理またはどこのレイヤにも属さない場合の地物をその他レイヤに登録する処理
-						insertNewFeature(userInfo, otherTableName, wkt, content, localgovinfoid, raisedbyname, definitions, registGeoJson, uuid, geometryType, lon, lat, layerInfo, loginName);
+						insertNewFeature(userInfo, otherLayerId, wkt, content, localgovinfoid, raisedbyname, definitions, registGeoJson, uuid, geometryType, lon, lat, layerInfo, loginName, sourceLayerId, trackdataid);
 						otherLayerRegist = true;
-						logger.info("result: " + loginfo + " Inserting new feature into other layer: " + otherTableName);
+						logger.info("result: " + loginfo + " Inserting new feature into other layer: " + otherLayerId);
 						continue;
 					}
 					logger.debug(loginfo + " Processing layer: " + tableName);
@@ -211,8 +266,7 @@ public class AskGeminiService {
 						continue;
 					}
 					// レイヤーのジオメトリタイプを取得
-					TablemasterInfo aiSelectTable = tablemasterInfoService.findByLayerId(tableName);
-					String geometryType = aiSelectTable.getGeometrytype();
+					String geometryType = layerInfo.getGeometryType();
 					// 近辺検索
 					ByteArrayOutputStream bos = new ByteArrayOutputStream();
 					FeatureGeoJSONWriter jsonWriter = new FeatureGeoJSONWriter(bos, "");
@@ -220,13 +274,16 @@ public class AskGeminiService {
 					dbWriter.writeDistance(null, 0L, layerInfo, lon, lat, findGeometry, null, 0, 0,
 							null);
 					bos.flush();
-					String geoJson = bos.toString(StandardCharsets.UTF_8);
-					JsonNode geoJsonNode = mapper.readTree(geoJson);
+					JsonNode geoJsonNode = mapper.readTree(bos.toString(StandardCharsets.UTF_8));
+					// 各地物に登録位置からの距離(m)を付与し、近い順に並べ替える
+					addDistanceAndSort(geoJsonNode, layerInfo, lon, lat, findGeometry);
+					String geoJson = geoJsonNode.toString();
+					logger.info("result: " + loginfo + " GeoJSON for layer " + tableName + ": " + geoJson);
 					// AIにレイヤ定義文字列を渡すために、レイヤ名とgeoJsonを結合して文字列化する
 					String layerDefinition = "Layer: " + tableName + "\n" + "geoJson: " + geoJson;
 					// ここで地物判定のプロンプト文を作成する
-					questionSentence = makeQuestionSentence(content, 2, layerDefinition, null, localgovinfoid, raisedbyname, null, registGeoJson);
-					JsonNode featureAnswer = geminiAsk(questionSentence, uuid.toString(), tableName);
+					questionSentence = makeQuestionSentence(content, JUDGE_REGIST, layerDefinition, null, localgovinfoid, raisedbyname, null, registGeoJson);
+					JsonNode featureAnswer = geminiAsk(questionSentence, uuid.toString(), tableName, JUDGE_REGIST);
 					String actionStr = featureAnswer.path(ACTION).asText();
 					ArrayNode definitions = createAttributeDefinitions(layerInfo);
 					// 地物の属性を更新する場合
@@ -235,34 +292,73 @@ public class AskGeminiService {
 						String targetDefinition = null;
 						for (JsonNode feature : geoJsonNode.path(FEATURES)) {
 							if (feature.path(PROPERTIES).path(FEATUREID).asText().equals(targetFeatureId)) {
-								targetDefinition = feature.path(PROPERTIES).toString();
+								ObjectNode targetProperties = feature.path(PROPERTIES).deepCopy();
+								targetProperties.remove(DISTANCE_M);
+								targetDefinition = targetProperties.toString();
 							}
 						}
 
-						questionSentence = makeQuestionSentence(content, 3, targetDefinition, tableName,
+						questionSentence = makeQuestionSentence(content, JUDGE_ATTR, targetDefinition, tableName,
 								localgovinfoid, raisedbyname, definitions.toPrettyString(), registGeoJson);
-						attrAnswer = geminiAsk(questionSentence, uuid.toString(),tableName);
+						attrAnswer = geminiAsk(questionSentence, uuid.toString(),tableName, JUDGE_ATTR);
 						double attrConfidence = attrAnswer.path(CONFIDENCE).asDouble();
 						Long targetFeatureIdLong = Long.parseLong(targetFeatureId);
 						// 信頼度が閾値以上の場合のみ更新属性を取得
 						HashMap<String, String> updateAttr = attrConfidence >= attrConfidenceThreshold ? getUpdatedAttributes(attrAnswer, layerInfo, loginName) : new HashMap<>() ;
+						JSONArray sourceFiles = getSourceAttachments(sourceLayerId, registGeoJson);
 						// 更新処理
 						boolean updated = FeatureDB.updateFeatureAttribute(userInfo, tableName, targetFeatureIdLong,
 								updateAttr, null);
 						if (!updated) {
 							logger.error("result: Failed to update feature attributes: layer=" + tableName + ", featureId=" + targetFeatureId);
+							continue;
 						}
 						logger.info(
 								"result: Updated feature attributes: layer=" + tableName + ", featureId=" + targetFeatureId);
+						try {
+							appendAttachments(userInfo, layerInfo, targetFeatureIdLong, sourceFiles, localgovinfoid, trackdataid);
+						} catch (Exception e) {
+							logger.error("result: Feature attributes were updated, but appending attachments failed: layer="
+									+ tableName + ", featureId=" + targetFeatureId + ", sourceUuid=" + uuid, e);
+						}
 					} else {
-						insertNewFeature(userInfo, tableName, wkt, content, localgovinfoid, raisedbyname, definitions, registGeoJson, uuid, geometryType, lon, lat, layerInfo, loginName);
+						insertNewFeature(userInfo, tableName, wkt, content, localgovinfoid, raisedbyname, definitions, registGeoJson, uuid, geometryType, lon, lat, layerInfo, loginName, sourceLayerId, trackdataid);
 					}
 				}
 			} catch (Exception e) {
 				logger.error("Failed to process AI feature update", e);
 			}
 		}
-			logger.info("end askMaplayer at : {}", LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy/MM/dd HH:mm:ss")));
+			logger.info("end UpStream at : {}", LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy/MM/dd HH:mm:ss")));
+	}
+
+	/**
+	 * 近辺検索結果のGeoJSONの各地物に、基準位置(lon, lat)からの最短距離(m)を
+	 * properties.distance_m として付与し、距離の昇順に並べ替える。
+	 * 距離はFeatureDB.searchFeatureDistanceがDB側(UTM座標系のST_Distance)で算出した値を使う。
+	 */
+	private void addDistanceAndSort(JsonNode geoJsonNode, LayerInfo layerInfo, double lon, double lat,
+			double distance) throws Exception {
+		if (!(geoJsonNode.path(FEATURES) instanceof ArrayNode features) || features.isEmpty()) {
+			return;
+		}
+		FeatureResultList results = FeatureDB.searchFeatureDistance(null, 0L, new Vector<>(List.of(layerInfo)), null,
+				lon, lat, distance, null, 0, 0, false, FeatureDB.GEOM_TYPE_CENTER, null, false, null);
+		Map<Long, Double> distances = new HashMap<>();
+		for (FeatureResult result : results.getResultIteratable()) {
+			distances.put(result.featureId, Math.round(result.distance * 10) / 10.0);
+		}
+		List<JsonNode> sorted = new ArrayList<>();
+		for (JsonNode feature : features) {
+			Double d = distances.get(feature.path(PROPERTIES).path(FEATUREID).asLong());
+			if (d != null && feature.path(PROPERTIES) instanceof ObjectNode properties) {
+				properties.put(DISTANCE_M, d);
+			}
+			sorted.add(feature);
+		}
+		sorted.sort(Comparator.comparingDouble(f -> f.path(PROPERTIES).path(DISTANCE_M).asDouble(Double.MAX_VALUE)));
+		features.removeAll();
+		features.addAll(sorted);
 	}
 
 	private ArrayNode createAttributeDefinitions(LayerInfo layerInfo) {
@@ -293,16 +389,6 @@ public class AskGeminiService {
 			definitions.add(definition);
 		}
 		return definitions;
-	}
-
-	private String findOtherLayer(long localgovinfoid){
-		List<TablemasterInfo> otherLayers = tablemasterInfoService.findByAiflagtype(3, localgovinfoid);
-		String tableName = "";
-		for (TablemasterInfo otherLayer : otherLayers) {
-			logger.debug("Other layer: " + otherLayer.layerid);
-			tableName = otherLayer.layerid;
-		}
-		return tableName;
 	}
 
 	private String getGeoJsonFromLayer(String tableName, UUID targetUuid) {
@@ -356,10 +442,10 @@ public class AskGeminiService {
 		return attributes;
 	}
 
-	private void insertNewFeature(UserInfo userInfo, String tableName, String wkt,String content, long localgovinfoid, String raisedbyname, JsonNode definitions, String registGeoJson,UUID uuid,String geometryType,double lon,double lat,LayerInfo layerInfo,String loginName) {
+	private void insertNewFeature(UserInfo userInfo, String tableName, String wkt,String content, long localgovinfoid, String raisedbyname, JsonNode definitions, String registGeoJson,UUID uuid,String geometryType,double lon,double lat,LayerInfo layerInfo, String loginName, String sourceLayerId, long trackdataid) {
 		// 新規地物登録する場合の処理またはどこのレイヤにも属さない場合の地物をその他レイヤに登録する処理
 		String questionSentence = makeQuestionSentence(content, 3, "", tableName, localgovinfoid, raisedbyname, definitions.toPrettyString(), registGeoJson);
-		JsonNode attrAnswer = geminiAsk(questionSentence, uuid.toString(),tableName);
+		JsonNode attrAnswer = geminiAsk(questionSentence, uuid.toString(),tableName, JUDGE_ATTR);
 		if (geometryType.matches("^.*POINT$")) {	
 			// 点レイヤの場合
 			// 点を作成
@@ -402,19 +488,118 @@ public class AskGeminiService {
 		}
 		HashMap<String, String> attributes = getUpdatedAttributes(attrAnswer, layerInfo, loginName);
 		// 新規地物登録処理
+		long featureId;
+		JSONArray sourceFiles = new JSONArray();
 		try {
-			long featureId = FeatureDB.insertFeature(userInfo, tableName, wkt, attributes);
+			sourceFiles = getSourceAttachments(sourceLayerId, registGeoJson);
+			featureId = FeatureDB.insertFeature(userInfo, tableName, wkt, attributes);
+			if (featureId <= 0) {
+				logger.error("Feature insertion returned an invalid ID: " + featureId);
+			}
 			logger.info("result: Inserted new feature: layer=" + tableName + ", featureId=" + featureId);
 		} catch (Exception e) {
 			logger.error("result: Failed to insert new feature: layer=" + tableName, e);
+			return;
 		}
+		if (sourceFiles.length() > 0) {
+			try {
+				appendAttachments(userInfo, layerInfo, featureId, sourceFiles, localgovinfoid, trackdataid);
+			} catch (Exception e) {
+				logger.error("result: Feature was inserted, but copying attachments failed: layer=" + tableName
+						+ ", featureId=" + featureId + ", sourceUuid=" + uuid, e);
+			}
+		}
+	}
+
+	private JSONArray getSourceAttachments(String sourceLayerId, String registGeoJson) throws Exception {
+		long sourceFeatureId = Long.parseLong(mapper.readTree(registGeoJson).path(PROPERTIES).path(FEATUREID).asText());
+		LayerInfo sourceLayerInfo = MapDB.getMapDB().getLayerInfo(sourceLayerId);
+		if (sourceLayerInfo == null) {
+			logger.error("Source layer not found: " + sourceLayerId);
+		}
+		JSONArray sourceFiles = new JSONArray();
+		for (FeatureResult.FileResult file : FeatureDB.getFeatureFileList(sourceLayerInfo, sourceFeatureId, null)) {
+			if (!StringUtils.hasText(file.getUrl())) {
+				logger.error("Attachment URL is empty: layer=" + sourceLayerId + ", featureId=" + sourceFeatureId);
+			}
+			sourceFiles.put(new JSONArray().put(file.getUrl()).put(file.getTitle()));
+		}
+		return sourceFiles;
+	}
+
+	private void appendAttachments(UserInfo userInfo, LayerInfo layerInfo, long featureId, JSONArray sourceFiles, long localgovinfoid, long trackdataid) throws Exception {
+		if (sourceFiles.length() == 0) {
+			return;
+		}
+		String serverRootUrl = fileUploadService.getEcommapServerRootUrl();
+		JSONArray files = new JSONArray();
+		HashSet<String> urls = new HashSet<>();
+		for (FeatureResult.FileResult file : FeatureDB.getFeatureFileList(layerInfo, featureId, null)) {
+			files.put(new JSONArray().put(file.getUrl()).put(file.getTitle()).put(file.time_upload));
+			urls.add(normalizeAttachmentUrl(file.getUrl(), serverRootUrl));
+		}
+		int added = 0;
+		for (int i = 0; i < sourceFiles.length(); i++) {
+			JSONArray file = sourceFiles.getJSONArray(i);
+			if (urls.add(normalizeAttachmentUrl(file.getString(0), serverRootUrl))) {
+				files.put(file);
+				added++;
+			}
+		}
+		if (added == 0) {
+			return;
+		}
+		long mapId = getAttachmentMapId(localgovinfoid, trackdataid);
+		// APIは一覧を置き換えるため、既存の添付も含めて渡す。
+		int count = MapDB.getMapDB().updateFeatureFileList(layerInfo, featureId, mapId,
+				userInfo.userId, files, serverRootUrl, null);
+		if (count != files.length()) {
+			logger.error("Expected " + files.length() + " attachments, but inserted " + count);
+		}
+		logger.info("result: Appended attachments: layer={}, featureId={}, added={}, total={}",
+				layerInfo.layerId, featureId, added, count);
+	}
+
+	private String normalizeAttachmentUrl(String url, String serverRootUrl) {
+		if (!StringUtils.hasText(url)) {
+			logger.error("Attachment URL is empty");
+		}
+		String normalized = url.replace("+", "%20");
+		if (StringUtils.hasLength(serverRootUrl) && normalized.startsWith(serverRootUrl + "/")) {
+			return normalized.substring(serverRootUrl.length());
+		}
+		return normalized;
+	}
+
+	private long getAttachmentMapId(long localgovinfoid, long trackdataid) {
+		if (trackdataid != 0L) {
+			TrackmapInfo trackmapInfo = trackmapInfoService.findByTrackDataId(trackdataid);
+			if (trackmapInfo == null || trackmapInfo.mapid == null || trackmapInfo.mapid <= 0) {
+				logger.error("Map not found for trackdataid=" + trackdataid);
+				return 0L; // マップが見つからない場合は0を返す
+			}
+			return trackmapInfo.mapid;
+		}
+		MapmasterInfo mapmasterInfo = mapmasterInfoService.findByLocalgovInfoId(localgovinfoid);
+		if (mapmasterInfo == null || mapmasterInfo.mapid == null || mapmasterInfo.mapid <= 0) {
+			logger.error("Map not found for localgovinfoid=" + localgovinfoid);
+			return 0L; // マップが見つからない場合は0を返す
+		}
+		return mapmasterInfo.mapid;
 	}
 
 	// 後段処理を記述
 	// 非同期処理
 	@Async
 	public void geminiMapOpen(String question, AimapquestionData data, ServletContext context, Date[] timeParams) {
+		logger.info("started  at DownStream : {}",LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy/MM/dd HH:mm:ss")));
 		JsonNode root = null;
+		boolean isTraining = false; // 訓練用フラグを初期化
+		if(data.trackdataid != 0L) {
+			logger.info("Fetching track data for trackdataid: " + data.trackdataid);
+			TrackData trackData = trackDataService.findById(data.trackdataid);
+			isTraining = trackData!=null && trackData.trainingplandataid!=null && trackData.trainingplandataid > 0;
+		}
 		List<String> aiLayerList = new ArrayList<>();
 		// 自治体IDを取得 data.localgovinfoid
 		String localgovinfoid = String.valueOf(data.localgovinfoid);
@@ -429,7 +614,7 @@ public class AskGeminiService {
 			int aiLayersCount = aiLayers.size(); // 抽出するレイヤのすべての数を取得
 			int i = 0;
 			for (TablemasterInfo layer : aiLayers) {
-				String tableName = layer.layerid;
+				String tableName = isTraining ? layer.traininglayerid : layer.layerid;
 				MapDB mapDB = MapDB.getMapDB();
 				LayerInfo layerInfo = mapDB.getLayerInfo(tableName);
 				if (layerInfo == null)
@@ -443,9 +628,9 @@ public class AskGeminiService {
 				dbWriter.writeBbox(null, 0L, layerInfo, null, null, 0, 0, null);
 				bos.flush();
 				String layerIdStr = layerInfo.layerId;
-				String questionSentence = makeQuestionSentence(question, 4, geoJson, layerIdStr, data.localgovinfoid, null, null, null);
+				String questionSentence = makeQuestionSentence(question, JUDGE_DOWNSTREAM, geoJson, layerIdStr, data.localgovinfoid, null, null, null);
 				// Geminiに質問開始、回答
-				root = geminiAsk(questionSentence ,"後段処理のためなし" ,"layerIdStr");
+				root = geminiAsk(questionSentence ,"後段処理のためなし" ,layerIdStr, JUDGE_DOWNSTREAM);
 				// データを設定
 				double progress = ((double) (i + 1) / aiLayersCount) * 100;
 				progress = Math.round(progress);
@@ -492,6 +677,7 @@ public class AskGeminiService {
 			aimapquestionDataService.update(data);
 			logger.error("Error occurred while processing Gemini request", e);
 		}
+		logger.info("end at DownStream : {}",LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy/MM/dd HH:mm:ss")));
 	}
 
 	private int normalizeCopilotGeoJson(JsonNode geoJson) {
@@ -569,7 +755,7 @@ public class AskGeminiService {
 	}
 
 	// Gemini APIに質問して回答を得る
-	private JsonNode geminiAsk(String question,String uuid ,String layerId) {
+	private JsonNode geminiAsk(String question,String uuid ,String layerId ,int judgeContent) {
 		String url = apiUrl + apiKey;
 		Map<String, Object> request = Map.of(
 				"contents", new Object[] {
@@ -592,12 +778,12 @@ public class AskGeminiService {
 			ResponseEntity<String> response = restTemplate.postForEntity(url, entity, String.class);
 			root = mapper.readTree(response.getBody());
 			String text = root.path("candidates").get(0).path("content").path("parts").get(0).path("text").asText();
-
 			// ここで思考の内容を取得する
 			JsonNode parts = root.path("candidates")
 					.get(0)
 					.path("content")
 					.path("parts");
+			JsonNode token = root.path(USAGEMETADATA);
 
 			// thought summaryとanswerを分ける
 			StringBuilder thoughts = new StringBuilder();
@@ -620,7 +806,25 @@ public class AskGeminiService {
 			text = answer.toString();
 			// AIから回答をもらった時マークダウン形式で渡されることがあるため、コードブロックを除去する
 			text = text.replaceAll("(?s)^```(?:json)?\\s*|\\s*```$", "").trim();
-			logger.info("layerID: "+ layerId + "\n" + " uuid: " + uuid +"\n" + " answer:\n" + text);
+			String judgeContentStr = "";
+			switch (judgeContent) {
+				case JUDGE_LAYER:
+					judgeContentStr = "【前段LLM】Layer判定";
+					break;
+				case JUDGE_REGIST:
+					judgeContentStr = "【前段LLM】地物登録更新判定";
+					break;
+				case JUDGE_ATTR:
+					judgeContentStr = "【前段LLM】属性判定";
+					break;
+				case JUDGE_DOWNSTREAM:
+					judgeContentStr = "後段処理";
+					break;
+				default:
+					break;
+			}
+			logger.info("judgeContent: " + judgeContentStr);
+			logger.info(judgeContentStr+"\nlayerID: "+ layerId + "\n" + " uuid: " + uuid +"\n" + " answer:\n" + text + "\n token:\n" + token.toPrettyString());
 			root = mapper.readTree(text);
 		} catch (Exception e) {
 			logger.error("Error occurred while processing Gemini request", e);
@@ -631,50 +835,44 @@ public class AskGeminiService {
 	// プロンプト文を作成する
 	private String makeQuestionSentence(String reportText, int id, String layerDefinitions, String layerId,
 			long localgovinfoid, String raisedbyname, String attrDefinitions, String geoJsonText) {
-		// id = 1:マスタレイヤ判定, 2:地物判定, 3:属性判定, 4:後段処理
-		if (id == 1) {
-			StringBuilder sb = new StringBuilder();
-			List<TablemasterInfo> aiLayers;
-			aiLayers = tablemasterInfoService.findByAiflagtype(2, localgovinfoid);
-			for (TablemasterInfo layer : aiLayers) {
-				sb.append(layer.layerid).append(": ").append(layer.name).append("\r\n");
-			}
-			layerDefinitions = sb.toString();
-		}
 		String questionSentence = LayerJudge(layerDefinitions, reportText, id, layerId, localgovinfoid, raisedbyname,
 				attrDefinitions, geoJsonText);
 		return questionSentence;
 	}
 
-	// id :1 マスタレイヤ判定のプロンプト文を作成
-	// id :2 地物判定のプロンプト文を作成
-	// id :3 属性判定のプロンプト文を作成
-	// id :4 後段処理のプロンプト文を作成
+	// id :JUDGE_LAYER マスタレイヤ判定のプロンプト文を作成
+	// id :JUDGE_REGIST 地物判定のプロンプト文を作成
+	// id :JUDGE_ATTR 属性判定のプロンプト文を作成
+	// id :JUDGE_DOWNSTREAM 後段処理のプロンプト文を作成
 	private String LayerJudge(String layerDefinitions, String reportText, int id, String layerId, long localgovinfoid,
 			String raisedbyname, String attrDefinitions, String geoJsonText) {
 		logger.info("LayerJudge called with id=" + id);
 		AipromptmngInfo prompts = aipromptmngInfoService.findByType(id, localgovinfoid);
+		if (prompts == null) {
+			logger.info("Use the prompt configured by the admin");
+			prompts = aipromptmngInfoService.findByType(id, 0); // デフォルトのプロンプトを取得
+		}
 		StringBuilder promptSb = new StringBuilder();
 		promptSb.append(prompts.text).append("\r\n");
 		String promptText = promptSb.toString();
 		switch (id) {
-			case 1:
+			case JUDGE_LAYER:
 				promptText = promptText.replace("{{LAYER_DEFINITIONS}}", layerDefinitions)
 						.replace("{{REPORTER_ID}}", raisedbyname).replace("{{REPORT_TEXT}}", reportText)
 						.replace("{{RAW_DATA_PROPERTIES}}", geoJsonText);
 				break;
-			case 2:
+			case JUDGE_REGIST:
 				promptText = promptText.replace("{{REPORTER_ID}}", raisedbyname).replace("{{REPORT_TEXT}}", reportText)
 						.replace("{{RAW_DATA_PROPERTIES}}", geoJsonText)
 						.replace("{{NEARBY_FEATURES_PROPERTIES}}", layerDefinitions);
 				break;
-			case 3:
+			case JUDGE_ATTR:
 				promptText = promptText.replace("{{REPORTER_ID}}", raisedbyname).replace("{{REPORT_TEXT}}", reportText)
 						.replace("{{RAW_DATA_PROPERTIES}}", geoJsonText)
 						.replace("{{ATTRIBUTE_DEFINITIONS}}", attrDefinitions)
 						.replace("{{TARGET_FEATURE_PROPERTIES}}", layerDefinitions);
 				break;
-			case 4:
+			case JUDGE_DOWNSTREAM:
 				promptText = promptText.replace("{{FEATURE_PROPERTIES}}", layerDefinitions).replace("{{USER_QUERY}}",
 						reportText).replace("{{LAYER_ID}}", layerId);
 				break;

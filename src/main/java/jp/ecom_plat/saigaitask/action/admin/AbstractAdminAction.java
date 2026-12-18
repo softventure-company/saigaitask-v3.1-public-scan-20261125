@@ -58,8 +58,8 @@ import jp.ecom_plat.saigaitask.service.db.MultilangInfoService;
 import jp.ecom_plat.saigaitask.util.Constants;
 import jp.ecom_plat.saigaitask.util.EnvUtil;
 import jp.ecom_plat.saigaitask.util.SaigaiTaskDBLang;
-import net.sf.json.JSONArray;
-import net.sf.json.JSONObject;
+import org.json.JSONArray;
+import org.json.JSONObject;
 
 /**
  * 管理画面Actionクラスのスーパークラス
@@ -750,6 +750,7 @@ public abstract class AbstractAdminAction<ENTITY> {
 	 * @param obj
 	 * @return
 	 */
+	/*
 	public String jsonForCyclicalReferences(Object obj) {
 		if (obj instanceof List<?>) {
 			for (Object entry : (List<?>)obj) {
@@ -788,6 +789,7 @@ public abstract class AbstractAdminAction<ENTITY> {
 
 		return jp.ecom_plat.saigaitask.util.StringUtil.jsonForCyclicalReferences(obj);
 	}
+	*/
 	
 	/**
 	 * 自治体別に表示順の再附番を行う

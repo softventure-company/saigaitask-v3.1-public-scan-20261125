@@ -15,7 +15,7 @@ import org.springframework.web.bind.annotation.ResponseBody;
 import jp.ecom_plat.saigaitask.action.api.AbstractApiAction;
 import jp.ecom_plat.saigaitask.service.LoginService;
 import jp.ecom_plat.saigaitask.service.db.LoginDataService;
-import net.sf.json.JSONObject;
+import org.json.JSONObject;
 
 @jp.ecom_plat.saigaitask.action.RequestScopeController("/api/v2/logout")
 public class LogoutAction extends AbstractApiAction{

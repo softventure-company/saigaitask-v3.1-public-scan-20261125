@@ -18,7 +18,6 @@ CREATE TABLE oauthconsumer_data(
   consumerkeysecret varchar(256) NOT NULL,
   CONSTRAINT oauthconsumer_data_pkey PRIMARY KEY (id)
 );
-ALTER TABLE oauthconsumer_data OWNER TO postgres;
 COMMENT ON TABLE oauthconsumer_data IS 'OAuthコンシューマデータ';
 COMMENT ON COLUMN oauthconsumer_data.id IS 'ID';
 COMMENT ON COLUMN oauthconsumer_data.localgovinfoid IS '自治体ID';

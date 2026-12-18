@@ -978,16 +978,16 @@ public class ClearinghouseService {
 			Map<String, ExternalmapdataInfo> map = new HashMap<String, ExternalmapdataInfo>();
 			final Map<String, Timestamp> userTimestampMap = new HashMap<>();
 			// net.sf.json.JSONObject sessionMetadatas = isTraining ? loginDataDto.getTrainingsessionMetadatas() : loginDataDto.getSessionMetadatas();
-			net.sf.json.JSONObject sessionMetadatas = isTraining ? sessionmetadataDataService.getTrainingsessionMetadatas() : sessionmetadataDataService.getSessionMetadatas();
+			org.json.JSONObject sessionMetadatas = isTraining ? sessionmetadataDataService.getTrainingsessionMetadatas() : sessionmetadataDataService.getSessionMetadatas();
 			// 削除したメタデータIDを取得する
 			Map<String, Timestamp> removed = new HashMap<String, Timestamp>();
 			if(menuid!=null) {
 				String key = String.valueOf(menuid);
 				if(sessionMetadatas.has(key)) {
-					net.sf.json.JSONObject records = sessionMetadatas.getJSONObject(key);
+					org.json.JSONObject records = sessionMetadatas.getJSONObject(key);
 					for(Object obj : records.keySet()) {
 						String name = (String) obj;
-						net.sf.json.JSONObject record = records.getJSONObject(name);
+						org.json.JSONObject record = records.getJSONObject(name);
 						if(record.isEmpty()) continue;
 						ExternalmapdataInfo externalmapdataInfo = ExternalmapdataInfo.valueOf(record);
 						String state = record.getString("state");
@@ -1013,10 +1013,10 @@ public class ClearinghouseService {
 			if(menuid!=null) keys.add(String.valueOf(menuid)); // この地図に追加したレコードを取得
 			for(String key : keys) {
 				if(sessionMetadatas.has(key)) {
-					net.sf.json.JSONObject records = sessionMetadatas.getJSONObject(key);
+					org.json.JSONObject records = sessionMetadatas.getJSONObject(key);
 					for(Object obj : records.keySet()) {
 						String name = (String) obj;
-						net.sf.json.JSONObject record = records.getJSONObject(name);
+						org.json.JSONObject record = records.getJSONObject(name);
 						if(record.isEmpty()) continue;
 						String state = record.getString("state");
 						if("remove".equals(state) || "remove-map".equals(state)) continue;
@@ -1054,7 +1054,7 @@ public class ClearinghouseService {
 				}
 			});
 			return list;
-		} catch (net.sf.json.JSONException e) {
+		} catch (org.json.JSONException e) {
 			logger.error(e.getMessage(), e);
 		}
 		return new ArrayList<ExternalmapdataInfo>();
@@ -1449,7 +1449,7 @@ public class ClearinghouseService {
 		if(menuid!=null) {
 			try {
 				// net.sf.json.JSONObject sessionMetadatas = isTraining ? loginDataDto.getTrainingsessionMetadatas() : loginDataDto.getSessionMetadatas();
-				net.sf.json.JSONObject sessionMetadatas = isTraining ? sessionmetadataDataService.getTrainingsessionMetadatas() : sessionmetadataDataService.getSessionMetadatas();
+				org.json.JSONObject sessionMetadatas = isTraining ? sessionmetadataDataService.getTrainingsessionMetadatas() : sessionmetadataDataService.getSessionMetadatas();
 				// セッションに保存された、メニューに表示する外部地図のメタデータIDを設定する
 				List<ExternalmapdataInfo> sessionExternalmapdataInfos = getSessionExternalmapdataInfos(menuid, isTraining, true);
 				for(ExternalmapdataInfo externalmapdataInfo : sessionExternalmapdataInfos) {
@@ -1460,19 +1460,19 @@ public class ClearinghouseService {
 				}
 				// 削除レコードのメタデータIDがまだ設定されていなければ、
 				// それは削除されたメタデータなので、更新日時付きで設定する
-				net.sf.json.JSONObject recordsMenu = null;
+				org.json.JSONObject recordsMenu = null;
 				if(sessionMetadatas.has(String.valueOf(menuid)))
 					recordsMenu = sessionMetadatas.getJSONObject(String.valueOf(menuid));
 				// SIP4D-ZIP-MAP 用の対応
-				net.sf.json.JSONObject recordsAll = null;
+				org.json.JSONObject recordsAll = null;
 				if (sessionMetadatas.has("all"))
 					recordsAll = sessionMetadatas.getJSONObject("all");
-				for (net.sf.json.JSONObject records : new net.sf.json.JSONObject[] { recordsMenu, recordsAll }) {
+				for (org.json.JSONObject records : new org.json.JSONObject[] { recordsMenu, recordsAll }) {
 					if (records == null)
 						continue;
 					for(Object obj : records.keySet()) {
 						String name = (String) obj;
-						net.sf.json.JSONObject record = records.getJSONObject(name);
+						org.json.JSONObject record = records.getJSONObject(name);
 						if(record.isEmpty()) continue;
 						String metadataid = record.optString("metadataid", "");
 						// 無期限に除く場合は削除レコード＝「追加しない」or追加後に地図から削除したものの削除時間チェックは不要

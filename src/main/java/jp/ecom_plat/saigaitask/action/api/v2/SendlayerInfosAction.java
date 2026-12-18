@@ -30,8 +30,8 @@ import jp.ecom_plat.saigaitask.service.db.TrackDataService;
 import jp.ecom_plat.saigaitask.service.db.TrackmapInfoService;
 import jp.ecom_plat.saigaitask.service.db.TracktableInfoService;
 import jp.ecom_plat.saigaitask.service.db.UnitInfoService;
-import net.sf.json.JSONArray;
-import net.sf.json.JSONObject;
+import org.json.JSONArray;
+import org.json.JSONObject;
 
 @jp.ecom_plat.saigaitask.action.RequestScopeController
 public class SendlayerInfosAction extends AbstractApiAction{
@@ -210,7 +210,7 @@ public class SendlayerInfosAction extends AbstractApiAction{
 			obj.put("t_cid", t_cid);
 			obj.put("t_layerid", t_postLayerId);
 			*/
-			results.add(obj);
+			results.put(obj);
 			jsonresult.put("total", 1);
 			jsonresult.put("results", results);
 

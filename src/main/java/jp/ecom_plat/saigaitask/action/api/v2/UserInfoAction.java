@@ -18,7 +18,7 @@ import jp.ecom_plat.saigaitask.service.db.GroupInfoService;
 import jp.ecom_plat.saigaitask.service.db.UnitInfoService;
 import jp.ecom_plat.saigaitask.service.db.UserInfoService;
 import jp.ecom_plat.saigaitask.util.DatabaseUtil;
-import net.sf.json.JSONObject;
+import org.json.JSONObject;
 
 /**
  * ユーザ情報のAPI

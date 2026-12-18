@@ -20,18 +20,18 @@ import java.util.Vector;
 import jakarta.annotation.Resource;
 import jakarta.transaction.UserTransaction;
 
-import org.apache.logging.log4j.Logger;
 import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.json.JSONException;
 import org.json.JSONObject;
 import org.seasar.framework.beans.util.BeanMap;
 import org.springframework.context.annotation.Lazy;
 
+import jp.ecom_plat.map.db.FeatureResult.FileResult;
 import jp.ecom_plat.map.db.LayerInfo;
 import jp.ecom_plat.map.db.MapDB;
 import jp.ecom_plat.map.db.MapInfo;
 import jp.ecom_plat.map.db.MapLayerInfo;
-import jp.ecom_plat.map.db.FeatureResult.FileResult;
 import jp.ecom_plat.saigaitask.dto.LoginDataDto;
 import jp.ecom_plat.saigaitask.entity.db.GeojsonimportInfo;
 import jp.ecom_plat.saigaitask.entity.db.LocalgovInfo;
@@ -41,12 +41,11 @@ import jp.ecom_plat.saigaitask.entity.db.Sip4duploadInfo;
 import jp.ecom_plat.saigaitask.entity.db.TablemasterInfo;
 import jp.ecom_plat.saigaitask.entity.db.TrackData;
 import jp.ecom_plat.saigaitask.entity.db.TracktableInfo;
-import jp.ecom_plat.saigaitask.entity.names.Sip4dinfotypeInfoNames;
 import jp.ecom_plat.saigaitask.entity.names.Sip4dinfotypemicroInfoNames;
 import jp.ecom_plat.saigaitask.form.xics.XicsGeospatialForm;
-import jp.ecom_plat.saigaitask.service.db.Sip4dinfotypemicroInfoService;
 import jp.ecom_plat.saigaitask.service.db.LocalgovInfoService;
 import jp.ecom_plat.saigaitask.service.db.MapmasterInfoService;
+import jp.ecom_plat.saigaitask.service.db.Sip4dinfotypemicroInfoService;
 import jp.ecom_plat.saigaitask.service.db.Sip4duploadInfoService;
 import jp.ecom_plat.saigaitask.service.db.TablemasterInfoService;
 import jp.ecom_plat.saigaitask.service.db.TrackDataService;
@@ -196,7 +195,7 @@ public class Sip4dZipMicroService {
 					}
 
 				}catch(Exception e) {
-					logger.error(String.format("%d ERROR", zipFileName));
+					logger.error(String.format("%s ERROR", zipFileName));
 					e.printStackTrace();
 				}
 				logger.info("x-ics insert: end" + zipFileName);

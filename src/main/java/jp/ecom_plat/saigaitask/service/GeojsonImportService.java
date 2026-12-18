@@ -1946,7 +1946,7 @@ public class GeojsonImportService {
 											sldWriter.write("</ogc:PropertyName>\n");
 											sldWriter.write(functionEnd);
 											sldWriter.write("<ogc:Literal>");
-											sldWriter.write(rule.optString("value"));
+											sldWriter.write(value);
 											sldWriter.write("</ogc:Literal>\n</ogc:PropertyIsEqualTo>\n</ogc:Filter>\n");
 										}
 										// デフォルト値

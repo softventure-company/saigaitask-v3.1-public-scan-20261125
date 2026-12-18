@@ -24,8 +24,6 @@ CREATE TABLE publiccommons_report_data_last_refuge
 WITH (
   OIDS=FALSE
 );
-ALTER TABLE publiccommons_report_data_last_refuge
-  OWNER TO postgres;
 COMMENT ON TABLE publiccommons_report_data_last_refuge
   IS '公共情報コモンズ避難勧告／避難指示最終送信履歴管理テーブル';
 COMMENT ON COLUMN publiccommons_report_data_last_refuge.id IS 'ID';
@@ -58,8 +56,6 @@ CREATE TABLE publiccommons_report_data_last_shelter
 WITH (
   OIDS=FALSE
 );
-ALTER TABLE publiccommons_report_data_last_shelter
-  OWNER TO postgres;
 COMMENT ON COLUMN publiccommons_report_data_last_shelter.id IS 'ID';
 COMMENT ON COLUMN publiccommons_report_data_last_shelter.pcommonsreportdataid IS '記録データＩＤ';
 COMMENT ON COLUMN publiccommons_report_data_last_shelter.chikuname IS '地区名';

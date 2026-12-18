@@ -5,6 +5,7 @@
  */
 package jp.ecom_plat.saigaitask.util;
 
+import java.beans.PropertyDescriptor;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
@@ -12,15 +13,17 @@ import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.io.Serializable;
 import java.io.UnsupportedEncodingException;
+import java.lang.reflect.Field;
+import java.lang.reflect.Method;
 import java.net.URLDecoder;
 import java.net.URLEncoder;
+import java.sql.Date;
 import java.sql.Timestamp;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Base64;
 import java.util.Calendar;
-import java.util.HashMap;
+import java.util.Collection;
 import java.util.LinkedHashMap;
 import java.util.LinkedList;
 import java.util.List;
@@ -35,26 +38,30 @@ import javax.crypto.SecretKeyFactory;
 import javax.crypto.spec.PBEKeySpec;
 import javax.crypto.spec.PBEParameterSpec;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.ManyToOne;
+
 import org.apache.commons.lang3.StringUtils;
-import org.apache.logging.log4j.Logger;
 import org.apache.logging.log4j.LogManager;
 import org.apache.commons.text.StringEscapeUtils;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
 import org.json.JSONString;
-import org.seasar.framework.beans.util.BeanUtil;
 import org.seasar.framework.convention.impl.PersistenceConventionImpl;
+import org.springframework.beans.BeanUtils;
+
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
 
 import jp.ecom_plat.saigaitask.action.ServiceException;
 import jp.ecom_plat.saigaitask.tags.S2Functions;
-import net.sf.json.JSONArray;
-import net.sf.json.JSONObject;
-import net.sf.json.JsonConfig;
-import net.sf.json.processors.DefaultValueProcessor;
-import net.sf.json.util.CycleDetectionStrategy;
 
 public class StringUtil {
 	protected static SaigaiTaskDBLang lang = new SaigaiTaskDBLang();
 
 	private static String BR = "<br>";
+	private static ObjectMapper objectMapper = new ObjectMapper();
 
 	/**
 	 * カスタムタグとして作成
@@ -150,7 +157,7 @@ public class StringUtil {
 	}
 
 	/**
-	 * オブジェクトをJSONに変換する
+	 * オブジェクトをJSON文字列に変換する
 	 * @param obj
 	 * @return
 	 */
@@ -175,20 +182,53 @@ public class StringUtil {
 				e.printStackTrace();
 			}
 		}*/
-		// JSONString インタフェースが実装されていたら、それを使って JSON文字列 を取得する.
-		if(obj instanceof JSONString) {
-			return ((JSONString) obj).toJSONString();
+		try {
+			// JSONString インタフェースが実装されていたら、それを使って JSON文字列 を取得する.
+			if(obj instanceof JSONString) {
+				return ((JSONString) obj).toJSONString();
+			}
+			if(obj instanceof Object[] || obj instanceof List<?> || obj instanceof Enum) {
+				// return JSONArray.fromObject(obj).toString();
+				return objectMapper.writeValueAsString(obj);
+			}
+			else if(obj instanceof org.json.JSONObject) {
+				return ((org.json.JSONObject) obj).toString();
+			}
+			else if(obj instanceof org.json.JSONArray) {
+				return ((org.json.JSONArray) obj).toString();
+			}
+			//return JSONObject.fromObject(obj).toString();
+			return objectMapper.writeValueAsString(obj);
+		} catch (JsonProcessingException | JSONException e) {
+			e.printStackTrace();
+			return null;
 		}
-		if(obj instanceof Object[] || obj instanceof List<?> || obj instanceof Enum) {
-			return JSONArray.fromObject(obj).toString();
+	}
+
+	/**
+	 * java オブジェクトを JSONArray に変換する
+	 * @param obj
+	 * @return
+	 */
+	public static JSONArray jsonArray(Object obj) {
+		try {
+			return new JSONArray(objectMapper.writeValueAsString(obj));
+		} catch (Exception e) {
 		}
-		else if(obj instanceof org.json.JSONObject) {
-			return ((org.json.JSONObject) obj).toString();
+		return null;
+	}
+
+	/**
+	 * java オブジェクトを JSONObject に変換する
+	 * @param obj
+	 * @return
+	 */
+	public static JSONObject jsonObject(Object obj) {
+		try {
+			return new JSONObject(objectMapper.writeValueAsString(obj));
+		} catch (Exception e) {
 		}
-		else if(obj instanceof org.json.JSONArray) {
-			return ((org.json.JSONArray) obj).toString();
-		}
-		return JSONObject.fromObject(obj).toString();
+		return null;
 	}
 
 	/**
@@ -197,14 +237,16 @@ public class StringUtil {
 	 * @param obj
 	 * @return
 	 */
+	/*
 	public static String jsonEsc(Object obj){
 		if(obj instanceof Object[] || obj instanceof List<?>) {
-			String retStr = JSONArray.fromObject(obj).toString().replaceAll("\"", "\\\\\"");
+			String retStr = new JSONArray(obj).toString().replaceAll("\"", "\\\\\"");
 			return retStr;
 		}
-		String retStr = JSONObject.fromObject(obj).toString().replaceAll("\"", "\\\\\"");
+		String retStr = new JSONObject(obj).toString().replaceAll("\"", "\\\\\"");
 		return retStr;
 	}
+	*/
 
 	/**
 	 * 文字列をIntegerに変換する（EL式用）
@@ -436,7 +478,8 @@ public class StringUtil {
      * @param list
      * @return
     */
-    public static String jsonForCyclicalReferences(Object obj){
+    /*
+    public static String jsonFor１calReferences(Object obj){
         List<?> list = new ArrayList<Object>();
         if(obj instanceof Object[] || obj instanceof List<?>) {
             if(obj instanceof Object[]){
@@ -512,6 +555,59 @@ public class StringUtil {
             return JSONObject.fromObject(obj, conf).toString();
         }
     }
+    */
+
+    /**
+	 * java の List を JSON 配列に変換する
+	 * @param obj
+	 * @return
+	 */
+    public static JSONArray jsonArrayForCyclicalReferences(List<?> object) {
+		JSONArray jsonArray = new JSONArray();
+		for(Object obj : (List<?>)object) {
+			jsonArray.put(jsonObjectForCyclicalReferences(obj));
+		}
+		return jsonArray;
+    }
+
+    /**
+	 * java オブジェクトを JSON オブジェクトに変換する（特定の用途に限定した実装です）
+	 * @param obj
+	 * @return
+	 */
+	public static JSONObject jsonObjectForCyclicalReferences(Object obj) {
+		return jsonObjectForCyclicalReferences(obj, 0);
+	}
+	public static JSONObject jsonObjectForCyclicalReferences(Object obj, int depth) {
+		JSONObject json = new JSONObject();
+		PropertyDescriptor[] props = BeanUtils.getPropertyDescriptors(obj.getClass());
+		for (PropertyDescriptor prop : props) {
+			Method getter = prop.getReadMethod();
+			if (getter != null) {
+				try {
+					Object value = getter.invoke(obj);
+					if (value == null) {
+						json.put(prop.getName(), JSONObject.NULL);
+					}
+					else {
+						// 以下のクラスはそのまま put する
+						if (value instanceof Number || value instanceof Boolean || value instanceof String || value instanceof java.util.Date)
+							json.put(prop.getName(), value);
+						// List は変換しない
+						else if (value instanceof Collection)
+							json.put(prop.getName(), JSONObject.NULL);
+						// それ以外の Object は１回のみ再帰的に呼び出す
+						else if (depth < 1)
+							json.put(prop.getName(), jsonObjectForCyclicalReferences(value, depth + 1));
+						else
+							json.put(prop.getName(), JSONObject.NULL);
+					}
+				} catch (Exception e) {
+				}
+			}
+		}
+		return json;
+	}
 
     /** URLを抽出するための正規表現パターン */
     public static final Pattern convURLLinkPtn =

@@ -16,6 +16,7 @@ import jakarta.annotation.Resource;
 import jakarta.servlet.ServletContext;
 
 import org.apache.log4j.Logger;
+import org.geoserver.util.ISO8601Formatter;
 import org.json.JSONArray;
 import org.json.JSONObject;
 import org.springframework.http.HttpStatus;
@@ -56,10 +57,13 @@ public class CopilotMapService {
 		AimapquestionData question = aimapquestionDataService.findById(questionId);
 		if (question == null || !Objects.equals(question.localgovinfoid, loginDataDto.getLocalgovinfoid())) {
 			logger.error("Question not found or does not belong to the current local government.");
+			throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Question not found.");
 		}
-		long trackId = question.trackdataid == null ? 0L : question.trackdataid;
+		// 相談を行った災害(トラック)と現在の災害が異なる場合は参照させない
+		long trackId = getTrackId(question);
 		if (trackId != loginDataDto.getTrackdataid()) {
-			logger.error("Track ID does not match the current user's track data ID.");
+			logger.error("Question track ID " + trackId + " does not match current track ID " + loginDataDto.getTrackdataid());
+			throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Question belongs to a different disaster.");
 		}
 		if (!"Completed".equals(question.status) || question.questiontime == null) {
 			logger.error("The map result is not ready.");
@@ -67,22 +71,26 @@ public class CopilotMapService {
 
 		TrackData track = trackId > 0 ? trackDataService.findById(trackId) : null;
 		long mapId;
+		Map<String, String> layerIdConvertMap = new HashMap<>();
 		if (trackId > 0) {
 			if (track == null || track.trackmapinfoid == null) {
-				logger.error("Disaster map not found.");
-				return null;
+				logger.error("Disaster map not found. trackId=" + trackId);
+				throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Disaster map not found.");
 			}
-			TrackmapInfo trackMap = trackmapInfoService.findByIdLeftJoinNotDeletedTrackDatas(track.trackmapinfoid);
+			// 過去の相談は削除済みの災害のものも参照できるよう、削除済み記録データも含めて検索する
+			TrackmapInfo trackMap = trackmapInfoService.findByIdLeftJoinTrackDatas(track.trackmapinfoid);
 			if (trackMap == null) {
-				logger.error("Disaster map not found.");
-				return null;
+				logger.error("Disaster map not found. trackmapinfoid=" + track.trackmapinfoid);
+				throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Disaster map not found.");
 			}
 			mapId = trackMap.mapid;
+			// 結果ファイル名はマスタのレイヤID。災害用マップではレイヤIDが異なるため変換マップを用意する
+			layerIdConvertMap = mapService.getLayerIdConvertMap(trackMap.id);
 		} else {
 			MapmasterInfo master = mapmasterInfoService.findByLocalgovInfoId(question.localgovinfoid);
 			if (master == null) {
 				logger.error("Map master not found.");
-				return null;
+				throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Map master not found.");
 			}
 			mapId = master.mapid;
 		}
@@ -105,22 +113,25 @@ public class CopilotMapService {
 		JSONArray layers = new JSONArray();
 		JSONArray missingLayers = new JSONArray();
 
-		String date = question.questiontime.toLocalDateTime().toLocalDate().format(DateTimeFormatter.BASIC_ISO_DATE);
-		String path = context.getRealPath("/WEB-INF/data/" + question.localgovinfoid + "/aimap/" + date + "/" + question.id);
-		if (path == null) {
-			logger.error("Map result directory unavailable.");
-			return null;
+		File resultDir = getResultDirectory(question, context);
+		if (resultDir == null) {
+			logger.error("Map result directory unavailable. questionId=" + question.id);
+			throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Map result directory unavailable.");
 		}
-		File[] files = new File(path).listFiles((directory, name) -> name.endsWith(".geojson"));
+		File[] files = resultDir.listFiles((directory, name) -> name.endsWith(".geojson"));
 		if (files != null) {
 			Arrays.sort(files, (left, right) -> left.getName().compareTo(right.getName()));
 			for (File file : files) {
-				String layerId = file.getName().substring(0, file.getName().length() - ".geojson".length());
+				String fileLayerId = file.getName().substring(0, file.getName().length() - ".geojson".length());
 				JSONObject geojson = new JSONObject(Files.readString(file.toPath(), StandardCharsets.UTF_8));
 				if (!"FeatureCollection".equals(geojson.optString("type")) || geojson.optJSONArray("features") == null) continue;
 				if (geojson.getJSONArray("features").length() == 0) continue;
+				String layerId = availableLayers.containsKey(fileLayerId)
+						? fileLayerId
+						: layerIdConvertMap.getOrDefault(fileLayerId, fileLayerId);
 				if (!availableLayers.containsKey(layerId)) {
-					missingLayers.put(layerId);
+					logger.warn("Layer " + fileLayerId + " is not in map " + mapId + " (trackId=" + trackId + "). available=" + availableLayers.keySet());
+					missingLayers.put(fileLayerId);
 					continue;
 				}
 				config.layerIds.add(layerId);
@@ -166,6 +177,9 @@ public class CopilotMapService {
 		options.put("questionText", question.questiontext);
 		options.put("missingLayers", missingLayers);
 		options.put("training", training);
+		if (loginDataDto.getTime() != null) {
+			options.put("time", new ISO8601Formatter().format(loginDataDto.getTime()));
+		}
 		options.put("standalone", true);
 		options.put("coordinateDecimal", loginDataDto.getLocalgovInfo().coordinatedecimal);
 		options.put("geocoder", loginDataDto.getGeocoder());
@@ -175,6 +189,33 @@ public class CopilotMapService {
 		model.put("questionText", question.questiontext);
 		model.put("copilotMapOptions", options.toString());
 		return model;
+	}
+
+	/**
+	 * 相談IDに対応するGeoJSON出力ディレクトリを返す。
+	 * 日付ディレクトリは現在日ではなく、DBの相談日時(questiontime)から決定する。
+	 * 相談が存在しない・他自治体のデータ・現在と異なる災害のデータ・相談日時が未設定の場合は null。
+	 */
+	public File getResultDirectory(Long questionId, ServletContext context) {
+		if (questionId == null) return null;
+		AimapquestionData question = aimapquestionDataService.findById(questionId);
+		if (question == null || !Objects.equals(question.localgovinfoid, loginDataDto.getLocalgovinfoid())
+				|| getTrackId(question) != loginDataDto.getTrackdataid()) {
+			return null;
+		}
+		return getResultDirectory(question, context);
+	}
+
+	private long getTrackId(AimapquestionData question) {
+		return question.trackdataid == null ? 0L : question.trackdataid;
+	}
+
+	private File getResultDirectory(AimapquestionData question, ServletContext context) {
+		if (question.questiontime == null) return null;
+		String date = question.questiontime.toLocalDateTime().toLocalDate().format(DateTimeFormatter.BASIC_ISO_DATE);
+		logger.info("Date: " + date);
+		String path = context.getRealPath("/WEB-INF/data/" + question.localgovinfoid + "/aimap/" + date + "/" + question.id);
+		return path == null ? null : new File(path);
 	}
 
 	public String getGoogleMapsApiUrl() {

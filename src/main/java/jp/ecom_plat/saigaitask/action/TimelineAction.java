@@ -56,7 +56,7 @@ import jp.ecom_plat.saigaitask.service.db.TracktableInfoService;
 import jp.ecom_plat.saigaitask.service.ecommap.LayerService;
 import jp.ecom_plat.saigaitask.service.ecommap.MapService;
 
-import net.sf.json.JSONObject;
+import org.json.JSONObject;
 
 /**
  * タイムラインを表示するアクションクラスです.
@@ -462,7 +462,7 @@ public class TimelineAction extends AbstractAction {
 
 		setcmailjson.put("group", lang.__("L-Alert send (emergency e-mail)"));
 		setcmailjson.put("start", sdf.format(new Timestamp(initdate)));
-		setcmailjson.put("end", null);
+		setcmailjson.put("end", JSONObject.NULL);
 		setcmailjson.put("content", "");
 		
 		cmaillist.add(setcmailjson);
@@ -470,14 +470,14 @@ public class TimelineAction extends AbstractAction {
 
 		setcmediajson.put("group", lang.__("L-Alert notice (media)"));
 		setcmediajson.put("start", sdf.format(new Timestamp(initdate)));
-		setcmediajson.put("end", null);
+		setcmediajson.put("end", JSONObject.NULL);
 		setcmediajson.put("content", "");
 		
 		cmedialist.add(setcmediajson);
 
 		setsnsjson.put("group", lang.__("Send SNS") + "<button id='togglebtn" + layercount + "' class='togglebtn'>+</button></div>");
 		setsnsjson.put("start", sdf.format(new Timestamp(initdate)));
-		setsnsjson.put("end", null);
+		setsnsjson.put("end", JSONObject.NULL);
 		setsnsjson.put("content", "");
 		
 		
@@ -624,12 +624,12 @@ public class TimelineAction extends AbstractAction {
 										setdatajson.put("group", "<div class='groupchild menue_" + menue.id + "'>Facebook</div>");
 										setdatajson.put("classname", "facebook");
 										setdatajson.put("start", sdf.format(new Timestamp(stime)));
-										setdatajson.put("end", null);
+										setdatajson.put("end", JSONObject.NULL);
 										setdatajson.put("content", "");
 										// SNS発信レイヤー情報
 										setsnsjson.put("group", lang.__("Send SNS") + "<div id='togglebtn"  + layercount + "' class='togglebtn'>+</div>");
 										setsnsjson.put("start", sdf.format(new Timestamp(stime)));
-										setsnsjson.put("end", null);
+										setsnsjson.put("end", JSONObject.NULL);
 										setsnsjson.put("content", "");
 										
 										dispmode = 0;
@@ -645,12 +645,12 @@ public class TimelineAction extends AbstractAction {
 										setdatajson.put("group", "<div class='groupchild menue_" + menue.id + "'>Twitter</div>");
 										setdatajson.put("classname", "twitter");										
 										setdatajson.put("start", sdf.format(new Timestamp(stime)));
-										setdatajson.put("end", null);
+										setdatajson.put("end", JSONObject.NULL);
 										setdatajson.put("content", "");
 										// SNS発信レイヤー情報
 										setsnsjson.put("group", lang.__("Send SNS") + "<div id='togglebtn"  + layercount + "' class='togglebtn'>+</div>");
 										setsnsjson.put("start", sdf.format(new Timestamp(stime)));
-										setsnsjson.put("end", null);
+										setsnsjson.put("end", JSONObject.NULL);
 										setsnsjson.put("content", "");
 										
 										dispmode = 0;
@@ -663,14 +663,14 @@ public class TimelineAction extends AbstractAction {
 									} else if(beanMap.get("noticetypeid") == NoticeType.COMMONSMAIL){
 										setcmailjson.put("group", lang.__("L-Alert send (emergency e-mail)"));
 										setcmailjson.put("start", sdf.format(new Timestamp(stime)));
-										setcmailjson.put("end", null);
+										setcmailjson.put("end", JSONObject.NULL);
 										setcmailjson.put("content", "");
 										cmaillist.add(setcmailjson);
 										
 									} else if(beanMap.get("noticetypeid") == NoticeType.COMMONSMADIA) {
 										setcmediajson.put("group", lang.__("L-Alert notice (media)"));
 										setcmediajson.put("start", sdf.format(new Timestamp(stime)));
-										setcmediajson.put("end", null);
+										setcmediajson.put("end", JSONObject.NULL);
 										setcmediajson.put("content", "");
 										cmedialist.add(setcmediajson);
 										

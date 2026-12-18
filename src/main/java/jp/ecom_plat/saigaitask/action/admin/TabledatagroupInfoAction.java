@@ -245,7 +245,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 //            List<?> parentList = (ArrayList<?>)result;
 //
 //            //返却値セット
-//            json.put("selectTag", StringUtil.json(JqGridUtil.createSelectTagList(parentList, codeColumn, decodeColumn)));   //結果一覧
+//            json.put("selectTag", StringUtil.jsonArray(JqGridUtil.createSelectTagList(parentList, codeColumn, decodeColumn)));   //結果一覧
 //        }
 //
 //        //レスポンスへ出力

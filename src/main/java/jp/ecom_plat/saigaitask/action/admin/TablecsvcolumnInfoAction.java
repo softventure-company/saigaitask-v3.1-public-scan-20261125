@@ -43,8 +43,10 @@ import jp.ecom_plat.saigaitask.service.ecommap.EcommapDataGetService;
 import jp.ecom_plat.saigaitask.util.DatabaseUtil;
 import jp.ecom_plat.saigaitask.util.EnvUtil;
 import jp.ecom_plat.saigaitask.util.JqGridUtil;
+import jp.ecom_plat.saigaitask.util.JsonLibUtil;
 import jp.ecom_plat.saigaitask.util.StringUtil;
-import net.sf.json.JSONObject;
+
+import org.json.JSONObject;
 
 /**
  * テーブルCSV項目情報のアクションクラス
@@ -156,7 +158,7 @@ public class TablecsvcolumnInfoAction extends AbstractAdminAction<Tablecsvcolumn
 			json.put(JQG_PAGER_RECORDS, count); //総結果件数
 			json.put(JQG_PAGER_TOTAL, totalPages);  //総ページ数
 			json.put(JQG_USERDATA, userdata); //ユーザーデータ
-			json.put(JQG_PAGER_ROWS, jsonForCyclicalReferences(list));   //結果一覧
+			json.put(JQG_PAGER_ROWS, StringUtil.jsonArrayForCyclicalReferences(list));   //結果一覧
 
 			//レスポンスへ出力
 			responseService.responseJson(json);
@@ -201,7 +203,7 @@ public class TablecsvcolumnInfoAction extends AbstractAdminAction<Tablecsvcolumn
 				tablecsvcolumnInfoService.insert(entity);
 				//採番したキー値を返却
 				JSONObject json = new JSONObject();
-				json.put(JQG_NEW_ENTITY, StringUtil.jsonForCyclicalReferences(entity));
+				json.put(JQG_NEW_ENTITY, StringUtil.jsonObjectForCyclicalReferences(entity));
 				responseService.responseJson(json);
 			//編集
 			}else if(JQG_OPER_EDIT.equals(oper)) {
@@ -225,7 +227,7 @@ public class TablecsvcolumnInfoAction extends AbstractAdminAction<Tablecsvcolumn
 							List<PropertyName<?>> updateExcludesList = new ArrayList<PropertyName<?>>();
 							//更新実行
 							tablecsvcolumnInfoService.update(entity, updateExcludesAry);
-							json.put(JQG_EDIT_ENTITY, StringUtil.jsonForCyclicalReferences(entity));
+							json.put(JQG_EDIT_ENTITY, StringUtil.jsonObjectForCyclicalReferences(entity));
 							responseService.responseJson(json);
 						}else{
 							//変更されている場合、更新せずにリフレッシュをユーザーに促すメッセージを返却。
@@ -332,9 +334,9 @@ public class TablecsvcolumnInfoAction extends AbstractAdminAction<Tablecsvcolumn
 
 				//返却値セット
 				if("localgov_info".equals(tableName)){
-					json.put(JQG_SELECT_TAG, StringUtil.json(JqGridUtil.createSelectTagList(parentList, codeColumn, Names.localgovInfo().pref().toString(), Names.localgovInfo().city().toString())));   //結果一覧
+					json.put(JQG_SELECT_TAG, StringUtil.jsonArray(JqGridUtil.createSelectTagList(parentList, codeColumn, Names.localgovInfo().pref().toString(), Names.localgovInfo().city().toString())));   //結果一覧
 				}else{
-					json.put(JQG_SELECT_TAG, StringUtil.json(JqGridUtil.createSelectTagList(parentList, codeColumn, decodeColumn)));   //結果一覧
+					json.put(JQG_SELECT_TAG, StringUtil.jsonArray(JqGridUtil.createSelectTagList(parentList, codeColumn, decodeColumn)));   //結果一覧
 				}
 			}
 
@@ -427,44 +429,44 @@ public class TablecsvcolumnInfoAction extends AbstractAdminAction<Tablecsvcolumn
 
 			//レイヤ名追加
 			j = j.replaceAll("\"attrId\":", "\"layerName\":\""+layerName+"\",\"attrId\":");
-			JSONObject json = JSONObject.fromObject(j);
-			net.sf.json.JSONArray jsonArray = json.getJSONArray("items");
+			JSONObject json = new JSONObject(j);
+			JSONArray jsonArray = json.getJSONArray("items");
 
 			// CSV出力で主キーなどが出力されるので、選択できるようにしておく
 			if (mapMasterInfoId.longValue() != 0) {
-				net.sf.json.JSONArray attrJsonArray = jsonArray;
-				jsonArray = new net.sf.json.JSONArray();
+				JSONArray attrJsonArray = jsonArray;
+				jsonArray = new JSONArray();
 				// eコミマップlang
 				MapmasterInfo mapmasterInfo = mapmasterInfoService.findById(mapMasterInfoId);
 				DBLang lang = LangUtils.getSiteDBLang(mapmasterInfo.communityid);
 				String format = "{\"layerName\":\""+layerName+"\",\"attrId\":\"%s\", \"name\":\"%s\"}";
 				// CSV出力順に合わせる
 				//主キー
-				jsonArray.add(JSONObject.fromObject(String.format(format, "gid", lang.__("Primary Key"))));
+				jsonArray.put(new JSONObject(String.format(format, "gid", lang.__("Primary Key"))));
 				//位置情報(WKT)
-				jsonArray.add(JSONObject.fromObject(String.format(format, "wkt", lang.__("Shape")+"(WKT)")));
+				jsonArray.put(new JSONObject(String.format(format, "wkt", lang.__("Shape")+"(WKT)")));
 				//経度緯度
-				jsonArray.add(JSONObject.fromObject(String.format(format, "lon", "LON")));
-				jsonArray.add(JSONObject.fromObject(String.format(format, "lat", "LAT")));
+				jsonArray.put(new JSONObject(String.format(format, "lon", "LON")));
+				jsonArray.put(new JSONObject(String.format(format, "lat", "LAT")));
 				//属性
-				jsonArray.addAll(attrJsonArray);
+				jsonArray.putAll(attrJsonArray);
 				//公開状態
 				MapDB mapDB = MapDB.getMapDB();
 				LayerInfo layerInfo = mapDB.getLayerInfo(layerId);
 				if (layerInfo!=null && layerInfo.getPubView() != null) {
-					jsonArray.add(JSONObject.fromObject(String.format(format, "_pub", ExMapDB.getPublicAttrName())));
+					jsonArray.put(new JSONObject(String.format(format, "_pub", ExMapDB.getPublicAttrName())));
 				}
 				//メタ情報
-				jsonArray.add(JSONObject.fromObject(String.format(format, "time_from", lang.__("Start Date Time"))));
-				jsonArray.add(JSONObject.fromObject(String.format(format, "time_to", lang.__("End Date Time"))));
-				jsonArray.add(JSONObject.fromObject(String.format(format, "userid", lang.__("Creator"))));
-				jsonArray.add(JSONObject.fromObject(String.format(format, "created", lang.__("Creation Date Time"))));
-				jsonArray.add(JSONObject.fromObject(String.format(format, "moduserid", lang.__("Modifier"))));
-				jsonArray.add(JSONObject.fromObject(String.format(format, "modified", lang.__("Modified Date Time"))));
+				jsonArray.put(new JSONObject(String.format(format, "time_from", lang.__("Start Date Time"))));
+				jsonArray.put(new JSONObject(String.format(format, "time_to", lang.__("End Date Time"))));
+				jsonArray.put(new JSONObject(String.format(format, "userid", lang.__("Creator"))));
+				jsonArray.put(new JSONObject(String.format(format, "created", lang.__("Creation Date Time"))));
+				jsonArray.put(new JSONObject(String.format(format, "moduserid", lang.__("Modifier"))));
+				jsonArray.put(new JSONObject(String.format(format, "modified", lang.__("Modified Date Time"))));
 			}
 
 			// 一覧件数取得
-	  	    count = jsonArray.size();
+	  	    count = jsonArray.length();
 
 	  	    //ページャー関連パラメータ再計算
 	  	    if( count >0 ) {
@@ -474,8 +476,9 @@ public class TablecsvcolumnInfoAction extends AbstractAdminAction<Tablecsvcolumn
 	  	        page = totalPages;
 	  	    }
 	  	    if (limit != NON_LIMIT)
-	  	    	jsonArray = net.sf.json.JSONArray.fromObject(jsonArray.subList((page - 1) * limit, Math.min(page * limit, count)));
-
+	  	    	//jsonArray = net.sf.json.JSONArray.fromObject(jsonArray.subList((page - 1) * limit, Math.min(page * limit, count)));
+	  	    	jsonArray = JsonLibUtil.subList(jsonArray, (page - 1) * limit, Math.min(page * limit, count));
+	  	    
   	    	//返却値セット
   	    	json = new JSONObject();
   	    	json.put(JQG_PAGER_PAGE, page); //現在ページ番号

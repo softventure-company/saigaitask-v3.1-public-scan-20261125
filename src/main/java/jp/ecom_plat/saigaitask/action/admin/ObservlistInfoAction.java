@@ -33,7 +33,7 @@ import jp.ecom_plat.saigaitask.service.db.ObservlistInfoService;
 import jp.ecom_plat.saigaitask.util.EnvUtil;
 import jp.ecom_plat.saigaitask.util.JqGridUtil;
 import jp.ecom_plat.saigaitask.util.StringUtil;
-import net.sf.json.JSONObject;
+import org.json.JSONObject;
 import static jp.ecom_plat.saigaitask.entity.Names.observlistInfo;
 
 /**
@@ -148,7 +148,7 @@ public class ObservlistInfoAction extends AbstractAdminAction<ObservlistInfo> {
 			json.put(JQG_PAGER_RECORDS, count); //総結果件数
 			json.put(JQG_PAGER_TOTAL, totalPages);  //総ページ数
 			json.put(JQG_USERDATA, userdata); //ユーザーデータ
-			json.put(JQG_PAGER_ROWS, jsonForCyclicalReferences(list));   //結果一覧
+			json.put(JQG_PAGER_ROWS, StringUtil.jsonArrayForCyclicalReferences(list));   //結果一覧
 
 			//レスポンスへ出力
 			responseService.responseJson(json);
@@ -193,7 +193,7 @@ public class ObservlistInfoAction extends AbstractAdminAction<ObservlistInfo> {
 				observlistInfoService.insert(entity);
 				//採番したキー値を返却
 				JSONObject json = new JSONObject();
-				json.put(JQG_NEW_ENTITY, StringUtil.jsonForCyclicalReferences(entity));
+				json.put(JQG_NEW_ENTITY, StringUtil.jsonObjectForCyclicalReferences(entity));
 				responseService.responseJson(json);
 			//編集
 			}else if(JQG_OPER_EDIT.equals(oper)) {
@@ -217,7 +217,7 @@ public class ObservlistInfoAction extends AbstractAdminAction<ObservlistInfo> {
 							List<PropertyName<?>> updateExcludesList = new ArrayList<PropertyName<?>>();
 							//更新実行
 							observlistInfoService.update(entity, updateExcludesAry);
-							json.put(JQG_EDIT_ENTITY, StringUtil.jsonForCyclicalReferences(entity));
+							json.put(JQG_EDIT_ENTITY, StringUtil.jsonObjectForCyclicalReferences(entity));
 							responseService.responseJson(json);
 						}else{
 							//変更されている場合、更新せずにリフレッシュをユーザーに促すメッセージを返却。
@@ -380,9 +380,9 @@ public class ObservlistInfoAction extends AbstractAdminAction<ObservlistInfo> {
 
 				//返却値セット
 				if("localgov_info".equals(tableName)){
-					json.put(JQG_SELECT_TAG, StringUtil.json(JqGridUtil.createSelectTagList(parentList, codeColumn, Names.localgovInfo().pref().toString(), Names.localgovInfo().city().toString())));   //結果一覧
+					json.put(JQG_SELECT_TAG, StringUtil.jsonArray(JqGridUtil.createSelectTagList(parentList, codeColumn, Names.localgovInfo().pref().toString(), Names.localgovInfo().city().toString())));   //結果一覧
 				}else{
-					json.put(JQG_SELECT_TAG, StringUtil.json(JqGridUtil.createSelectTagList(parentList, codeColumn, decodeColumn)));   //結果一覧
+					json.put(JQG_SELECT_TAG, StringUtil.jsonArray(JqGridUtil.createSelectTagList(parentList, codeColumn, decodeColumn)));   //結果一覧
 				}
 			}
 

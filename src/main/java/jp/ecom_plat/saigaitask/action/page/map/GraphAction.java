@@ -147,7 +147,7 @@ public class GraphAction extends AbstractAction {
 				// 集計グループ
 				List<String> traceNames = new ArrayList<>();
 				traceNames.add(valueAttr.name);
-				model.put("traceNames", net.sf.json.JSONArray.fromObject(traceNames).toString());
+				model.put("traceNames", new org.json.JSONArray(traceNames).toString());
 
 				model.put("times", null);
 

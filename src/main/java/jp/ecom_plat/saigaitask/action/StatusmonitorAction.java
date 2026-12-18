@@ -39,8 +39,8 @@ import jp.ecom_plat.saigaitask.service.db.StatusmonitoritemInfoService;
 import jp.ecom_plat.saigaitask.service.ecommap.MapService;
 import jp.ecom_plat.saigaitask.util.Constants;
 import jp.ecom_plat.saigaitask.util.TimeUtil;
-import net.sf.json.JSONArray;
-import net.sf.json.JSONObject;
+import org.json.JSONArray;
+import org.json.JSONObject;
 
 /**
  * 状況モニター情報のアクションクラス
@@ -170,7 +170,7 @@ public class StatusmonitorAction extends  AbstractAction{
 				}catch(Exception e) {
 					monitorItem.put("calc", SummaryListDto.VALUE_UNDEFINED);
 				}
-				monitorJsons.add(monitorItem);
+				monitorJsons.put(monitorItem);
 			}
 			content.put("monitorrowitems", monitorJsons);
 		}else {

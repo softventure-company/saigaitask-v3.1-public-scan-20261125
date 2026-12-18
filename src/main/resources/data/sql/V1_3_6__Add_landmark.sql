@@ -11,7 +11,6 @@ CREATE TABLE landmark_info (
  localgovinfoid bigint NOT NULL,
  valid boolean DEFAULT true NOT NULL
 );
-ALTER TABLE public.landmark_info OWNER TO postgres;
 ALTER TABLE landmark_info ADD CONSTRAINT landmark_info_localgovinfoid_key UNIQUE (localgovinfoid);
 COMMENT ON TABLE landmark_info IS 'ランドマーク情報';
 COMMENT ON COLUMN landmark_info.id IS 'ID';
@@ -29,7 +28,6 @@ CREATE TABLE landmark_data (
 );
 CREATE INDEX landmark_data_landmarkinfoid_idx ON landmark_data (landmarkinfoid);
 ALTER TABLE landmark_data ADD FOREIGN KEY (landmarkinfoid) REFERENCES landmark_info(id);
-ALTER TABLE public.landmark_data OWNER TO postgres;
 COMMENT ON TABLE landmark_data IS 'ランドマークデータ';
 COMMENT ON COLUMN landmark_data.id IS 'ID';
 COMMENT ON COLUMN landmark_data.landmarkinfoid IS 'ランドマーク情報ID';

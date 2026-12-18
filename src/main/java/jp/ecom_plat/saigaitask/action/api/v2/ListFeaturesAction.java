@@ -39,8 +39,8 @@ import jp.ecom_plat.saigaitask.service.db.MobileqrcodeInfoService;
 import jp.ecom_plat.saigaitask.service.db.TablelistcolumnInfoService;
 import jp.ecom_plat.saigaitask.service.db.TablelistkarteInfoService;
 import jp.ecom_plat.saigaitask.service.db.TablemasterInfoService;
-import net.sf.json.JSONArray;
-import net.sf.json.JSONObject;
+import org.json.JSONArray;
+import org.json.JSONObject;
 
 @jp.ecom_plat.saigaitask.action.RequestScopeController
 public class ListFeaturesAction extends AbstractApiAction {
@@ -214,12 +214,12 @@ public class ListFeaturesAction extends AbstractApiAction {
 							Field field = ReflectionUtils.findField(clazz, "attrid");
 							ReflectionUtils.makeAccessible(field);
 							String attrid = field.get(column).toString();
-							attrids.add(attrid);
+							attrids.put(attrid);
 
 							field = ReflectionUtils.findField(clazz, "name");
 							ReflectionUtils.makeAccessible(field);
 							String name = field.get(column).toString();
-							th_names.add(name);
+							th_names.put(name);
 						}
 
 						for(BeanMap tableInfo : tableInfos) {
@@ -232,18 +232,18 @@ public class ListFeaturesAction extends AbstractApiAction {
 									String attrid = field.get(column).toString();
 									if(attrid.equals(entry.getKey())) {
 										if(entry.getValue() != null)
-											value.add(entry.getValue().toString());
+											value.put(entry.getValue().toString());
 										else
-											value.add("");
+											value.put("");
 									}
 								}
 							}
-							values.add(value);
+							values.put(value);
 						}
 						featureData.put("attrid", attrids);
 						featureData.put("th_name", th_names);
 						featureData.put("values", values);
-						results.add(featureData);
+						results.put(featureData);
 					}
 					// システムテーブルではない場合
 					else {
@@ -299,7 +299,7 @@ public class ListFeaturesAction extends AbstractApiAction {
 							/*field = ReflectionUtils.findField(clazz, "editable");
 								ReflectionUtils.makeAccessible(field);
 								obj.put("editable", field.get(column));*/
-							attrInfos.add(obj);
+							attrInfos.put(obj);
 
 							/*field = ReflectionUtils.findField(clazz, "name");
 								ReflectionUtils.makeAccessible(field);
@@ -314,7 +314,7 @@ public class ListFeaturesAction extends AbstractApiAction {
 						obj.put("dataType", "");
 						obj.put("name", "gid");
 						obj.put("nullable", "");
-						attrInfos.add(obj);
+						attrInfos.put(obj);
 
 						// valuesのJSONArrayを作成
 						Iterator<FeatureResult> iterator = resultList.getResultIteratable().iterator();
@@ -326,17 +326,17 @@ public class ListFeaturesAction extends AbstractApiAction {
 								Field field = ReflectionUtils.findField(clazz, "attrid");
 								ReflectionUtils.makeAccessible(field);
 								String attrid = field.get(column).toString();
-								value.add(featureResult.getAttrResult(attrid).getAttrValue());
+								value.put(featureResult.getAttrResult(attrid).getAttrValue());
 							}
-							value.add(featureResult.featureId);
-							values.add(value);
+							value.put(featureResult.featureId);
+							values.put(value);
 						}
 						featureData.put("attrInfos", attrInfos);
 						// attridとth_nameはattrInfosに統合した。2018/04/27
 						/*featureData.put("attrid", attrids);
 							featureData.put("th_name", th_names);*/
 						featureData.put("values", values);
-						results.add(featureData);
+						results.put(featureData);
 					}
 				} catch (NumberFormatException | StringIndexOutOfBoundsException e) {
 					return Response.sendJSONError(lang.__("position is incorrect.")+" position="+position, HttpServletResponse.SC_BAD_REQUEST).execute(response);

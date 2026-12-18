@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.ResponseBody;
 
 import jp.ecom_plat.saigaitask.action.api.AbstractApiAction;
 import jp.ecom_plat.saigaitask.util.TimeUtil;
-import net.sf.json.JSONObject;
+import org.json.JSONObject;
 
 /**
  * ログイン情報取得API

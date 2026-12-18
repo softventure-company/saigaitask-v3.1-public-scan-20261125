@@ -8,7 +8,7 @@ import java.util.Vector;
 
 import jp.ecom_plat.map.db.FeatureSearchCondition;
 import jp.ecom_plat.saigaitask.util.WMSUtil;
-import net.sf.json.JSONObject;
+import org.json.JSONObject;
 
 import org.json.JSONArray;
 import org.json.JSONException;

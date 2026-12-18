@@ -61,7 +61,7 @@ function setMapArea(){
     $.jgrid.hideModal('#rangeMapModalDialog',{jqm:true});
 }
 
-function toggleMapArea(extent, openDiv, snapToMesh, callback) {
+function toggleMapArea(extent, openDiv, snapToMesh, callback, atCenter) {
 	rangeMapExtent = extent;
 	rangeMapOnSet = callback;
     var mapctrl = $('#rangeMapModalDialog');
@@ -71,7 +71,7 @@ function toggleMapArea(extent, openDiv, snapToMesh, callback) {
         return;
     }
 
-	popupRangMapDialog(openDiv);
+	popupRangMapDialog(openDiv, atCenter);
 
     if (mapobj_header == null || document.getElementById("mapPanel_header").children.length == 0) {
         mapobj_header = initMyMap("mapPanel_header", function(bounds) {
@@ -210,7 +210,7 @@ function prepareDragBoxForMesh() {
 	};
 }
 
-var popupRangMapDialog = function (openDiv) {
+var popupRangMapDialog = function (openDiv, atCenter) {
 
 	if (!document.getElementById("rangeMapModalDialog")) {	//ダイヤログが2回作成されることを避ける。
 		var dialogHtml = '';
@@ -251,8 +251,14 @@ var popupRangMapDialog = function (openDiv) {
 		dialogHtml += "</div>" ;
 		dialogHtml += "</div>" ;
 
-		//var openDiv = $("[id^='editmodgroup_info']");
+		// ダイアログの位置
 		var position = openDiv.position();
+		var left = position.left + 350;
+		var top = position.top;
+		if (atCenter) {
+		   left = position.left + (openDiv.outerWidth() - 600) / 2;
+		   top = position.top + (openDiv.outerHeight() - 670) / 2;
+	   }
 
 		//ダイアログ作成
 		$.jgrid.createModal(
@@ -269,8 +275,8 @@ var popupRangMapDialog = function (openDiv) {
 				drag:true,
 				resize:true,
 				caption:'<%=lang.__("Range specification")%>',
-				top: position.top,
-				left: position.left + 350,
+				top: top,
+				left: left,
 				width:600,
 				height: 670,
 				closeOnEscape:true,

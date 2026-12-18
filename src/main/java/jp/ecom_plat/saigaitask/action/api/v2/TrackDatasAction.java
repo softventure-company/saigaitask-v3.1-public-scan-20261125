@@ -17,8 +17,8 @@ import org.springframework.web.bind.annotation.ResponseBody;
 import jp.ecom_plat.saigaitask.action.api.AbstractApiAction;
 import jp.ecom_plat.saigaitask.entity.db.TrackData;
 import jp.ecom_plat.saigaitask.service.db.TrackDataService;
-import net.sf.json.JSONArray;
-import net.sf.json.JSONObject;
+import org.json.JSONArray;
+import org.json.JSONObject;
 
 @jp.ecom_plat.saigaitask.action.RequestScopeController("/api/v2/trackDatas")
 public class TrackDatasAction extends AbstractApiAction{
@@ -50,12 +50,12 @@ public class TrackDatasAction extends AbstractApiAction{
 						JSONObject jsonobj = new JSONObject();
 						jsonobj.put("id", id);
 						jsonobj.put("name", name);
-						results.add(jsonobj);
+						results.put(jsonobj);
 					}
 
 			}
 			JSONObject jsonresult = new JSONObject();
-			jsonresult.put("total", results.size());
+			jsonresult.put("total", results.length());
 			jsonresult.put("results", results);
 			responseJSONObject(jsonresult);
 		}else{

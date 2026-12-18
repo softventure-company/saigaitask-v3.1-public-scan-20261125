@@ -35,7 +35,7 @@ import jp.ecom_plat.saigaitask.dto.LoginDataDto;
 import jp.ecom_plat.saigaitask.entity.db.AdminbackupData;
 import jp.ecom_plat.saigaitask.service.AbstractService;
 import jp.ecom_plat.saigaitask.service.DeleteCascadeResult;
-import net.sf.json.JSONObject;
+import org.json.JSONObject;
 
 @org.springframework.stereotype.Repository
 public class AdminbackupDataService extends AbstractService<AdminbackupData> {

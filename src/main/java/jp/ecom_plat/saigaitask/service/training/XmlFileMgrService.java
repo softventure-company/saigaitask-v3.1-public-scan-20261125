@@ -31,8 +31,8 @@ import jp.ecom_plat.saigaitask.service.db.TrainingmeteoDataService;
 import jp.ecom_plat.saigaitask.service.db.TrainingplanDataService;
 import jp.ecom_plat.saigaitask.util.FileUtil;
 import jp.ecom_plat.saigaitask.util.StringUtil;
-import net.sf.json.JSONArray;
-import net.sf.json.JSONObject;
+import org.json.JSONArray;
+import org.json.JSONObject;
 
 /**
  * XMLファイル編集管理
@@ -184,7 +184,7 @@ public class XmlFileMgrService {
 					Map<String,String> map = (Map<String,String>)listF.get(i);
 					o.put("key", map.get("key"));
 					o.put("value", map.get("value"));
-					array.add(o);
+					array.put(o);
 
 				}
 
@@ -210,7 +210,7 @@ public class XmlFileMgrService {
 					o = new JSONObject();
 					String strFile = (String)listF.get(i);
 					o.put("file", strFile);
-					array.add(o);
+					array.put(o);
 
 				}
 
@@ -394,7 +394,7 @@ public class XmlFileMgrService {
 		//jsondata = StringUtil.escapeUJava(jsondata);
 		XmlFileEditHelper.outputLog("jsondataA2 jsondata=" + jsondata);
 		String strIn = jsondata;
-		jsonIn = JSONObject.fromObject(strIn);
+		jsonIn = new JSONObject(strIn);
 
 		return jsonIn;
 	}

@@ -80,7 +80,7 @@ public class AdminmenuInfoAction {
 
         //Entity→JSON形式に変換して出力します。
         //System.out.println("JSONArray>"+jsonArray);
-        sendPoint.println(StringUtil.jsonForCyclicalReferences(adminmenuInfoItems));
+        sendPoint.println(StringUtil.jsonArrayForCyclicalReferences(adminmenuInfoItems));
         sendPoint.flush();
         sendPoint.close();
         return null;

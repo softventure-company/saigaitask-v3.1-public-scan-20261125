@@ -721,9 +721,9 @@ function toggleMapArea() {
 	if (!extent || extent.length == 0)
 		return;
 
-	parent.toggleMapArea(extent, parent.$('#TB_window'), true, function() {
+	parent.toggleMapArea(extent, parent.$('body'), true, function() {
 		updateExtentStatus(extent);
-  	});
+  	}, true);
 }
 </script>
 </body>

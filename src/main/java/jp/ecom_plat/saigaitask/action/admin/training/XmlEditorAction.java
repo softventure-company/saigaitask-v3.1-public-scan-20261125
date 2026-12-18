@@ -49,7 +49,7 @@ import jp.ecom_plat.saigaitask.service.training.XmlFileEditHelper;
 import jp.ecom_plat.saigaitask.service.training.XmlFileMgrService;
 import jp.ecom_plat.saigaitask.util.FileUtil;
 import jp.ecom_plat.saigaitask.util.StringUtil;
-import net.sf.json.JSONObject;
+import org.json.JSONObject;
 
 import org.apache.commons.lang3.math.NumberUtils;
 import org.jdom2.Namespace;
@@ -603,7 +603,7 @@ public class XmlEditorAction extends AbstractAdminAction<XmlEditorAction> {
 				jsonObject.put(RETMSG, lang.__("Municipality ID is incorrect.") + "：" + localgovInfoidStr);
 			}
 		}
-		if(jsonObject.size() <= 0){
+		if(jsonObject.length() <= 0){
 			jsonObject.put(RETMSG, lang.__("Updated drill plan external data."));
 		}
 		responseService.responseJson(jsonObject);

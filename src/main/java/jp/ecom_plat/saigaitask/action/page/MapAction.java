@@ -12,9 +12,7 @@ import java.nio.file.Files;
 import java.sql.SQLException;
 import java.sql.Timestamp;
 import java.text.SimpleDateFormat;
-import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Date;
@@ -119,7 +117,6 @@ import jp.ecom_plat.saigaitask.service.ecommap.LayerService;
 import jp.ecom_plat.saigaitask.service.ecommap.MapService;
 import jp.ecom_plat.saigaitask.util.Config;
 import jp.ecom_plat.saigaitask.util.TimeUtil;
-import net.sf.json.JSONNull;
 
 /**
  * 地図ページを表示するアクションクラスです.
@@ -256,15 +253,15 @@ public class MapAction extends AbstractPageAction {
 			pageDto.setFormJSONFromForm(mapForm);
 			// ユーザが前回の地図画面にて最後に表示していた位置を取得
 			if(loginDataDto.getLocation()!=null) {
-				net.sf.json.JSONObject location = loginDataDto.getLocation();
+				org.json.JSONObject location = loginDataDto.getLocation();
 				String[] copyKeys = new String[]{"center", "zoom"};
 				try{
 					for(String key : copyKeys) {
 						Object val = null;
 						val= location.get(key);
-						if(val instanceof JSONNull) {
-							val = null;
-						}
+						//if(val instanceof JSONNull) {
+						//	val = null;
+						//}
 
 						// center=""、zoom=0の場合はリクエストパラメータ未指定とする
 						boolean overwrite = false;
@@ -328,13 +325,10 @@ public class MapAction extends AbstractPageAction {
 
 		ServletRequestAttributes attributes = (ServletRequestAttributes) RequestContextHolder.getRequestAttributes();
 		if (attributes == null) return layerIds;
-		// ToDo: パスを設定ファイルに移動
-		String dataPath = attributes.getRequest().getServletContext().getRealPath(
-				"/WEB-INF/data/" + loginDataDto.getLocalgovinfoid() + "/aimap/"
-						+ LocalDate.now().format(DateTimeFormatter.BASIC_ISO_DATE) + "/" + mapForm.questionId);
-		if (dataPath == null) return layerIds;
+		File dataDir = copilotMapService.getResultDirectory(mapForm.questionId, attributes.getRequest().getServletContext());
+		if (dataDir == null) return layerIds;
 
-		File[] geoJsonFiles = new File(dataPath).listFiles(
+		File[] geoJsonFiles = dataDir.listFiles(
 				(dir, name) -> name.toLowerCase().endsWith(".geojson"));
 		if (geoJsonFiles == null) return layerIds;
 		Arrays.sort(geoJsonFiles, (left, right) -> left.getName().compareTo(right.getName()));
@@ -350,13 +344,10 @@ public class MapAction extends AbstractPageAction {
 		ServletRequestAttributes attributes = (ServletRequestAttributes) RequestContextHolder.getRequestAttributes();
 		if (attributes == null) return layers;
 
-		String date = LocalDate.now().format(DateTimeFormatter.BASIC_ISO_DATE);
-		// ToDo: パスを設定ファイルに移動
-		String dataPath = attributes.getRequest().getServletContext().getRealPath(
-				"/WEB-INF/data/" + loginDataDto.getLocalgovinfoid() + "/aimap/" + date + "/" + questionId);
-		if (dataPath == null) return layers;
+		File dataDir = copilotMapService.getResultDirectory(questionId, attributes.getRequest().getServletContext());
+		if (dataDir == null) return layers;
 
-		File[] geoJsonFiles = new File(dataPath).listFiles(
+		File[] geoJsonFiles = dataDir.listFiles(
 				(dir, name) -> name.toLowerCase().endsWith(".geojson"));
 		if (geoJsonFiles == null) return layers;
 		Arrays.sort(geoJsonFiles, (left, right) -> left.getName().compareTo(right.getName()));
@@ -1298,10 +1289,10 @@ public class MapAction extends AbstractPageAction {
 
 		// 凡例の表示状態をサブタスク単位で維持するようにする
 		String key = "menutaskinfoid"+pageDto.getMenutaskInfo().getId();
-		net.sf.json.JSONObject layerandback = loginDataDto.getLayerandback();
-		layerandback = (layerandback!=null&&layerandback.has(key)) ? (net.sf.json.JSONObject) layerandback.get(key) : null;
-		net.sf.json.JSONObject expandedlayers = loginDataDto.getExpandedlayers();
-		expandedlayers = (expandedlayers!=null&&expandedlayers.has(key)) ? (net.sf.json.JSONObject) expandedlayers.get(key) : null;
+		org.json.JSONObject layerandback = loginDataDto.getLayerandback();
+		layerandback = (layerandback!=null&&layerandback.has(key)) ? (org.json.JSONObject) layerandback.get(key) : null;
+		org.json.JSONObject expandedlayers = loginDataDto.getExpandedlayers();
+		expandedlayers = (expandedlayers!=null&&expandedlayers.has(key)) ? (org.json.JSONObject) expandedlayers.get(key) : null;
 		if(layerandback!=null || expandedlayers!=null) {
 			List<String> defaultHiddenLayerIds = new ArrayList<>(config.hiddenLayerIds);
 			List<String> defaultExpandLayerIds = new ArrayList<>(config.expandLayerIds);

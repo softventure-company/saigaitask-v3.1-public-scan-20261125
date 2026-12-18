@@ -33,8 +33,7 @@ import jp.ecom_plat.saigaitask.service.db.TrackDataService;
 import jp.ecom_plat.saigaitask.service.db.TrackgroupDataService;
 import jp.ecom_plat.saigaitask.util.DatabaseUtil;
 import jp.ecom_plat.saigaitask.util.TimeUtil;
-import net.sf.json.JSONNull;
-import net.sf.json.JSONObject;
+import org.json.JSONObject;
 
 /**
  * インシデント管理APIアクション
@@ -107,10 +106,10 @@ public class TrackDataAction extends AbstractApiAction{
 				JSONObject jsonObject = toJSONObject(apiDto.getRequestData());
 
 				// 必須パラメータチェック
-				if(jsonObject.containsKey("name") == false || JSONNull.getInstance().equals(jsonObject.get("name"))){
+				if(jsonObject.has("name") == false || null == jsonObject.get("name")){
 					return Response.sendJSONError("invalid parameter: name", HttpServletResponse.SC_BAD_REQUEST).execute(response);
 				}
-				if(jsonObject.containsKey("disasterid") == false || JSONNull.getInstance().equals(jsonObject.get("disasterid"))){
+				if(jsonObject.has("disasterid") == false || null == jsonObject.get("disasterid")){
 					return Response.sendJSONError("invalid parameter: disasterid", HttpServletResponse.SC_BAD_REQUEST).execute(response);
 				}
 				trackForm.name = jsonObject.get("name").toString();
@@ -143,10 +142,10 @@ public class TrackDataAction extends AbstractApiAction{
 					// リクエストデータを取得
 					JSONObject jsonObject = toJSONObject(apiDto.getRequestData());
 					// 必須パラメータチェック
-					if(jsonObject.containsKey("name") == false || JSONNull.getInstance().equals(jsonObject.get("name"))){
+					if(jsonObject.has("name") == false || null == jsonObject.get("name")){
 						return Response.sendJSONError("invalid parameter: name", HttpServletResponse.SC_BAD_REQUEST).execute(response);
 					}
-					if(jsonObject.containsKey("disasterid") == false || JSONNull.getInstance().equals(jsonObject.get("disasterid"))){
+					if(jsonObject.has("disasterid") == false || null == jsonObject.get("disasterid")){
 						return Response.sendJSONError("invalid parameter: disasterid", HttpServletResponse.SC_BAD_REQUEST).execute(response);
 					}
 					// endtimeをtrackdataに格納

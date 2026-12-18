@@ -16,8 +16,6 @@ CREATE TABLE publiccommons_report_data_last_antidisaster
 WITH (
   OIDS=FALSE
 );
-ALTER TABLE publiccommons_report_data_last_antidisaster
-  OWNER TO postgres;
 COMMENT ON TABLE publiccommons_report_data_last_antidisaster
   IS '公共情報コモンズ災害対策本部設置状況最終送信履歴管理テーブル';
 COMMENT ON COLUMN publiccommons_report_data_last_antidisaster.id IS 'ID';

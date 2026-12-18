@@ -35,7 +35,7 @@ import jp.ecom_plat.saigaitask.service.db.KafkalayerInfoService;
 import jp.ecom_plat.saigaitask.util.EnvUtil;
 import jp.ecom_plat.saigaitask.util.JqGridUtil;
 import jp.ecom_plat.saigaitask.util.StringUtil;
-import net.sf.json.JSONObject;
+import org.json.JSONObject;
 
 /**
  * Kafkaレイヤ情報のアクションクラス
@@ -104,7 +104,7 @@ public class KafkalayerInfoAction extends AbstractAdminAction<KafkalayerInfo> {
                 list = kafkalayerInfoService.findByCondition(conditions, sidx, sord, limit, (page - 1) * limit);
             }
 
-            org.json.JSONObject userdata = new org.json.JSONObject();
+            JSONObject userdata = new JSONObject();
 
             int totalPages = 0;
             if (count > 0) {
@@ -114,12 +114,12 @@ public class KafkalayerInfoAction extends AbstractAdminAction<KafkalayerInfo> {
                 page = totalPages;
             }
 
-            org.json.JSONObject json = new  org.json.JSONObject();
+            JSONObject json = new  JSONObject();
             json.put(JQG_PAGER_PAGE, page);
             json.put(JQG_PAGER_RECORDS, count);
             json.put(JQG_PAGER_TOTAL, totalPages);
             json.put(JQG_USERDATA, userdata);
-            json.put(JQG_PAGER_ROWS, new org.json.JSONArray(jsonForCyclicalReferences(list)));
+            json.put(JQG_PAGER_ROWS, StringUtil.jsonArrayForCyclicalReferences(list));
             responseJson(json);
 
         } catch (Exception e) {
@@ -167,7 +167,7 @@ public class KafkalayerInfoAction extends AbstractAdminAction<KafkalayerInfo> {
                 entity = Beans.createAndCopy(KafkalayerInfo.class, kafkalayerInfoForm).dateConverter(DATE_FORMAT_PATTERN).execute();
                 kafkalayerInfoService.insert(entity);
                 JSONObject json = new JSONObject();
-                json.put(JQG_NEW_ENTITY, StringUtil.jsonForCyclicalReferences(entity));
+                json.put(JQG_NEW_ENTITY, StringUtil.jsonObjectForCyclicalReferences(entity));
                 responseService.responseJson(json);
             } else if (JQG_OPER_EDIT.equals(oper)) {
 	            // filterexpr のJavaScript構文チェック
@@ -194,7 +194,7 @@ public class KafkalayerInfoAction extends AbstractAdminAction<KafkalayerInfo> {
                             PropertyName<?>[] updateExcludesAry = null;
                             List<PropertyName<?>> updateExcludesList = new ArrayList<PropertyName<?>>();
                             kafkalayerInfoService.update(entity, updateExcludesAry);
-                            json.put(JQG_EDIT_ENTITY, StringUtil.jsonForCyclicalReferences(entity));
+                            json.put(JQG_EDIT_ENTITY, StringUtil.jsonObjectForCyclicalReferences(entity));
                             responseService.responseJson(json);
                         } else {
                             json.put(JQG_MESSAGE, lang.__("It may have been changed by another user.\n You need modify the data on edit form."));
@@ -268,7 +268,7 @@ public class KafkalayerInfoAction extends AbstractAdminAction<KafkalayerInfo> {
 		if (StringUtils.isEmpty(jsonStr) || !json.isEmpty())
 			return;
 		try {
-			new org.json.JSONObject(jsonStr);
+			new JSONObject(jsonStr);
 		} catch (Exception e) {
 			json.put(JQG_MESSAGE, lang.__("{0}の構文に誤りがあります", fieldName));
 		}
@@ -317,9 +317,9 @@ public class KafkalayerInfoAction extends AbstractAdminAction<KafkalayerInfo> {
                 List<?> parentList = (ArrayList<?>) result;
 
                 if ("localgov_info".equals(tableName)) {
-                    json.put(JQG_SELECT_TAG, StringUtil.json(JqGridUtil.createSelectTagList(parentList, codeColumn, Names.localgovInfo().pref().toString(), Names.localgovInfo().city().toString())));
+                    json.put(JQG_SELECT_TAG, StringUtil.jsonArray(JqGridUtil.createSelectTagList(parentList, codeColumn, Names.localgovInfo().pref().toString(), Names.localgovInfo().city().toString())));
                 } else {
-                    json.put(JQG_SELECT_TAG, StringUtil.json(JqGridUtil.createSelectTagList(parentList, codeColumn, decodeColumn)));
+                    json.put(JQG_SELECT_TAG, StringUtil.jsonArray(JqGridUtil.createSelectTagList(parentList, codeColumn, decodeColumn)));
                 }
             }
 
@@ -342,7 +342,7 @@ public class KafkalayerInfoAction extends AbstractAdminAction<KafkalayerInfo> {
     /**
      * responseService.responseJson が JSON文字列を JSONオブジェクトに変換してしまう問題の対応
      */
-    public void responseJson(org.json.JSONObject json) throws Exception{
+    public void responseJson(JSONObject json) throws Exception{
 		response.setContentType("application/json");
 		response.setCharacterEncoding("UTF-8");
 		PrintWriter sendPoint = response.getWriter();

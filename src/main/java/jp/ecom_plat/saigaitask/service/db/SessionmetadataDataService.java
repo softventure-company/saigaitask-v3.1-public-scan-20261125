@@ -9,7 +9,7 @@ import jakarta.annotation.Resource;
 import jp.ecom_plat.saigaitask.dto.LoginDataDto;
 import jp.ecom_plat.saigaitask.entity.db.SessionmetadataData;
 import jp.ecom_plat.saigaitask.service.AbstractService;
-import net.sf.json.JSONObject;
+import org.json.JSONObject;
 
 import static jp.ecom_plat.saigaitask.entity.names.SessionmetadataDataNames.*;
 import static org.seasar.extension.jdbc.operation.Operations.*;
@@ -70,12 +70,12 @@ public class SessionmetadataDataService extends AbstractService<SessionmetadataD
    
     public JSONObject getSessionMetadatas() {
     	SessionmetadataData entity = getRecord(false);
- 		return JSONObject.fromObject(entity.getMetadata());
+ 		return new JSONObject(entity.getMetadata());
     }
     
     public JSONObject getTrainingsessionMetadatas() {
     	SessionmetadataData entity = getRecord(false);
- 		return JSONObject.fromObject(entity.getTrainingmetadata());
+ 		return new JSONObject(entity.getTrainingmetadata());
     }
     
     public void setSessionMetadatas(JSONObject json) {

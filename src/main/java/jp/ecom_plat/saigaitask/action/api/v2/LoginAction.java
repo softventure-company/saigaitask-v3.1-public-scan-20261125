@@ -28,8 +28,7 @@ import jp.ecom_plat.saigaitask.form.LoginForm;
 import jp.ecom_plat.saigaitask.security.AuthenticationToken;
 import jp.ecom_plat.saigaitask.security.sample.MyUserDetailsService;
 import jp.ecom_plat.saigaitask.service.LoginService;
-import net.sf.json.JSONNull;
-import net.sf.json.JSONObject;
+import org.json.JSONObject;
 
 /**
  * 認証API：ログイン
@@ -77,7 +76,7 @@ public class LoginAction extends AbstractApiAction {
     			JSONObject jsonObject = toJSONObject(apiDto.getRequestData());
 				// 必須パラメータチェック
     			if(apiDto.isGroupLogin()) {
-    				if(jsonObject.containsKey("trackdataid") == false || JSONNull.getInstance().equals(jsonObject.get("trackdataid"))){
+    				if(jsonObject.has("trackdataid") == false || null == jsonObject.get("trackdataid")){
     					return Response.sendJSONError("invalid parameter: trackdataid", HttpServletResponse.SC_BAD_REQUEST).execute(response);
     				}
     				else {

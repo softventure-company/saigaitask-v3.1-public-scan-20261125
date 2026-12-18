@@ -59,6 +59,9 @@ public class CopilotAction extends AbstractAction {
 			Date parsedTime = TimeUtil.parseISO8601(time);
 			if (parsedTime == null) throw new IllegalArgumentException("Invalid time parameter: " + time);
 			timeParams = new Date[] { parsedTime };
+		} else if (loginDataDto.getTime() != null) {
+			// 過去災害でログイン中は終了時刻を表示時刻とする
+			timeParams = new Date[] { loginDataDto.getTime() };
 		}
 		// 相談履歴登録
 		AimapquestionData data = new AimapquestionData();

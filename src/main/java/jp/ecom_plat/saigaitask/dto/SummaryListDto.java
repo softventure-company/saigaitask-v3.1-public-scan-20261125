@@ -23,8 +23,9 @@ import org.seasar.framework.util.StringUtil;
 
 import jp.ecom_plat.saigaitask.action.ServiceException;
 import jp.ecom_plat.saigaitask.service.TrackdataidAttrService;
+import jp.ecom_plat.saigaitask.util.JsonLibUtil;
 import jp.ecom_plat.saigaitask.util.SaigaiTaskDBLang;
-import net.sf.json.JSONArray;
+import org.json.JSONArray;
 
 @lombok.Getter @lombok.Setter @org.springframework.stereotype.Component @org.springframework.context.annotation.Scope(value = org.springframework.web.context.WebApplicationContext.SCOPE_REQUEST, proxyMode = org.springframework.context.annotation.ScopedProxyMode.TARGET_CLASS)
 public class SummaryListDto extends ListDto {
@@ -145,10 +146,10 @@ public class SummaryListDto extends ListDto {
 					if(values.size()==disasternumRowIndex) {
 						int count = 0;
 						if(!StringUtil.isEmpty(calc.result)) {
-							JSONArray disasterids = JSONArray.fromObject(calc.result);
-							count = disasterids.size();
+							JSONArray disasterids = new JSONArray(calc.result);
+							count = disasterids.length();
 							// 0 は災害数としてカウントしない
-							if(disasterids.contains("0")) count--;
+							if(JsonLibUtil.contains(disasterids, "0")) count--;
 						}
 						values.add(String.valueOf(count));
 					}
@@ -330,11 +331,11 @@ public class SummaryListDto extends ListDto {
 			else if("distinct".equals(func)) {
 				JSONArray array = new JSONArray();
 				if(result!=null) {
-					array = JSONArray.fromObject(result);
+					array = new JSONArray(result);
 				}
 				if(StringUtil.isNotEmpty(value)) {
-					if(!array.contains(value)) {
-						array.add(value);
+					if(!JsonLibUtil.contains(array, value)) {
+						array.put(value);
 					}
 				}
 				result = array.toString();

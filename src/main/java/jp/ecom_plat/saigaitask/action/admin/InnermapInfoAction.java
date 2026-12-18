@@ -67,7 +67,7 @@ import jp.ecom_plat.saigaitask.service.db.TablemasterInfoService;
 import jp.ecom_plat.saigaitask.util.EnvUtil;
 import jp.ecom_plat.saigaitask.util.JqGridUtil;
 import jp.ecom_plat.saigaitask.util.StringUtil;
-import net.sf.json.JSONObject;
+import org.json.JSONObject;
 
 @jp.ecom_plat.saigaitask.action.RequestScopeController
 @RequestMapping("/admin/innermapInfo")
@@ -216,7 +216,7 @@ public class InnermapInfoAction extends AbstractAdminAction<MenuInfo> {
 	      json.put(JQG_PAGER_RECORDS, count); //総結果件数
 	      json.put(JQG_PAGER_TOTAL, totalPages);  //総ページ数
 	      json.put(JQG_USERDATA, userdata); //ユーザーデータ
-	      json.put(JQG_PAGER_ROWS, jsonForCyclicalReferences(results));   //結果一覧
+	      json.put(JQG_PAGER_ROWS, StringUtil.jsonArrayForCyclicalReferences(list));   //結果一覧
 
 	      //レスポンスへ出力
 	      responseService.responseJson(json);
@@ -308,7 +308,7 @@ public class InnermapInfoAction extends AbstractAdminAction<MenuInfo> {
 
 				//採番したキー値を返却
 				JSONObject json = new JSONObject();
-				json.put(JQG_NEW_ENTITY, StringUtil.jsonForCyclicalReferences(maplayerInfoEntity));
+				json.put(JQG_NEW_ENTITY, StringUtil.jsonObjectForCyclicalReferences(maplayerInfoEntity));
 				responseService.responseJson(json);
 			//編集
 			}else if(JQG_OPER_EDIT.equals(oper)) {
@@ -352,7 +352,7 @@ public class InnermapInfoAction extends AbstractAdminAction<MenuInfo> {
 							//更新実行
 							maplayerInfoEntity = Beans.createAndCopy(MaplayerInfo.class, innermapdisplayerInfoForm).dateConverter(DATE_FORMAT_PATTERN).execute();
 							maplayerInfoService.update(maplayerInfoEntity);
-							json.put(JQG_EDIT_ENTITY, StringUtil.jsonForCyclicalReferences(maplayerInfoEntity));
+							json.put(JQG_EDIT_ENTITY, StringUtil.jsonObjectForCyclicalReferences(maplayerInfoEntity));
 							responseService.responseJson(json);
 
 							//メニューテーブル情報テーブルは『リスト』にチェックの状態に応じ、以下のように処理する。
@@ -533,9 +533,9 @@ public class InnermapInfoAction extends AbstractAdminAction<MenuInfo> {
 
 				//返却値セット
 				if("localgov_info".equals(tableName)){
-					json.put(JQG_SELECT_TAG, StringUtil.json(JqGridUtil.createSelectTagList(parentList, codeColumn, Names.localgovInfo().pref().toString(), Names.localgovInfo().city().toString())));   //結果一覧
+					json.put(JQG_SELECT_TAG, StringUtil.jsonArray(JqGridUtil.createSelectTagList(parentList, codeColumn, Names.localgovInfo().pref().toString(), Names.localgovInfo().city().toString())));   //結果一覧
 				}else{
-					json.put(JQG_SELECT_TAG, StringUtil.json(JqGridUtil.createSelectTagList(parentList, codeColumn, decodeColumn)));   //結果一覧
+					json.put(JQG_SELECT_TAG, StringUtil.jsonArray(JqGridUtil.createSelectTagList(parentList, codeColumn, decodeColumn)));   //結果一覧
 				}
 			}
 

@@ -27,11 +27,13 @@ import jp.ecom_plat.saigaitask.form.page.ListForm;
 import jp.ecom_plat.saigaitask.form.page.MapForm;
 import jp.ecom_plat.saigaitask.util.Config;
 import jp.ecom_plat.saigaitask.util.Constants;
+import jp.ecom_plat.saigaitask.util.JsonLibUtil;
 import jp.ecom_plat.saigaitask.util.SaigaiTaskDBLang;
 import jp.ecom_plat.saigaitask.util.SaigaiTaskPropertiesUtil;
 import jp.ecom_plat.saigaitask.util.SpringContext;
-import net.sf.json.JSONObject;
-import net.sf.json.JsonConfig;
+import jp.ecom_plat.saigaitask.util.StringUtil;
+
+import org.json.JSONObject;
 
 /**
  * 基本機能のDTOクラス.
@@ -174,9 +176,10 @@ public class PageDto {
 	 * @param pageForm
 	 */
 	public void setFormJSONFromForm(AbstractPageForm pageForm) {
-		JsonConfig jsonConfig = new JsonConfig();
-		jsonConfig.setIgnorePublicFields(true);
-		formJSON = JSONObject.fromObject(pageForm, jsonConfig);
+		//JsonConfig jsonConfig = new JsonConfig();
+		//jsonConfig.setIgnorePublicFields(true);
+		//formJSON = JSONObject.fromObject(pageForm, jsonConfig);
+		formJSON = StringUtil.jsonObject(pageForm);
 
 		// org.json.JSONObject の変換がうまくできないので.
 		{

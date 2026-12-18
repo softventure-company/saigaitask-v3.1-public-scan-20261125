@@ -13,13 +13,9 @@ import jakarta.servlet.http.HttpServletResponse;
 
 import org.seasar.framework.log.Logger;
 
-import net.sf.json.JSONArray;
-import net.sf.json.JSONException;
-import net.sf.json.JSONNull;
-import net.sf.json.JSONObject;
-import net.sf.json.JsonConfig;
-import net.sf.json.processors.DefaultValueProcessor;
-import net.sf.json.util.CycleDetectionStrategy;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
 
 /**
  * HTTPレスポンスを管理するサービスクラスです.
@@ -30,6 +26,7 @@ public class ResponseService {
 	Logger logger = Logger.getLogger(ResponseService.class);
 	@Resource protected HttpServletResponse response;
 
+	/*
 	public JSONObject toJSONObject(Object object) {
 
 		JsonConfig jsonConfig = new JsonConfig();
@@ -37,7 +34,7 @@ public class ResponseService {
 		jsonConfig.setCycleDetectionStrategy(CycleDetectionStrategy.LENIENT);
 		setDefaultNullProcessor(jsonConfig);
 
-		return JSONObject.fromObject(object, jsonConfig);
+		return new JSONObject(object, jsonConfig);
 	}
 
 	public void setDefaultNullProcessor(JsonConfig config) {
@@ -53,6 +50,7 @@ public class ResponseService {
 		config.registerDefaultValueProcessor(Long.class, defaultNullProcessor);
 		config.registerDefaultValueProcessor(String.class, defaultNullProcessor);
 	}
+	*/
 
 	/**
 	 * JSONをHTTPレスポンスに返します.

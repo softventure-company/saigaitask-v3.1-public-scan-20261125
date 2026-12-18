@@ -14,7 +14,6 @@ CREATE TABLE convertid_data (
   newval TEXT NOT NULL,
   PRIMARY KEY (id)
 );
-ALTER TABLE public.convertid_data OWNER TO postgres;
 COMMENT ON COLUMN convertid_data.id IS 'ID';
 COMMENT ON COLUMN convertid_data.localgovinfoid IS '自治体ID';
 COMMENT ON COLUMN convertid_data.entityname IS 'エンティティ名';
@@ -35,7 +34,6 @@ CREATE TABLE importtrack_info(
   oldmapid BIGINT NOT NULL,
   PRIMARY KEY (id)
 );
-ALTER TABLE public.importtrack_info OWNER TO postgres;
 COMMENT ON TABLE  importtrack_info IS 'インポート記録情報';
 COMMENT ON COLUMN importtrack_info.id IS 'ID';
 COMMENT ON COLUMN importtrack_info.localgovinfoid IS '自治体ID';
@@ -54,7 +52,6 @@ CREATE TABLE importtracktable_info(
   oldlayerid TEXT NOT NULL,
   PRIMARY KEY (id)
 );
-ALTER TABLE public.importtracktable_info OWNER TO postgres;
 COMMENT ON TABLE importtracktable_info IS 'インポート記録テーブル情報';
 COMMENT ON COLUMN importtracktable_info.id IS 'ID';
 COMMENT ON COLUMN importtracktable_info.importtrackinfoid IS 'インポート記録情報ID';
@@ -73,7 +70,6 @@ CREATE TABLE filter_info (
   valid BOOLEAN DEFAULT TRUE,
   disporder INT
 );
-ALTER TABLE public.filter_info OWNER TO postgres;
 COMMENT ON TABLE filter_info IS 'フィルター情報';
 COMMENT ON COLUMN filter_info.id IS 'ID';
 COMMENT ON COLUMN filter_info.menuinfoid IS 'メニューID';

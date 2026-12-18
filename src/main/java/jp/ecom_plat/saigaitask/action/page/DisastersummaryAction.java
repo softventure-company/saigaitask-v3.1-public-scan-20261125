@@ -39,7 +39,7 @@ import jp.ecom_plat.saigaitask.service.db.DisastersituationhistoryDataService;
 import jp.ecom_plat.saigaitask.service.db.DisastersummaryhistoryDataService;
 import jp.ecom_plat.saigaitask.util.EnvUtil;
 import jp.ecom_plat.saigaitask.util.StringUtil;
-import net.sf.json.JSONObject;
+import org.json.JSONObject;
 
 /**
  * リストページを表示するアクションクラスです.
@@ -458,7 +458,7 @@ public class DisastersummaryAction extends AbstractPageAction {
 
 			//返却値セット
 			JSONObject json = new JSONObject();
-			json.put("rows", StringUtil.json(results));   //結果一覧
+			json.put("rows", StringUtil.jsonArray(results));   //結果一覧
 
 			setupModel(model);
 			//レスポンスへ出力

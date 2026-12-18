@@ -6,6 +6,7 @@
 package jp.ecom_plat.saigaitask.service;
 
 import java.sql.Timestamp;
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
@@ -26,6 +27,7 @@ import jp.ecom_plat.saigaitask.entity.db.TrackData;
 import jp.ecom_plat.saigaitask.entity.db.TrackgroupData;
 import jp.ecom_plat.saigaitask.entity.db.TrackmapInfo;
 import jp.ecom_plat.saigaitask.entity.db.TrainingplanData;
+import jp.ecom_plat.saigaitask.entity.names.TrackDataNames;
 import jp.ecom_plat.saigaitask.form.TrackForm;
 import jp.ecom_plat.saigaitask.service.db.AlarmmessageDataService;
 import jp.ecom_plat.saigaitask.service.db.LocalgovInfoService;
@@ -34,8 +36,17 @@ import jp.ecom_plat.saigaitask.service.db.TrackDataService;
 import jp.ecom_plat.saigaitask.service.db.TrackgroupDataService;
 import jp.ecom_plat.saigaitask.service.db.TrackmapInfoService;
 import jp.ecom_plat.saigaitask.service.db.TrainingplanDataService;
+import jp.ecom_plat.saigaitask.util.Config;
 import jp.ecom_plat.saigaitask.util.ListUtil;
+import jp.ecom_plat.saigaitask.util.XicsUtil;
 
+import org.apache.commons.lang.StringUtils;
+import org.locationtech.jts.geom.Geometry;
+import org.locationtech.jts.geom.GeometryFactory;
+import org.locationtech.jts.geom.MultiPolygon;
+import org.locationtech.jts.geom.Polygon;
+import org.locationtech.jts.io.WKTReader;
+import org.seasar.framework.beans.util.BeanMap;
 import org.seasar.framework.beans.util.Beans;
 import org.seasar.framework.util.StringUtil;
 
@@ -58,6 +69,7 @@ public class TrackService extends AbstractService{
 	protected TrainingplanDataService trainingplanDataService;
 	@Resource protected MapmasterInfoService mapmasterInfoService;
 	@Resource protected TrackmapInfoService trackmapInfoService;
+	@Resource protected H3indexService h3indexService;
 
 	@TransactionAttribute(TransactionAttributeType.NEVER)
 	public TrackData insertDisaster(long localgovinfoid, TrackForm trackForm, GroupInfo groupInfo){
@@ -161,7 +173,9 @@ public class TrackService extends AbstractService{
 				// 地図情報の更新
 				trackDataService.updateMapInfo(entity.trackmapinfoid);
 			}
-			
+
+			// 活動範囲を X-ICS に送信
+			sendActivityRangeToXICS();
 			
 		} catch (Exception e) {
 			logger.error(loginDataDto.logInfo(), e);
@@ -259,6 +273,9 @@ public class TrackService extends AbstractService{
 			}
 		}
 
+		// 活動範囲を X-ICS に送信
+		sendActivityRangeToXICS();
+
 		return "forward:/track/success";
 	}
 
@@ -295,6 +312,9 @@ public class TrackService extends AbstractService{
 
 		// ログイン中の記録データを切り替え
 		trackDataService.loginTrackData(entity);
+
+		// 活動範囲を X-ICS に送信
+		sendActivityRangeToXICS();
 
 		return "forward:/track/success";
 	}
@@ -343,4 +363,42 @@ public class TrackService extends AbstractService{
 
 		return "forward:/track/success";
 	}
+
+	/**
+	 * X-ICSに活動範囲を送信する
+	 * @param entity
+	 */
+	private void sendActivityRangeToXICS() {
+		if (Boolean.parseBoolean(Config.getString("XICS_SEND_ACTIVITY_RANGE", "false")) && XicsUtil.isEnable()) {
+			try {
+				// 起動中の全災害を取得（他の自治体の災害を含む）
+				BeanMap conditions = new BeanMap();
+				conditions.put(TrackDataNames.endtime().toString() + "_IS_NULL", true);
+				conditions.put(TrackDataNames.deleted().toString() + "_NE", true);
+				List<TrackData> trackDataList = trackDataService.findByCondition(conditions);
+				List<Polygon> polygonList = new ArrayList<>();
+				for (TrackData trackData : trackDataList) {
+					// 活動範囲（WKT）を Geometry に変換してリストに追加
+					if (StringUtils.isNotEmpty(trackData.extent)) {
+						Geometry geom = new WKTReader().read(trackData.extent);
+						polygonList.add((Polygon)geom);
+					}
+				}
+				// 全部の活動範囲を含むH3インデックスを求める
+				long h3index = 0;
+				if (polygonList.size() > 0) {
+					// Polygon のリストを MultiPolygon に変換
+					GeometryFactory factory = new GeometryFactory();
+					MultiPolygon multiPolygon = factory.createMultiPolygon(polygonList.toArray(new Polygon[0]));
+					// H3インデックスを求める
+					h3index = h3indexService.geomToCell(multiPolygon);
+				}
+				// X-ICSに送信する
+				//xicsService.sendActivityRange(h3index);
+			} catch (Exception e) {
+				logger.error(loginDataDto.logInfo(), e);
+			}
+		}
+	}
+
 }

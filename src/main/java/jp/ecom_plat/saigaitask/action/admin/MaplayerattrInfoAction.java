@@ -36,9 +36,11 @@ import jp.ecom_plat.saigaitask.service.db.TablemasterInfoService;
 import jp.ecom_plat.saigaitask.service.ecommap.EcommapDataGetService;
 import jp.ecom_plat.saigaitask.util.EnvUtil;
 import jp.ecom_plat.saigaitask.util.JqGridUtil;
+import jp.ecom_plat.saigaitask.util.JsonLibUtil;
 import jp.ecom_plat.saigaitask.util.StringUtil;
-import net.sf.json.JSONArray;
-import net.sf.json.JSONObject;
+
+import org.json.JSONArray;
+import org.json.JSONObject;
 import static jp.ecom_plat.saigaitask.entity.Names.maplayerattrInfo;
 
 /**
@@ -158,7 +160,7 @@ public class MaplayerattrInfoAction extends AbstractAdminAction<MaplayerattrInfo
 			json.put(JQG_PAGER_RECORDS, count); //総結果件数
 			json.put(JQG_PAGER_TOTAL, totalPages);  //総ページ数
 			json.put(JQG_USERDATA, userdata); //ユーザーデータ
-			json.put(JQG_PAGER_ROWS, jsonForCyclicalReferences(list));   //結果一覧
+			json.put(JQG_PAGER_ROWS, StringUtil.jsonArrayForCyclicalReferences(list));   //結果一覧
 
 			//レスポンスへ出力
 			responseService.responseJson(json);
@@ -203,7 +205,7 @@ public class MaplayerattrInfoAction extends AbstractAdminAction<MaplayerattrInfo
 				maplayerattrInfoService.insert(entity);
 				//採番したキー値を返却
 				JSONObject json = new JSONObject();
-				json.put(JQG_NEW_ENTITY, StringUtil.jsonForCyclicalReferences(entity));
+				json.put(JQG_NEW_ENTITY, StringUtil.jsonObjectForCyclicalReferences(entity));
 				responseService.responseJson(json);
 			//編集
 			}else if(JQG_OPER_EDIT.equals(oper)) {
@@ -227,7 +229,7 @@ public class MaplayerattrInfoAction extends AbstractAdminAction<MaplayerattrInfo
 							List<PropertyName<?>> updateExcludesList = new ArrayList<PropertyName<?>>();
 							//更新実行
 							maplayerattrInfoService.update(entity, updateExcludesAry);
-							json.put(JQG_EDIT_ENTITY, StringUtil.jsonForCyclicalReferences(entity));
+							json.put(JQG_EDIT_ENTITY, StringUtil.jsonObjectForCyclicalReferences(entity));
 							responseService.responseJson(json);
 						}else{
 							//変更されている場合、更新せずにリフレッシュをユーザーに促すメッセージを返却。
@@ -374,12 +376,12 @@ public class MaplayerattrInfoAction extends AbstractAdminAction<MaplayerattrInfo
 				String j = "";
 
 				j = ecommapDataGetService.getAttributeList(loginDataDto.getEcomUser(), layerId);
-				JSONObject json = JSONObject.fromObject(j);
-				net.sf.json.JSONArray jsonArray = json.getJSONArray("items");
+				JSONObject json = new JSONObject(j);
+				JSONArray jsonArray = json.getJSONArray("items");
 
 		  	    // 一覧件数取得
-		  	    count = jsonArray.size();
-	  	    	jsonArray = net.sf.json.JSONArray.fromObject(jsonArray.subList(0, count));
+		  	    count = jsonArray.length();
+	  	    	jsonArray = JsonLibUtil.subList(jsonArray, 0, count);
 
 				String strJson = "";
 				for ( i = 0; i < count; i++ ) {
@@ -389,7 +391,7 @@ public class MaplayerattrInfoAction extends AbstractAdminAction<MaplayerattrInfo
 					entity.maplayerinfoid = Long.valueOf(parentId);
 
 					strJson = jsonArray.get(i).toString();
-					JSONObject jsonObject = JSONObject.fromObject(strJson);
+					JSONObject jsonObject = new JSONObject(strJson);
 
 					entity.attrid = jsonObject.get("attrId").toString();
 					entity.name = jsonObject.get("name").toString();
@@ -513,9 +515,9 @@ public class MaplayerattrInfoAction extends AbstractAdminAction<MaplayerattrInfo
 
 				//返却値セット
 				if("localgov_info".equals(tableName)){
-					json.put(JQG_SELECT_TAG, StringUtil.json(JqGridUtil.createSelectTagList(parentList, codeColumn, Names.localgovInfo().pref().toString(), Names.localgovInfo().city().toString())));   //結果一覧
+					json.put(JQG_SELECT_TAG, StringUtil.jsonArray(JqGridUtil.createSelectTagList(parentList, codeColumn, Names.localgovInfo().pref().toString(), Names.localgovInfo().city().toString())));   //結果一覧
 				}else{
-					json.put(JQG_SELECT_TAG, StringUtil.json(JqGridUtil.createSelectTagList(parentList, codeColumn, decodeColumn)));   //結果一覧
+					json.put(JQG_SELECT_TAG, StringUtil.jsonArray(JqGridUtil.createSelectTagList(parentList, codeColumn, decodeColumn)));   //結果一覧
 				}
 			}
 
@@ -594,11 +596,11 @@ public class MaplayerattrInfoAction extends AbstractAdminAction<MaplayerattrInfo
 			String j = ecommapDataGetService.getAttributeList(loginDataDto.getEcomUser(), layerId);
 			//レイヤ名追加
 			j = j.replaceAll("\"attrId\":", "\"layerName\":\""+layerName+"\",\"attrId\":");
-			JSONObject json = JSONObject.fromObject(j);
+			JSONObject json = new JSONObject(j);
 			JSONArray jsonArray = json.getJSONArray("items");
 
 	  	    // 一覧件数取得
-	  	    count = jsonArray.size();
+	  	    count = jsonArray.length();
 
 	  	    //ページャー関連パラメータ再計算
 	  	    if( count >0 ) {
@@ -608,7 +610,8 @@ public class MaplayerattrInfoAction extends AbstractAdminAction<MaplayerattrInfo
 	  	        page = totalPages;
 	  	    }
 	  	    if (limit != NON_LIMIT)
-	  	    	jsonArray = JSONArray.fromObject(jsonArray.subList((page - 1) * limit, Math.min(page * limit, count)));
+	  	    	//jsonArray = JSONArray.fromObject(jsonArray.subList((page - 1) * limit, Math.min(page * limit, count)));
+	  	    	jsonArray = JsonLibUtil.subList(jsonArray, (page - 1) * limit, Math.min(page * limit, count));
 
   	    	//返却値セット
   	    	json = new JSONObject();

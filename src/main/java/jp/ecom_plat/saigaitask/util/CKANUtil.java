@@ -1387,6 +1387,8 @@ public class CKANUtil {
 	}
 	public static List<List<JSONObject>> searchResourcesBySolrQuery(String ckanurl, String apiKey, String solrQuery, int rows) {
 		List<List<JSONObject>> resourcesList = new ArrayList<>();
+		if (solrQuery != null)
+			solrQuery = solrQuery.replaceAll("[\r\n]+", " ").trim();
 		if (StringUtils.isEmpty(ckanurl) || StringUtils.isEmpty(solrQuery)) {
 			return resourcesList;
 		}

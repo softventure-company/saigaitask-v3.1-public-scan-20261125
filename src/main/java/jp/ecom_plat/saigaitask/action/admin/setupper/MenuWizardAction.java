@@ -115,9 +115,9 @@ import jp.ecom_plat.saigaitask.util.Constants;
 import jp.ecom_plat.saigaitask.util.DatabaseUtil;
 import jp.ecom_plat.saigaitask.util.EnvUtil;
 import jp.ecom_plat.saigaitask.util.FileUtil;
-import net.sf.json.JSONArray;
-import net.sf.json.JSONObject;
 
+import org.json.JSONArray;
+import org.json.JSONObject;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.multipart.MultipartFile;
@@ -323,18 +323,18 @@ public class MenuWizardAction extends AbstractSetupperAction{
 		}
 
 		String fromJsonDataStr = request.getParameter("jsonData");
-		JSONObject fromJsonData = JSONObject.fromObject(fromJsonDataStr);
+		JSONObject fromJsonData = new JSONObject(fromJsonDataStr);
 		// 次に遷移するステップ
 		int nextStep  = fromJsonData.getInt("nextStep");
 
 		// 自治体IDと班または課IDのセット
-		if(fromJsonData.containsKey("localgovinfoid")){
+		if(fromJsonData.has("localgovinfoid")){
 			localgovinfoid = fromJsonData.getLong("localgovinfoid");
 		}else{
 			localgovinfoid = loginDataDto.getLocalgovinfoid();
 		}
 
-		if(fromJsonData.containsKey("guid")){
+		if(fromJsonData.has("guid")){
 			guId = fromJsonData.getLong("guid");
 		}else{
 			if(isUsual){
@@ -347,7 +347,7 @@ public class MenuWizardAction extends AbstractSetupperAction{
 
 		boolean adminAuth = true;
 		JSONObject stepM2JsonData;
-		if(fromJsonData.containsKey("stepM2Data")){
+		if(fromJsonData.has("stepM2Data")){
 			stepM2JsonData = fromJsonData.getJSONObject("stepM2Data");
 
 			// 管理権限のない一般ユーザでウイザードを開いた場合は管理権限ユーザ認証処理を行う
@@ -415,7 +415,7 @@ public class MenuWizardAction extends AbstractSetupperAction{
 
 		// 自治体選択画面での班課確認
 		if(nextStep == STEP0 ){
-			if(fromJsonData.containsKey("stepM1Data")){
+			if(fromJsonData.has("stepM1Data")){
 				JSONObject stepM1JsonData = fromJsonData.getJSONObject("stepM1Data");
 				localgovinfoid = stepM1JsonData.getLong("localgovinfoid");
 				guId = stepM1JsonData.getLong("guid");
@@ -423,10 +423,10 @@ public class MenuWizardAction extends AbstractSetupperAction{
 				localgovinfoid = loginDataDto.getLocalgovinfoid();
 			}
 
-			if(! fromJsonData.containsKey("localgovinfoid")){
+			if(! fromJsonData.has("localgovinfoid")){
 				fromJsonData.put("localgovinfoid", localgovinfoid);
 			}
-			if(! fromJsonData.containsKey("guid")){
+			if(! fromJsonData.has("guid")){
 				fromJsonData.put("guid", guId);
 			}
 		}
@@ -446,7 +446,7 @@ public class MenuWizardAction extends AbstractSetupperAction{
 		boolean isFinish  = fromJsonData.getBoolean("isFinish");
 
 		JSONObject retValue;
-		if(fromJsonData.containsKey("dbError")){
+		if(fromJsonData.has("dbError")){
 			retValue = createErrorContents(fromJsonData);
 			JSONObject toJsonData = fromJsonData;
 			toJsonData.put("nextStep", nextStep+1);
@@ -799,7 +799,7 @@ public class MenuWizardAction extends AbstractSetupperAction{
 	            getConditionListResult = ecommapDataGetService.getConditionList(ecommUser, new Integer(mapmasterInfo.mapid.toString()));
 	        }
 
-        	JSONObject getConditionListResultJson = JSONObject.fromObject(getConditionListResult);
+        	JSONObject getConditionListResultJson = new JSONObject(getConditionListResult);
     		filterListJSONArray = getConditionListResultJson.getJSONArray("items");
 		}
 		return filterListJSONArray;
@@ -915,7 +915,7 @@ public class MenuWizardAction extends AbstractSetupperAction{
 			String step0Radio = "";
 			String step0Radio1;
 			String step0Radio2;
-			if(jsonData.containsKey("step0Data")){
+			if(jsonData.has("step0Data")){
 				JSONObject step0JsonData = jsonData.getJSONObject("step0Data");
 				step0Radio = step0JsonData.getString("radio");
 			}
@@ -966,9 +966,9 @@ public class MenuWizardAction extends AbstractSetupperAction{
 				String step1Radio = "";
 				String step1Radio1 = "<input type=\"radio\" name=\"menuWizardStep1_radio\" checked=\"checked\" value=\"";
 				String step1Radio2 = "<input type=\"radio\" name=\"menuWizardStep1_radio\" value=\"";
-				if(jsonData.containsKey("step1Data")){
+				if(jsonData.has("step1Data")){
 					JSONObject step1JsonData = jsonData.getJSONObject("step1Data");
-					if((! step1JsonData.isEmpty()) && (! step1JsonData.isNullObject())){
+					if((! step1JsonData.isEmpty())/* && (! step1JsonData.isNullObject())*/){
 						step1Radio = step1JsonData.getString("radio");
 					}
 				}
@@ -1088,9 +1088,9 @@ public class MenuWizardAction extends AbstractSetupperAction{
 			String step2Radio = "";
 			String step2Radio1 = "<input type=\"radio\" name=\"menuWizardStep2_radio\" checked=\"checked\" value=\"";
 			String step2Radio2 = "<input type=\"radio\" name=\"menuWizardStep2_radio\" value=\"";
-			if(jsonData.containsKey("step2Data")){
+			if(jsonData.has("step2Data")){
 				JSONObject step2JsonData = jsonData.getJSONObject("step2Data");
-				if((! step2JsonData.isEmpty()) && (! step2JsonData.isNullObject())){
+				if((! step2JsonData.isEmpty())/* && (! step2JsonData.isNullObject())*/){
 					step2Radio = step2JsonData.getString("radio");
 				}
 			}
@@ -1247,9 +1247,9 @@ public class MenuWizardAction extends AbstractSetupperAction{
 			String step3Radio = "";
 			String step3Radio1 = "<input type=\"radio\" name=\"menuWizardStep3_radio\" checked=\"checked\" value=\"";
 			String step3Radio2 = "<input type=\"radio\" name=\"menuWizardStep3_radio\" value=\"";
-			if(jsonData.containsKey("step3Data")){
+			if(jsonData.has("step3Data")){
 				JSONObject step3JsonData = jsonData.getJSONObject("step3Data");
-				if((! step3JsonData.isEmpty()) && (! step3JsonData.isNullObject())){
+				if((! step3JsonData.isEmpty())/* && (! step3JsonData.isNullObject())*/){
 					step3Radio = step3JsonData.getString("radio");
 				}
 			}
@@ -2282,11 +2282,11 @@ public class MenuWizardAction extends AbstractSetupperAction{
 	        if(!blankPage){
 		        // 利用可能なフィルターのIDリストを作成
 		        List<Long> filterIdList = new ArrayList<Long>();
-	        	JSONObject getConditionListResultJson = JSONObject.fromObject(getConditionListResult);
-	        	if(getConditionListResultJson.containsKey("items")){
+	        	JSONObject getConditionListResultJson = new JSONObject(getConditionListResult);
+	        	if(getConditionListResultJson.has("items")){
 	        		JSONArray filterListJSONArray = getConditionListResultJson.getJSONArray("items");
 	        		if(filterListJSONArray != null){
-	        			for(int i = 0; i < filterListJSONArray.size(); i++){
+	        			for(int i = 0; i < filterListJSONArray.length(); i++){
 	        				JSONObject filterJSON = filterListJSONArray.getJSONObject(i);
 	        				filterIdList.add(Long.parseLong(filterJSON.getString("id")));
 	        			}
@@ -2781,7 +2781,7 @@ public class MenuWizardAction extends AbstractSetupperAction{
 		JSONArray tablesJsonArray = baseData.getJSONArray("editTableData");
 
 		boolean allGroupOrUnit = false;
-		if(baseData != null && baseData.containsKey("step0Data")){
+		if(baseData != null && baseData.has("step0Data")){
 			JSONObject step0JsonData = baseData.getJSONObject("step0Data");
 			String allGroupOrUnitStr = step0JsonData.getString("radio");
 			if(allGroupOrUnitStr.equals("all")){
@@ -2790,7 +2790,7 @@ public class MenuWizardAction extends AbstractSetupperAction{
 		}
 
 		boolean blankPage = false;
-		if(baseData.containsKey("blankPage")){
+		if(baseData.has("blankPage")){
 			String blankPageFlag = baseData.getString("blankPage");
 			if(blankPageFlag.equals("1")){
 				blankPage = true;
@@ -2830,7 +2830,7 @@ public class MenuWizardAction extends AbstractSetupperAction{
 
 					if(tablesJsonArray != null){
 						// 先頭行はテンプレートなのでループは1から。
-						for(int i = 1; i < tablesJsonArray.size(); i++){
+						for(int i = 1; i < tablesJsonArray.length(); i++){
 
 							JSONObject rowJson = tablesJsonArray.getJSONObject(i);
 							String idStr = rowJson.getString("id");
@@ -2930,7 +2930,7 @@ public class MenuWizardAction extends AbstractSetupperAction{
 						}
 
 						// 先頭行はテンプレートなのでループは1から。
-						for(int i = 1; i < tablesJsonArray.size(); i++){
+						for(int i = 1; i < tablesJsonArray.length(); i++){
 							JSONObject rowJson = tablesJsonArray.getJSONObject(i);
 							String idStr = rowJson.getString("id");
 							String deleted = rowJson.getString("column_deleted");
@@ -3047,7 +3047,7 @@ public class MenuWizardAction extends AbstractSetupperAction{
 					}
 
 					// 先頭行はテンプレートなのでループは1から。
-					for(int i = 1; i < tablesJsonArray.size(); i++){
+					for(int i = 1; i < tablesJsonArray.length(); i++){
 						// 新規作成メッセージ
 						String addMessage = lang.__("{0} {1} newly created by wizard function.", execTimeStr, execUserStr);
 						// 更新メッセージ
@@ -3207,7 +3207,7 @@ public class MenuWizardAction extends AbstractSetupperAction{
 					MenuInfo menuInfo = menuInfoService.findById(menutaskmenuInfo.menuinfoid);
 
 					// 先頭行はテンプレートなのでループは1から。
-					for(int i = 1; i < tablesJsonArray.size(); i++){
+					for(int i = 1; i < tablesJsonArray.length(); i++){
 						JSONObject rowJson = tablesJsonArray.getJSONObject(i);
 						String pagebuttonMasterStr = rowJson.getString("id");
 						int pagebuttonMasterId = Integer.parseInt(pagebuttonMasterStr);
@@ -3252,7 +3252,7 @@ public class MenuWizardAction extends AbstractSetupperAction{
 					menuInfo = menuInfoService.findById(menutaskmenuInfo.menuinfoid);
 
 					// 先頭行はテンプレートなのでループは1から。
-					for(int i = 1; i < tablesJsonArray.size(); i++){
+					for(int i = 1; i < tablesJsonArray.length(); i++){
 
 						JSONObject rowJson = tablesJsonArray.getJSONObject(i);
 						String tablemasterinfoIdStr = rowJson.getString("id");
@@ -3312,7 +3312,7 @@ public class MenuWizardAction extends AbstractSetupperAction{
 					Map<String, String> attrInfoMap = createAttrInfoList(menutableInfo);
 
 					// 先頭行はテンプレートなのでループは1から。
-					for(int i = 1; i < tablesJsonArray.size(); i++){
+					for(int i = 1; i < tablesJsonArray.length(); i++){
 						JSONObject rowJson = tablesJsonArray.getJSONObject(i);
 						String attrId = rowJson.getString("id");
 						String tablelistcolumninfoIdStr = rowJson.getString("tablelistcolumninfoid");
@@ -3401,7 +3401,7 @@ public class MenuWizardAction extends AbstractSetupperAction{
 						menuInfo = menuInfoService.findById(menutaskmenuInfo.menuinfoid);
 
 						// 先頭行はテンプレートなのでループは1から。
-						for(int i = 1; i < tablesJsonArray.size(); i++){
+						for(int i = 1; i < tablesJsonArray.length(); i++){
 
 							JSONObject rowJson = tablesJsonArray.getJSONObject(i);
 							String tablemasterinfoIdStr = rowJson.getString("id");
@@ -3501,7 +3501,7 @@ public class MenuWizardAction extends AbstractSetupperAction{
 						menuInfo = menuInfoService.findById(menutaskmenuInfo.menuinfoid);
 
 						// 先頭行はテンプレートなのでループは1から。
-						for(int i = 1; i < tablesJsonArray.size(); i++){
+						for(int i = 1; i < tablesJsonArray.length(); i++){
 
 							JSONObject rowJson = tablesJsonArray.getJSONObject(i);
 							String mapbaselayerId = rowJson.getString("id");
@@ -3550,7 +3550,7 @@ public class MenuWizardAction extends AbstractSetupperAction{
 						menuInfo = menuInfoService.findById(menutaskmenuInfo.menuinfoid);
 
 						// 先頭行はテンプレートなのでループは1から。
-						for(int i = 1; i < tablesJsonArray.size(); i++){
+						for(int i = 1; i < tablesJsonArray.length(); i++){
 
 							JSONObject rowJson = tablesJsonArray.getJSONObject(i);
 							String filterIdStr = rowJson.getString("filterid");
@@ -3600,7 +3600,7 @@ public class MenuWizardAction extends AbstractSetupperAction{
 						menuInfo = menuInfoService.findById(menutaskmenuInfo.menuinfoid);
 
 						// 先頭行はテンプレートなのでループは1から。
-						for(int i = 1; i < tablesJsonArray.size(); i++){
+						for(int i = 1; i < tablesJsonArray.length(); i++){
 
 							JSONObject rowJson = tablesJsonArray.getJSONObject(i);
 							String layerId = rowJson.getString("id");
@@ -3657,7 +3657,7 @@ public class MenuWizardAction extends AbstractSetupperAction{
 						menuInfo = menuInfoService.findById(menutaskmenuInfo.menuinfoid);
 
 						// 先頭行はテンプレートなのでループは1から。
-						for(int i = 1; i < tablesJsonArray.size(); i++){
+						for(int i = 1; i < tablesJsonArray.length(); i++){
 
 							JSONObject rowJson = tablesJsonArray.getJSONObject(i);
 							String layerId = rowJson.getString("id");
@@ -4709,7 +4709,7 @@ public class MenuWizardAction extends AbstractSetupperAction{
 				JSONObject row = new JSONObject();
 				row.put("key", e.getKey());
 				row.put("value", e.getValue());
-				mapObj.add(row);
+				mapObj.put(row);
 			}
 			retJson.put("success", true);
 			retJson.put("list", mapObj);
@@ -4748,7 +4748,7 @@ public class MenuWizardAction extends AbstractSetupperAction{
 
 		// テンプレート内容チェック
 		JSONObject json = excellistService.check(uploadedFile);
-		if(json.containsKey(JQG_MESSAGE)){
+		if(json.has(JQG_MESSAGE)){
 			responseService.responseJsonText(json);
 		}else{
 			json.put("filename", uploadedFile.getName());

@@ -22,8 +22,8 @@ import org.seasar.framework.util.FileUtil;
 import jp.ecom_plat.saigaitask.service.ResponseService;
 import jp.ecom_plat.saigaitask.util.StringUtil;
 import jp.ecom_plat.saigaitask.util.TimeUtil;
-import net.sf.json.JSONArray;
-import net.sf.json.JSONObject;
+import org.json.JSONArray;
+import org.json.JSONObject;
 
 public abstract class XmlFileBase {
 	protected Logger logger = LogManager.getLogger(XmlFileBase.class);

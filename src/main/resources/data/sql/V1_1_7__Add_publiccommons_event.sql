@@ -31,8 +31,6 @@ CREATE TABLE publiccommons_report_data_last_general
 WITH (
   OIDS=FALSE
 );
-ALTER TABLE publiccommons_report_data_last_general
-  OWNER TO postgres;
 COMMENT ON TABLE publiccommons_report_data_last_general
   IS '公共情報コモンズお知らせ情報最終送信履歴管理テーブル';
 COMMENT ON COLUMN publiccommons_report_data_last_general.id IS 'ID';
@@ -92,8 +90,6 @@ CREATE TABLE publiccommons_report_data_last_event
 WITH (
   OIDS=FALSE
 );
-ALTER TABLE publiccommons_report_data_last_event
-  OWNER TO postgres;
 COMMENT ON TABLE publiccommons_report_data_last_event
   IS '公共情報コモンズイベント情報最終送信履歴管理テーブル';
 COMMENT ON COLUMN publiccommons_report_data_last_event.id IS 'ID';
@@ -237,8 +233,6 @@ CREATE TABLE publiccommons_report_data_last_damage
 WITH (
   OIDS=FALSE
 );
-ALTER TABLE publiccommons_report_data_last_damage
-  OWNER TO postgres;
 COMMENT ON TABLE publiccommons_report_data_last_damage
   IS '公共情報コモンズ被害情報最終送信履歴管理テーブル';
 COMMENT ON COLUMN publiccommons_report_data_last_damage.id IS 'ID';

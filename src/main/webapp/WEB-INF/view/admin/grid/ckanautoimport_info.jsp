@@ -92,7 +92,7 @@ function ckanautoimport_info(subgrid_id, row_id){
 				width:'180',
 				align:'left',
 				formatter: 'nullstrToEmptyStrFmatter',
-				edittype:'text',
+				edittype:'textarea',
 				editable:true,
 				editoptions:{value:'',
 					defaultValue:'',
@@ -299,7 +299,10 @@ function ckanautoimport_info(subgrid_id, row_id){
 						window.top.document.body.innerHTML = errorpage;
 					}
 				},
-				reloadAfterSubmit:true
+				reloadAfterSubmit:true,
+				afterShowForm: function(form) {
+					showSample(form);
+				},
 			},
 			//追加フォームオプション設定
 			{recreateForm: true,
@@ -337,7 +340,10 @@ function ckanautoimport_info(subgrid_id, row_id){
 						window.top.document.body.innerHTML = errorpage;
 					}
 				},
-				reloadAfterSubmit:true
+				reloadAfterSubmit:true,
+				afterShowForm: function(form) {
+					showSample(form);
+				},
 			},
 			//削除フォームオプション設定
 			{
@@ -414,7 +420,10 @@ function ckanautoimport_info(subgrid_id, row_id){
 											var csrf_token = '${_csrf.token}';
 											jqXHR.setRequestHeader('X-CSRF-Token', csrf_token);
 										}
-									}
+									},
+									afterShowForm: function(form) {
+										showSample(form);
+									},
 								}
 							);
 						$('#'+ckanautoimport_info_tabId).jqGrid('GridToForm', rowid, $('#FrmGrid_'+ ckanautoimport_info_tabId).id);
@@ -430,4 +439,10 @@ function ckanautoimport_info(subgrid_id, row_id){
 	 $(window).bind('resize', function () {
 	      $('#'+ckanautoimport_info_tabId).setGridWidth(getGridWidth(thisGridLevel));
 	  }).trigger('resize');
+
+	// 検索条件サンプル
+	var showSample = function(form) {
+		form.append('<div class="ui-widget-content ui-corner-all" style="padding:4px; margin:2px;">条件文例（Solr構文準拠）：<br>author:TEST AND tags:test-tag AND tags:ALERT-INFORMATION<br><br>日付（UTC）範囲指定：<br>information_date:[2026-01-01T00:00:00Z TO 2026-12-31T00:00:00Z]<br>以上：<br>information_date:[2026-01-01T00:00:00Z TO *]<br>以下：<br>information_date:[* TO 2026-12-31T00:00:00Z]<br></div>');
+	};
+
 }

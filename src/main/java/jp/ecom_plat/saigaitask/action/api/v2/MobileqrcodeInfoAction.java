@@ -21,8 +21,7 @@ import jp.ecom_plat.saigaitask.action.api.AbstractApiAction;
 import jp.ecom_plat.saigaitask.entity.db.MobileqrcodeInfo;
 import jp.ecom_plat.saigaitask.service.db.GroupInfoService;
 import jp.ecom_plat.saigaitask.service.db.MobileqrcodeInfoService;
-import net.sf.json.JSONNull;
-import net.sf.json.JSONObject;
+import org.json.JSONObject;
 
 /**
  * 投稿アプリ認証QR情報のAPIアクション
@@ -60,7 +59,7 @@ public class MobileqrcodeInfoAction extends AbstractApiAction {
 			// get id
 			Long id = null;
 			key = "id";
-			if(jsonObject.containsKey(key) == false || JSONNull.getInstance().equals(jsonObject.get(key))){
+			if(jsonObject.has(key) == false || null == jsonObject.get(key)){
 				return Response.sendJSONError("invalid parameter: "+key, HttpServletResponse.SC_BAD_REQUEST).execute(response);
 			}
 			else {

@@ -11,7 +11,6 @@ CREATE TABLE multilang_info(
   updatetime timestamp,
   CONSTRAINT multilang_info_pkey PRIMARY KEY (id)
 );
-ALTER TABLE multilang_info OWNER TO postgres;
 COMMENT ON TABLE  multilang_info IS '言語情報';
 COMMENT ON COLUMN multilang_info.id         IS 'ID';
 COMMENT ON COLUMN multilang_info.code       IS '言語コード';
@@ -43,8 +42,6 @@ CREATE TABLE en.alarmtype_master
 WITH (
   OIDS=FALSE
 );
-ALTER TABLE en.alarmtype_master
-  OWNER TO postgres;
 COMMENT ON TABLE en.alarmtype_master
   IS 'アラームタイプマスタ';
 COMMENT ON COLUMN en.alarmtype_master.id IS 'ID';
@@ -65,8 +62,6 @@ CREATE TABLE en.disaster_master
 WITH (
   OIDS=FALSE
 );
-ALTER TABLE en.disaster_master
-  OWNER TO postgres;
 COMMENT ON TABLE en.disaster_master
   IS '災害種別マスタ';
 COMMENT ON COLUMN en.disaster_master.id IS 'ID';
@@ -90,8 +85,6 @@ CREATE TABLE en.facebook_master
 WITH (
   OIDS=FALSE
 );
-ALTER TABLE en.facebook_master
-  OWNER TO postgres;
 
 --facebook_masterは現時点で空なのでINSERTの必要なし
 
@@ -107,8 +100,6 @@ CREATE TABLE en.judgeformula_master
 WITH (
   OIDS=FALSE
 );
-ALTER TABLE en.judgeformula_master
-  OWNER TO postgres;
 COMMENT ON TABLE en.judgeformula_master
   IS 'データ判定式マスタ';
 COMMENT ON COLUMN en.judgeformula_master.id IS 'ID';
@@ -133,8 +124,6 @@ CREATE TABLE en.localgovtype_master
 WITH (
   OIDS=FALSE
 );
-ALTER TABLE en.localgovtype_master
-  OWNER TO postgres;
 COMMENT ON TABLE en.localgovtype_master
   IS '地方自治体種別';
 COMMENT ON COLUMN en.localgovtype_master.id IS 'ID';
@@ -157,8 +146,6 @@ CREATE TABLE en.menutype_master
 WITH (
   OIDS=FALSE
 );
-ALTER TABLE en.menutype_master
-  OWNER TO postgres;
 COMMENT ON TABLE en.menutype_master
   IS 'ページタイプマスタ';
 COMMENT ON COLUMN en.menutype_master.id IS 'ID';
@@ -206,8 +193,6 @@ CREATE TABLE en.meteotype_master
 WITH (
   OIDS=FALSE
 );
-ALTER TABLE en.meteotype_master
-  OWNER TO postgres;
 COMMENT ON TABLE en.meteotype_master
   IS '気象情報等取得種別マスタ';
 COMMENT ON COLUMN en.meteotype_master.id IS 'ID';
@@ -238,8 +223,6 @@ CREATE TABLE en.noticetemplatetype_master
 WITH (
   OIDS=FALSE
 );
-ALTER TABLE en.noticetemplatetype_master
-  OWNER TO postgres;
 COMMENT ON TABLE en.noticetemplatetype_master
   IS '通知テンプレート種別マスタ';
 COMMENT ON COLUMN en.noticetemplatetype_master.id IS 'ID';
@@ -270,8 +253,6 @@ CREATE TABLE en.noticetype_master
 WITH (
   OIDS=FALSE
 );
-ALTER TABLE en.noticetype_master
-  OWNER TO postgres;
 COMMENT ON TABLE en.noticetype_master
   IS '通知種別マスタ';
 COMMENT ON COLUMN en.noticetype_master.id IS 'ID';
@@ -297,8 +278,6 @@ CREATE TABLE en.observ_master
 WITH (
   OIDS=FALSE
 );
-ALTER TABLE en.observ_master
-  OWNER TO postgres;
 COMMENT ON TABLE en.observ_master
   IS 'テレメータデータ';
 COMMENT ON COLUMN en.observ_master.id IS 'ID';
@@ -321,8 +300,6 @@ CREATE TABLE en.pagebutton_master
 WITH (
   OIDS=FALSE
 );
-ALTER TABLE en.pagebutton_master
-  OWNER TO postgres;
 COMMENT ON TABLE en.pagebutton_master
   IS 'ページボタンマスタ';
 COMMENT ON COLUMN en.pagebutton_master.id IS 'ID';
@@ -355,8 +332,6 @@ CREATE TABLE en.safetystate_master
 WITH (
   OIDS=FALSE
 );
-ALTER TABLE en.safetystate_master
-  OWNER TO postgres;
 COMMENT ON TABLE en.safetystate_master
   IS '安否確認状況マスタ';
 COMMENT ON COLUMN en.safetystate_master.id IS 'ID';
@@ -381,8 +356,6 @@ CREATE TABLE en.station_master
 WITH (
   OIDS=FALSE
 );
-ALTER TABLE en.station_master
-  OWNER TO postgres;
 COMMENT ON TABLE en.station_master
   IS '体制マスタ';
 COMMENT ON COLUMN en.station_master.id IS 'ID';
@@ -406,8 +379,6 @@ CREATE TABLE en.tablecolumn_master
 WITH (
   OIDS=FALSE
 );
-ALTER TABLE en.tablecolumn_master
-  OWNER TO postgres;
 COMMENT ON TABLE en.tablecolumn_master
   IS 'テーブル項目マスタ';
 COMMENT ON COLUMN en.tablecolumn_master.id IS 'ID';
@@ -427,8 +398,6 @@ CREATE TABLE en.teloptype_master
 WITH (
   OIDS=FALSE
 );
-ALTER TABLE en.teloptype_master
-  OWNER TO postgres;
 COMMENT ON TABLE en.teloptype_master
   IS 'テロップ種別マスタ';
 COMMENT ON COLUMN en.teloptype_master.id IS 'ID';
@@ -456,8 +425,6 @@ CREATE TABLE en.timelinemenue_master
 WITH (
   OIDS=FALSE
 );
-ALTER TABLE en.timelinemenue_master
-  OWNER TO postgres;
 COMMENT ON TABLE en.timelinemenue_master
   IS 'タイムラインメニュー';
 COMMENT ON COLUMN en.timelinemenue_master.id IS 'ID';
@@ -482,8 +449,6 @@ CREATE TABLE en.twitter_master
 WITH (
   OIDS=FALSE
 );
-ALTER TABLE en.twitter_master
-  OWNER TO postgres;
 COMMENT ON TABLE en.twitter_master
   IS 'Twitterマスタ';
 COMMENT ON COLUMN en.twitter_master.id IS 'ID';

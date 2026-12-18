@@ -44,7 +44,7 @@ import jp.ecom_plat.saigaitask.form.api.AuthorizeForm;
 import jp.ecom_plat.saigaitask.service.db.GroupInfoService;
 import jp.ecom_plat.saigaitask.service.db.OauthtokenDataService;
 
-import net.sf.json.JSONArray;
+import org.json.JSONArray;
 
 /**
  * OAuthクライアント認証アクション
@@ -149,7 +149,7 @@ public class AuthorizeAction extends AbstractApiAction {
 			//
 			boolean userAuthorized = false;
 			JSONArray authorizedClients = getAuthorizedClients();
-			for(int idx=0; idx<authorizedClients.size(); idx++) {
+			for(int idx=0; idx<authorizedClients.length(); idx++) {
 				String authorizedClient = authorizedClients.getString(idx);
 				if(oauthRequest.getClientID().equals(authorizedClient)) {
 					userAuthorized = true;
@@ -306,7 +306,7 @@ public class AuthorizeAction extends AbstractApiAction {
 	 */
 	public JSONArray addAuthorizedClients(String consumerKey) {
 		JSONArray authorizedClients = getAuthorizedClients();
-		authorizedClients.add(consumerKey);
+		authorizedClients.put(consumerKey);
 		session.setAttribute("authorizedClient", authorizedClients);
 		return authorizedClients;
 	}

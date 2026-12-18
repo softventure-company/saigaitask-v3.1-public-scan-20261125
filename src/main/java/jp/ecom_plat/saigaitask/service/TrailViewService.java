@@ -1,3 +1,8 @@
+
+
+
+
+
 package jp.ecom_plat.saigaitask.service;
 
 import java.io.File;
@@ -16,12 +21,14 @@ import org.apache.commons.io.FileUtils;
 import org.apache.logging.log4j.Logger;
 import org.apache.logging.log4j.LogManager;
 
+import jp.ecom_plat.map.db.AttrInfo;
 import jp.ecom_plat.map.db.ExMapDB;
 import jp.ecom_plat.map.db.LayerGroupInfo;
 import jp.ecom_plat.map.db.LayerInfo;
 import jp.ecom_plat.map.db.MapDB;
 import jp.ecom_plat.map.db.MapInfo;
 import jp.ecom_plat.map.db.MapLayerInfo;
+import jp.ecom_plat.map.db.ViewInfo;
 import jp.ecom_plat.map.file.SLDFile;
 import jp.ecom_plat.saigaitask.util.SaigaiTaskDBLang;
 
@@ -30,10 +37,11 @@ public class TrailViewService {
 	private static final Logger logger = LogManager.getLogger(TrailViewService.class);
 	private static final String VIEW_SUFFIX = "_trail";
 	private static final MapDB mapDB = MapDB.getMapDB();
-
 	private static final String SELECT_ALL_COLUMNS = "SELECT * FROM {0} WHERE false";
 	private static final String DROP_VIEW = "DROP VIEW IF EXISTS {0}";
 	private static final String CHECKIF_LAYER_EXISTS = "SELECT 1 FROM _layer WHERE layer_id = ?";
+	private static final String INSERT_VIEW = "INSERT INTO _view (community_id, view_id, table_id, view_type, createuser, created) VALUES (?,?,?,?,?,now())";
+	private static final String DELETE_VIEW = "DELETE FROM _view WHERE view_id = ?";
 	/*
 	private static final String CREATE_VIEW =
 			  "CREATE OR REPLACE VIEW {0} AS\n"
@@ -56,6 +64,7 @@ public class TrailViewService {
 			// time_from が災害の開始～終了に含まれるものを選択
 			+ "ON t1.time_from BETWEEN td.starttime and td.endtime\n";
 	*/
+	/*
 	// 上記 view の速度を改善
 	private static final String CREATE_VIEW =
 			  "CREATE OR REPLACE VIEW {0} AS\n"
@@ -93,17 +102,46 @@ public class TrailViewService {
 			// time_from, time_to, the_geom, gid, _orgid 以外のカラムを追加する
 			+ ") t4 INNER JOIN {2} t5\n"
 			+ "ON t4.gid = t5.gid\n";
-	// GeoServer に登録するための仮の view
-	/*
-	private static final String CREATE_DUMMY_VIEW =
-			  "CREATE OR REPLACE VIEW {0} AS\n"
-			+ "SELECT {1} null::bigint _orgid, null::bigint gid, null::timestamp with time zone time_from, null::timestamp with time zone time_to, "
-			+ "		st_geomfromtext('LINESTRING(-180 -90,180 90)', 4326)::geometry(LineString) the_geom\n";
 	*/
-	private static final String CREATE_DUMMY_VIEW =
-			  "CREATE OR REPLACE VIEW {0} AS\n"
-			+ "SELECT {1} null::bigint _orgid, null::bigint gid, null::timestamp with time zone time_from, null::timestamp with time zone time_to, "
-			+ "		null::geometry(LineString, 4326) the_geom WHERE false\n";
+	// 軌跡を、多数の LINESTRING の集まりとして表示する
+	private static final String CREATE_VIEW = """
+			CREATE OR REPLACE VIEW {0} AS
+			SELECT {1}
+				-- １つ前のレコードの time_from を starttime として出力する
+				to_char(lag(t1.time_from, 1, t1.time_to) OVER (PARTITION BY _orgid, td.id ORDER BY time_from), 'YYYY/MM/DD HH24:MI:SS') starttime,
+				-- このレコードの time_from を endtime として出力する
+				to_char(t1.time_from, 'YYYY/MM/DD HH24:MI:SS') endtime,
+				-- 軌跡レイヤの time_to は災害の終了時刻とする（端末位置レイヤの time_to ではない）
+				t1.time_from, td.endtime time_to,
+				-- 別々の地物にするため _orgid を gid と同一にする
+				t1.gid _orgid, t1.gid,
+				-- 隣接する２点を結ぶ LINESTRING を生成する
+				st_makeline(lag(t1.the_geom, 1, t1.the_geom) OVER (PARTITION BY _orgid, td.id ORDER BY time_from), t1.the_geom)::geometry(LINESTRING, 4326) the_geom
+				FROM {2} t1 INNER JOIN (
+					-- track_data と join する
+					SELECT id, starttime,
+						-- null を 'infinity' で置き換える、また同時刻に複数の災害がある場合の対策
+						LEAST(COALESCE(track_data.endtime::timestamp with time zone, 'infinity'), lead(starttime) OVER (ORDER BY starttime) - interval '1 msec') endtime
+					FROM track_data
+					WHERE localgovinfoid = {3}
+					-- 訓練 or 本番？
+					AND trainingplandataid IS {4} NULL
+					AND NOT deleted
+				) td
+				-- time_from が災害の開始～終了に含まれるものを選択
+				ON t1.time_from BETWEEN td.starttime AND td.endtime
+			""";
+	// GeoServer に登録するための仮の view
+	private static final String CREATE_DUMMY_VIEW = """
+			CREATE OR REPLACE VIEW {0} AS
+			SELECT {1}
+				null::text starttime,
+				null::text endtime,
+				null::timestamp with time zone time_from, null::timestamp with time zone time_to,
+				null::bigint _orgid, null::bigint gid,
+				null::geometry(LineString, 4326) the_geom
+			WHERE false
+		""";
 	private static final String INSERT_GEOMETRYTYPE = "INSERT INTO _geometry_type VALUES (?,?)";
 	private static final String CREATE_TABLE = "CREATE TABLE {0} (gid bigint)";
 
@@ -194,6 +232,18 @@ public class TrailViewService {
 			viewLayerInfo.name = layerInfo.name + lang.__("(trail)");
 			mapDB.insertLayerInfo(viewLayerInfo);
 
+			// 「通過開始」「通過終了」の属性を追加する
+			for (String[] attr : new String[][] {{"starttime", lang.__("通過開始")}, {"endtime", lang.__("通過終了")}}) {
+				AttrInfo attrInfo = new AttrInfo(attr[0], attr[1], AttrInfo.STATUS_DEFAULT, 20, 0, AttrInfo.DATATYPE_DATETIME, "", true);
+				mapDB.insertAttrInfo(viewLayerInfo, attrInfo);
+			}
+			
+			// _view テーブルに登録されている場合は一旦削除する
+			PreparedStatement pstmt = conn.prepareStatement(DELETE_VIEW);
+			pstmt.setString(1, viewLayerId);
+			pstmt.executeUpdate();
+			pstmt.close();
+
 			// veiw が存在する場合は一旦削除する
 			String dropView = MessageFormat.format(DROP_VIEW, viewLayerId);
 			stmt.executeUpdate(dropView);
@@ -223,19 +273,30 @@ public class TrailViewService {
 			MapLayerInfo viewMapLayerInfo = mapLayerInfo.cloneMapLayerInfo();
 			viewMapLayerInfo.layerId = viewLayerId;
 			viewMapLayerInfo.layerName = viewLayerInfo.name;
+			viewMapLayerInfo.attrNameId = "starttime";
 			mapDB.insertMapLayerInfo(mapInfo, viewMapLayerInfo);
 			mapDB.updateMapInfoModified(mapInfo, new Timestamp(System.currentTimeMillis()));
 			mapDB.updateLayerInfo(viewLayerInfo);
 
 			// _geometry_type 追加
-			PreparedStatement pstmt = conn.prepareStatement(INSERT_GEOMETRYTYPE);
+			pstmt = conn.prepareStatement(INSERT_GEOMETRYTYPE);
 			pstmt.setString(1, viewLayerId);
-			pstmt.setString(2,  "LINESTRING");
+			pstmt.setString(2, "LINESTRING");
 			pstmt.executeUpdate();
 			pstmt.close();
 
 			//　_grouplayer 追加
 			LayerGroupInfo.insert(mapInfo.communityId, mapInfo.groupId, viewLayerId, LayerGroupInfo.SHARE_ALL);
+
+			// _view テーブルに追加
+			pstmt = conn.prepareStatement(INSERT_VIEW);
+			pstmt.setInt(1, mapInfo.communityId);
+			pstmt.setString(2, viewLayerId);
+			pstmt.setString(3, layerId);
+			pstmt.setInt(4, ViewInfo.ViewType.NORMAL.value());
+			pstmt.setInt(5, mapInfo.userId);
+			pstmt.executeUpdate();
+			pstmt.close();
 
 			// 0 行を返す仮の view を作成する（正式の view は登録に時間がかかりタイムアウトすることがあるため）
 			String emptyView = MessageFormat.format(CREATE_DUMMY_VIEW.replace("'", "''"), viewLayerId, selectList);
@@ -315,6 +376,16 @@ public class TrailViewService {
 			// 仮の view を削除
 			try {
 				stmt.executeUpdate(MessageFormat.format(DROP_VIEW, viewLayerId));
+			} catch (Exception e) {
+				logger.error("", e);
+			}
+
+			// _view テーブルから削除
+			try {
+				PreparedStatement pstmt = conn.prepareStatement(DELETE_VIEW);
+				pstmt.setString(1, viewLayerId);
+				pstmt.executeUpdate();
+				pstmt.close();
 			} catch (Exception e) {
 				logger.error("", e);
 			}

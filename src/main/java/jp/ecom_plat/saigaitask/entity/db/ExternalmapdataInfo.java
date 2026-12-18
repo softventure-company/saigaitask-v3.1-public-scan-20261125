@@ -160,27 +160,27 @@ public class ExternalmapdataInfo implements Serializable {
     @Transient
     public GeotifflayerInfo geotifflayerInfo;
     
-    public static ExternalmapdataInfo valueOf(net.sf.json.JSONObject record) {
+    public static ExternalmapdataInfo valueOf(org.json.JSONObject record) {
 		try {
 			ExternalmapdataInfo externalmapdataInfo = new ExternalmapdataInfo();
-			externalmapdataInfo.closed = record.containsKey("closed") ? record.getBoolean("closed") : null;
-			externalmapdataInfo.visible = record.containsKey("visible") ? record.getBoolean("visible") : null;
-			externalmapdataInfo.searchable = record.containsKey("searchable") ? record.getBoolean("searchable") : null;
-			externalmapdataInfo.name = record.containsKey("name") ? record.getString("name") : null;
-			externalmapdataInfo.metadataid = record.containsKey("metadataid") ? record.getString("metadataid") : null;
-			externalmapdataInfo.ckanresourceid = record.containsKey("ckanresourceid") ? record.getString("ckanresourceid") : null;
+			externalmapdataInfo.closed = record.has("closed") ? record.getBoolean("closed") : null;
+			externalmapdataInfo.visible = record.has("visible") ? record.getBoolean("visible") : null;
+			externalmapdataInfo.searchable = record.has("searchable") ? record.getBoolean("searchable") : null;
+			externalmapdataInfo.name = record.has("name") ? record.getString("name") : null;
+			externalmapdataInfo.metadataid = record.has("metadataid") ? record.getString("metadataid") : null;
+			externalmapdataInfo.ckanresourceid = record.has("ckanresourceid") ? record.getString("ckanresourceid") : null;
 
-			externalmapdataInfo.layerparent = record.containsKey("layerparent") ? record.getLong("layerparent") : null;
-			externalmapdataInfo.attribution = record.containsKey("attribution") ? record.getString("attribution") : null;
-			externalmapdataInfo.layeropacity = record.containsKey("layeropacity") ? (Double)record.getDouble("layeropacity") : null;
-			externalmapdataInfo.wmscapsurl = record.containsKey("wmscapsurl") ? record.getString("wmscapsurl") : null;
-			externalmapdataInfo.wmsurl = record.containsKey("wmsurl") ? record.getString("wmsurl") : null;
-			externalmapdataInfo.wmsformat = record.containsKey("wmsformat") ? record.getString("wmsformat") : null;
-			externalmapdataInfo.wmslegendurl = record.containsKey("wmslegendurl") ? record.getString("wmslegendurl") : null;
-			externalmapdataInfo.wmsfeatureurl = record.containsKey("wmsfeatureurl") ? record.getString("wmsfeatureurl") : null;
-			externalmapdataInfo.featuretypeid = record.containsKey("featuretypeid") ? record.getString("featuretypeid") : null;
-			externalmapdataInfo.layerdescription = record.containsKey("layerdescription") ? record.getString("layerdescription") : null;
-			externalmapdataInfo.apikey = record.containsKey("apikey") ? record.getString("apikey") : null;
+			externalmapdataInfo.layerparent = record.has("layerparent") ? record.getLong("layerparent") : null;
+			externalmapdataInfo.attribution = record.has("attribution") ? record.getString("attribution") : null;
+			externalmapdataInfo.layeropacity = record.has("layeropacity") ? (Double)record.getDouble("layeropacity") : null;
+			externalmapdataInfo.wmscapsurl = record.has("wmscapsurl") ? record.getString("wmscapsurl") : null;
+			externalmapdataInfo.wmsurl = record.has("wmsurl") ? record.getString("wmsurl") : null;
+			externalmapdataInfo.wmsformat = record.has("wmsformat") ? record.getString("wmsformat") : null;
+			externalmapdataInfo.wmslegendurl = record.has("wmslegendurl") ? record.getString("wmslegendurl") : null;
+			externalmapdataInfo.wmsfeatureurl = record.has("wmsfeatureurl") ? record.getString("wmsfeatureurl") : null;
+			externalmapdataInfo.featuretypeid = record.has("featuretypeid") ? record.getString("featuretypeid") : null;
+			externalmapdataInfo.layerdescription = record.has("layerdescription") ? record.getString("layerdescription") : null;
+			externalmapdataInfo.apikey = record.has("apikey") ? record.getString("apikey") : null;
 
 			// GeoTIFFレイヤ情報の場合はエンティティをセットする
 			String key = "geotifflayerinfoid";
@@ -192,7 +192,7 @@ public class ExternalmapdataInfo implements Serializable {
 			}
 
 			return externalmapdataInfo;
-		} catch (net.sf.json.JSONException e) {
+		} catch (org.json.JSONException e) {
 			e.printStackTrace();
 		}
 		return null;

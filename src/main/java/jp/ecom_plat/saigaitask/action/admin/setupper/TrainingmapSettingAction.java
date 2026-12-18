@@ -67,7 +67,7 @@ import jp.ecom_plat.saigaitask.service.db.TracktableInfoService;
 import jp.ecom_plat.saigaitask.service.ecommap.LayerService;
 import jp.ecom_plat.saigaitask.service.ecommap.MapService;
 import jp.ecom_plat.saigaitask.util.SaigaiTaskDBLang;
-import net.sf.json.JSONObject;
+import org.json.JSONObject;
 
 /**
  * 自治体セットアッパーの訓練マップ設定アクション

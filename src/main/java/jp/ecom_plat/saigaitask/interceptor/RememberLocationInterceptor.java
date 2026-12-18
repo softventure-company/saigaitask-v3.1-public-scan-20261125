@@ -14,7 +14,7 @@ import org.springframework.web.servlet.ModelAndView;
 
 import jp.ecom_plat.saigaitask.dto.LoginDataDto;
 import jp.ecom_plat.saigaitask.util.SpringContext;
-import net.sf.json.JSONObject;
+import org.json.JSONObject;
 
 /**
  * 地図画面の表示状態を保持するインターセプタ
@@ -44,7 +44,7 @@ public class RememberLocationInterceptor implements  HandlerInterceptor  {
 								// 次回の地図表示に利用するため、セッションに保存
 								LoginDataDto loginDataDto = SpringContext.getApplicationContext().getBean(LoginDataDto.class);
 								if(loginDataDto!=null) {
-									loginDataDto.setLocation(JSONObject.fromObject(location));
+									loginDataDto.setLocation(new JSONObject(location));
 								}
 								// remove cookie
 								cookie.setMaxAge(0);
