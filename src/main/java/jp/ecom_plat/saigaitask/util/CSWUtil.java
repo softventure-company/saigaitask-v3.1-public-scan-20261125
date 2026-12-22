@@ -1537,10 +1537,10 @@ public class CSWUtil {
     	try {
 	    	// SSRF対策: 接続前にURIスキーム(http/https)を検証する
 	    	URL urlobj = UrlSchemeValidator.toHttpUrl(wmsCapsUrl);
-	        urlcon = (HttpURLConnection)urlobj.openConnection();
-	        urlcon.setUseCaches(false);
+	    	// SSRF対策: 接続先ホストの検証、リダイレクトの追従は HttpUtil.openFollowing で行う
+	        urlcon = HttpUtil.openFollowing(urlobj, "GET", null, null, false,
+	        		HttpUtil.DEFAULT_CONNECT_TIMEOUT, HttpUtil.DEFAULT_READ_TIMEOUT);
 	        urlcon.setDefaultUseCaches(false);
-	        urlcon.setInstanceFollowRedirects(true);
 	        httpstatus = urlcon.getResponseCode();
     	}
 	    catch (Exception e) {

@@ -13,6 +13,7 @@ import java.net.HttpURLConnection;
 import java.net.MalformedURLException;
 import java.net.URL;
 import java.util.Enumeration;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -33,7 +34,7 @@ import jp.ecom_plat.saigaitask.entity.db.ExternalmapdataInfo;
 import jp.ecom_plat.saigaitask.form.page.map.WmsAuthForm;
 import jp.ecom_plat.saigaitask.service.db.AuthorizationInfoService;
 import jp.ecom_plat.saigaitask.service.db.ExternalmapdataInfoService;
-import jp.ecom_plat.saigaitask.util.UrlSchemeValidator;
+import jp.ecom_plat.saigaitask.util.HttpUtil;
 
 /**
  * eコミのWMSAuthに相当するアクションクラスです.
@@ -147,19 +148,13 @@ public class ExternalWmsAuthAction extends AbstractAction {
 		try {
 			//<div lang="ja">コネクション取得</div>
 			//<div lang="en">Get connection</div>
-			// SSRF対策: 接続前にURIスキーム(http/https)を検証する
-			UrlSchemeValidator.checkHttpUrl(url);
-			httpConnection = (HttpURLConnection) url.openConnection();
-			httpConnection.setAllowUserInteraction(false);
-			httpConnection.setDoOutput(false);
-			httpConnection.setDoInput(true);
-			httpConnection.setUseCaches(false);
 			int timeout = 5 * 1000;
-			httpConnection.setConnectTimeout(timeout);
-			httpConnection.setReadTimeout(timeout);
+			Map<String, String> requestHeaders = new HashMap<String, String>();
 			if(!authorizationHeader.equals("")){
-				httpConnection.setRequestProperty("Authorization", authorizationHeader);
+				requestHeaders.put("Authorization", authorizationHeader);
 			}
+			// SSRF対策: URIスキームと接続先ホストの検証、リダイレクトの追従は HttpUtil.openFollowing で行う
+			httpConnection = HttpUtil.openFollowing(url, "GET", requestHeaders, null, false, timeout, timeout);
 
 			// Content-Type, Content-Disposition などのヘッダーを設定
 			for(Map.Entry<String, List<String>> entry : httpConnection.getHeaderFields().entrySet()) {

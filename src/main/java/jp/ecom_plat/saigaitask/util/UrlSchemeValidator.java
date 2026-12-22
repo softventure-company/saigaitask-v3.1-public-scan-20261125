@@ -20,8 +20,8 @@ import java.util.regex.Pattern;
  * 許可されていないスキーム({@code file:} {@code jar:} {@code netdoc:} 等)の場合は
  * {@link MalformedURLException} をスローし、接続を行わない。</p>
  *
- * <p>本クラスは URI スキームのみを検証する。接続先ホストの許可リストや
- * IP アドレス(プライベートアドレス等)の検証は行わない。</p>
+ * <p>本クラスは URI スキームのみを検証する。接続先ホストの IP アドレス
+ * (プライベートアドレス等)の検証は {@link OutboundHostValidator} で行う。</p>
  */
 public final class UrlSchemeValidator {
 

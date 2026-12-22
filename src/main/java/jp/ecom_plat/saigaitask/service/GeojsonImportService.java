@@ -120,6 +120,8 @@ import jp.ecom_plat.saigaitask.util.Config;
 import jp.ecom_plat.saigaitask.util.SaigaiTaskDBLang;
 import jp.ecom_plat.saigaitask.util.SaigaiTaskLangUtils;
 import jp.ecom_plat.saigaitask.util.SpringContext;
+import jp.ecom_plat.saigaitask.util.HttpUtil;
+import jp.ecom_plat.saigaitask.util.OutboundHostValidator;
 import jp.ecom_plat.saigaitask.util.UrlSchemeValidator;
 
 @org.springframework.stereotype.Service
@@ -959,11 +961,7 @@ public class GeojsonImportService {
 			try {
 				// SSRF対策: 接続前にURIスキーム(http/https)を検証する
 				URL urlobj = UrlSchemeValidator.toHttpUrl(url);
-				urlcon = (HttpURLConnection)urlobj.openConnection();
-				urlcon.setUseCaches(false);
-				urlcon.setDefaultUseCaches(false);
-				urlcon.setInstanceFollowRedirects(true);
-				urlcon.setRequestMethod("GET");
+				Map<String, String> requestHeaders = new HashMap<String, String>();
 
 				// BASIC 認証
 				String basicAuth = Config.getString(geojsonimportInfo.getLocalgovinfoid() + ".GEOJSON_IMPORT_BASICAUTH");
@@ -974,12 +972,16 @@ public class GeojsonImportService {
 						String[] userPassUrl = userPassUrls.split("@");
 						if (url.startsWith(userPassUrl[1])) {
 							String auth = Base64.getEncoder().encodeToString((userPassUrl[0]).getBytes(StandardCharsets.UTF_8));
-							urlcon.setRequestProperty("Authorization", "Basic " + auth);
+							requestHeaders.put("Authorization", "Basic " + auth);
 							break;
 						}
 					}
 				}
 
+				// SSRF対策: 接続先ホストの検証、リダイレクトの追従は HttpUtil.openFollowing で行う
+				urlcon = HttpUtil.openFollowing(urlobj, "GET", requestHeaders, null, false,
+						HttpUtil.DEFAULT_CONNECT_TIMEOUT, HttpUtil.DEFAULT_READ_TIMEOUT);
+				urlcon.setDefaultUseCaches(false);
 				httpstatus = urlcon.getResponseCode();
 				StringBuilder sb = new StringBuilder();
 				String line;
@@ -1121,7 +1123,10 @@ public class GeojsonImportService {
 		 * @throws Sip4dUploadException
 		 */
 		protected FTPClient connectFtp(String ftpHost, int ftpPort) throws SocketException, IOException, GeojsonImportException {
+			// SSRF対策: 接続前に接続先ホストを検証する
+			OutboundHostValidator.checkHost(ftpHost);
 			FTPClient ftp = new FTPClient();
+			ftp.setRemoteVerificationEnabled(true); // データ接続の接続元IPを検証する(既定値と同じ)
 			ftp.setConnectTimeout(60000);
 			ftp.connect(ftpHost, ftpPort < 0 ? 21 : ftpPort);
 			if (!FTPReply.isPositiveCompletion(ftp.getReplyCode())) {
@@ -1143,7 +1148,10 @@ public class GeojsonImportService {
 		 * @throws Sip4dUploadException
 		 */
 		private FTPClient connectFtps(String ftpHost, int ftpPort) throws SocketException, IOException, GeojsonImportException {
+			// SSRF対策: 接続前に接続先ホストを検証する
+			OutboundHostValidator.checkHost(ftpHost);
 			FTPSClient ftps = new FTPSClient("TLS", false);
+			ftps.setRemoteVerificationEnabled(true); // データ接続の接続元IPを検証する(既定値と同じ)
 			ftps.setConnectTimeout(60000);
 			try {
 				ftps.connect(ftpHost, ftpPort < 0 ? 21 : ftpPort);
@@ -1195,6 +1203,8 @@ public class GeojsonImportService {
 				if (userPass == null) {
 					throw new GeojsonImportException(lang.__("Unable to get SFTP user"));
 				}
+				// SSRF対策: 接続前に接続先ホストを検証する
+				OutboundHostValidator.checkHost(sftpHost);
 				Session session = jsch.getSession(userPass[0], sftpHost, sftpPort);
 
 				// known_hosts のチェックをスキップ

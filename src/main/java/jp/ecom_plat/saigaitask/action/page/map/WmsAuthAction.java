@@ -63,8 +63,8 @@ import jp.ecom_plat.saigaitask.action.AbstractAction;
 import jp.ecom_plat.saigaitask.dto.FilterDto;
 import jp.ecom_plat.saigaitask.form.page.map.WmsAuthForm;
 import jp.ecom_plat.saigaitask.util.Config;
+import jp.ecom_plat.saigaitask.util.HttpUtil;
 import jp.ecom_plat.saigaitask.util.TimeUtil;
-import jp.ecom_plat.saigaitask.util.UrlSchemeValidator;
 import jp.ecom_plat.saigaitask.util.WMSUtil;
 
 /**
@@ -318,13 +318,9 @@ public class WmsAuthAction extends AbstractAction {
 		try {
 			//<div lang="ja">コネクション取得</div>
 			//<div lang="en">Get connection</div>
-			// SSRF対策: 接続前にURIスキーム(http/https)を検証する
-			UrlSchemeValidator.checkHttpUrl(url);
-			httpConnection = (HttpURLConnection) url.openConnection();
-			httpConnection.setAllowUserInteraction(false);
-			httpConnection.setDoOutput(false);
-			httpConnection.setDoInput(true);
-			httpConnection.setUseCaches(false);
+			// SSRF対策: URIスキームと接続先ホストの検証、リダイレクトの追従は HttpUtil.openFollowing で行う
+			httpConnection = HttpUtil.openFollowing(url, "GET", null, null, false,
+					HttpUtil.DEFAULT_CONNECT_TIMEOUT, HttpUtil.DEFAULT_READ_TIMEOUT);
 
 			// Content-Type, Content-Disposition などのヘッダーを設定
 			for(Map.Entry<String, List<String>> entry : httpConnection.getHeaderFields().entrySet()) {
