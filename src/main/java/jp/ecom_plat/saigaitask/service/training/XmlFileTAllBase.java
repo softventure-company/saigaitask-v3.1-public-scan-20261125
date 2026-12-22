@@ -262,9 +262,8 @@ public class XmlFileTAllBase extends XmlFileBase{
 		String strXsltTemplFile = this.getXmlXsltFilePath(this.iFileType);
 		XmlFileEditHelper.outputLog("fileToJsonData-------------------2");
 
-		SAXBuilder builder = SecureXml.newSAXBuilder();
-		docXml = builder.build(new File(xmlFile));
-		Document docXslt = builder.build(new File(strXsltTemplFile));
+		docXml = SecureXml.build(new File(xmlFile));
+		Document docXslt = SecureXml.build(new File(strXsltTemplFile));
 
 		Element elXsltRoot = docXslt.getRootElement();
 		Element elTemplate = elXsltRoot.getChild("template", NAMESPACE_XSLS);

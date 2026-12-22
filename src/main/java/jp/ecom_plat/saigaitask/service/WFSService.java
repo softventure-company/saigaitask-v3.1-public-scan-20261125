@@ -33,7 +33,6 @@ import org.jdom2.Document;
 import org.jdom2.Element;
 import org.jdom2.Namespace;
 import org.jdom2.input.JDOMParseException;
-import org.jdom2.input.SAXBuilder;
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -166,9 +165,7 @@ public class WFSService {
 					is = conn.getInputStream();
 
 					// 結果の XML を解析する
-					SAXBuilder builder = SecureXml.newSAXBuilder();
-					builder.setFeature("http://apache.org/xml/features/allow-java-encodings", true);
-					Document jdoc = builder.build(is);
+					Document jdoc = SecureXml.build(is, true);
 					root = jdoc.getRootElement().detach();
 					if (!root.getNamespace().equals(NAMESPACE_WFS) || !root.getName().equals("WFS_Capabilities"))
 						throw new JDOMParseException("", null);
@@ -460,9 +457,7 @@ public class WFSService {
 			is2 = conn2.getInputStream();
 
 			// 結果の XML を解析する
-	    	SAXBuilder builder = SecureXml.newSAXBuilder();
-			builder.setFeature("http://apache.org/xml/features/allow-java-encodings", true);
-			Document jdoc = builder.build(is2);
+			Document jdoc = SecureXml.build(is2, true);
 			root2 = jdoc.getRootElement().detach();
 			if (!root2.getNamespace().equals(NAMESPACE_WFS) || !root2.getName().equals("FeatureCollection"))
 				throw new JDOMParseException("", null);
@@ -533,9 +528,7 @@ public class WFSService {
 			is = conn.getInputStream();
 
 			// 結果の XML を解析する
-	    	SAXBuilder builder = SecureXml.newSAXBuilder();
-			builder.setFeature("http://apache.org/xml/features/allow-java-encodings", true);
-			Document jdoc = builder.build(is);
+			Document jdoc = SecureXml.build(is, true);
 			root = jdoc.getRootElement().detach();
 			if (!root.getNamespace().equals(NAMESPACE_WFS) || !root.getName().equals("FeatureCollection"))
 				throw new JDOMParseException("", null);

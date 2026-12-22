@@ -8,7 +8,6 @@ import org.jdom2.Document;
 import org.jdom2.Element;
 import org.jdom2.JDOMException;
 import org.jdom2.Namespace;
-import org.jdom2.input.SAXBuilder;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 @jp.ecom_plat.saigaitask.action.RequestScopeController
@@ -25,8 +24,7 @@ public class SoboUtil {
 	 * @throws IOException
 	 */
 	public static AtomFeed parseAtom(InputStream is, Long atomId) throws JDOMException, IOException {
-		SAXBuilder saxBuilder = SecureXml.newSAXBuilder();
-	 	Document doc = saxBuilder.build(is);
+	 	Document doc = SecureXml.build(is);
 	 	Element feed = doc.getRootElement();
 		AtomFeed atomFeed = new AtomFeed();
 		atomFeed.title = feed.getChildText("title", nsAtom);

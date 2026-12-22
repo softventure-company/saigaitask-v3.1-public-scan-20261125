@@ -976,7 +976,7 @@ public class MeteoricEarthQuakeService extends BaseService{
 
 		try {
 			// ファイルの読み込み
-			Document doc = SecureXml.newSAXBuilder().build( fileXml );
+			Document doc = SecureXml.build( fileXml );
 			Element elRoot = doc.getRootElement();
 
 			//空間名リスト作成

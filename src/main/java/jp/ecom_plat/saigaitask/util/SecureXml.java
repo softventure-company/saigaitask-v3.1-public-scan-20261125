@@ -6,7 +6,10 @@
 package jp.ecom_plat.saigaitask.util;
 
 import java.io.File;
+import java.io.FileInputStream;
+import java.io.IOException;
 import java.io.InputStream;
+import java.io.Reader;
 import java.io.StringReader;
 import java.util.concurrent.atomic.AtomicBoolean;
 
@@ -20,6 +23,8 @@ import javax.xml.transform.sax.SAXSource;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.jdom2.Document;
+import org.jdom2.JDOMException;
 import org.jdom2.input.SAXBuilder;
 import org.xml.sax.EntityResolver;
 import org.xml.sax.InputSource;
@@ -75,6 +80,86 @@ public final class SecureXml {
 		builder.setFeature(XMLConstants.FEATURE_SECURE_PROCESSING, true);
 		builder.setEntityResolver(NO_EXTERNAL_ENTITY_RESOLVER);
 		return builder;
+	}
+
+	/**
+	 * InputStream の XML を XXE 対策済みで解析する.
+	 * @param in 入力XMLストリーム(クローズは呼出側で行う)
+	 * @return 解析結果の Document
+	 * @throws JDOMException XML の解析失敗
+	 * @throws IOException 入力の読込失敗
+	 */
+	public static Document build(InputStream in) throws JDOMException, IOException {
+		return build(in, false);
+	}
+
+	/**
+	 * InputStream の XML を XXE 対策済みで解析する.
+	 * @param in 入力XMLストリーム(クローズは呼出側で行う)
+	 * @param allowJavaEncodings XML 宣言で Java のエンコーディング名を許可する場合 true
+	 * @return 解析結果の Document
+	 * @throws JDOMException XML の解析失敗
+	 * @throws IOException 入力の読込失敗
+	 */
+	public static Document build(InputStream in, boolean allowJavaEncodings) throws JDOMException, IOException {
+		SAXBuilder builder = new SAXBuilder();
+		// パーサの生成・安全設定・解析を同一メソッド内で完結させる(安全設定は newSAXBuilder() と同じ)
+		builder.setFeature("http://xml.org/sax/features/external-general-entities", false);
+		builder.setFeature("http://xml.org/sax/features/external-parameter-entities", false);
+		builder.setFeature("http://apache.org/xml/features/nonvalidating/load-external-dtd", false);
+		builder.setFeature(XMLConstants.FEATURE_SECURE_PROCESSING, true);
+		builder.setEntityResolver(NO_EXTERNAL_ENTITY_RESOLVER);
+		if (allowJavaEncodings) {
+			builder.setFeature("http://apache.org/xml/features/allow-java-encodings", true);
+		}
+		return builder.build(in);
+	}
+
+	/**
+	 * XML ファイルを XXE 対策済みで解析する.
+	 * @param file 入力XMLファイル
+	 * @return 解析結果の Document
+	 * @throws JDOMException XML の解析失敗
+	 * @throws IOException ファイルの読込失敗
+	 */
+	public static Document build(File file) throws JDOMException, IOException {
+		try (InputStream in = new FileInputStream(file)) {
+			return build(in);
+		}
+	}
+
+	/**
+	 * Reader の XML を XXE 対策済みで解析する.
+	 * @param reader 入力XML(クローズは呼出側で行う)
+	 * @return 解析結果の Document
+	 * @throws JDOMException XML の解析失敗
+	 * @throws IOException 入力の読込失敗
+	 */
+	public static Document build(Reader reader) throws JDOMException, IOException {
+		return build(reader, false);
+	}
+
+	/**
+	 * Reader の XML を XXE 対策済みで解析する.
+	 * @param reader 入力XML(クローズは呼出側で行う)
+	 * @param ignoreWhitespace 要素間の空白・要素内容の空白を無視する場合 true
+	 * @return 解析結果の Document
+	 * @throws JDOMException XML の解析失敗
+	 * @throws IOException 入力の読込失敗
+	 */
+	public static Document build(Reader reader, boolean ignoreWhitespace) throws JDOMException, IOException {
+		SAXBuilder builder = new SAXBuilder();
+		// パーサの生成・安全設定・解析を同一メソッド内で完結させる(安全設定は newSAXBuilder() と同じ)
+		builder.setFeature("http://xml.org/sax/features/external-general-entities", false);
+		builder.setFeature("http://xml.org/sax/features/external-parameter-entities", false);
+		builder.setFeature("http://apache.org/xml/features/nonvalidating/load-external-dtd", false);
+		builder.setFeature(XMLConstants.FEATURE_SECURE_PROCESSING, true);
+		builder.setEntityResolver(NO_EXTERNAL_ENTITY_RESOLVER);
+		if (ignoreWhitespace) {
+			builder.setIgnoringBoundaryWhitespace(true);
+			builder.setIgnoringElementContentWhitespace(true);
+		}
+		return builder.build(reader);
 	}
 
 	/**
