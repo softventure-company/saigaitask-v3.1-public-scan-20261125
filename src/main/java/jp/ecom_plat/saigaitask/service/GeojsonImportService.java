@@ -1470,8 +1470,8 @@ public class GeojsonImportService {
 				}
 				sip4dLayerName = layerName;
 
-				// 既存のレイヤと区別するために、レイヤ名に【追加】を付与する（SIP4D-ZIP-MAP の場合は除外）
-				if (geojsonimportInfo.geojsonimportinfoid == null)
+				// 既存のレイヤと区別するために、レイヤ名に【追加】を付与する（SIP4D-ZIP-MAP の場合と Kafka の場合は除外）
+				if (geojsonimportInfo.geojsonimportinfoid == null && !layerPublish)
 					layerName = lang.__("【追加】") + layerName;
 
 				Set<String> geomTypeSet = new HashSet<String>();

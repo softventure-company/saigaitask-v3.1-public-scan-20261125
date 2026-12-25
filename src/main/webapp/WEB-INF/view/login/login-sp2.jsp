@@ -37,31 +37,13 @@
 
       <%-- トップ画面 --%>
   	  <div id="sp2-page-top" class="sp2-page-div">
-	    <%-- 20261007 SV UPDATE START --%>
-	    <%-- <div class="sp2-title">Xedge 簡易入力サイト</div> --%>
-	    <div class="sp2-title">メニュー</div>
-	    <%-- 20261007 UPDATE END --%>
+	    <div class="sp2-title">Xedge 簡易入力サイト</div>
         <input type="button" id="sp2-hajimeru" class="sp2-button" value="はじめる">
-        <%-- 20261007 SV UPDATE START --%>
-        <%--
         <div>
           <div class="sp2-small-title">情報提供先</div>
           <p class="sp2-text1">久留米 市民の会</p>
         </div>
-        --%>
-        <div class="sp2-links">
-          <c:if test="${not empty INFO_URL}">
-            <a class="sp2-link" href="${f:h(INFO_URL)}" target="_blank" rel="noopener">情報提供先一覧</a>
-          </c:if>
-        </div>
-        <%-- 20261007 UPDATE END --%>
       </div>
-      <%-- 20261007 SV ADD START --%>
-      <%-- ヘルプ（ブラウザの位置情報・写真の許可などの説明ページ） --%>
-      <c:if test="${not empty HELP_URL}">
-        <a class="sp2-help" href="${f:h(HELP_URL)}" target="_blank" rel="noopener">&#128295; ヘルプ</a>
-      </c:if>
-      <%-- 20261007 ADD END --%>
 
       <form:form modelAttribute="loginForm">
 	    <form:hidden path="currenttab" value="0" id="currenttab" />

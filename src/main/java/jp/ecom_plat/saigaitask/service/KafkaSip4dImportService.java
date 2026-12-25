@@ -172,43 +172,50 @@ public class KafkaSip4dImportService  implements ApplicationRunner{
 								record.offset()
 							);
 							JSONObject json = new JSONObject(record.value());
-	
+
+							// type が "sip4d-zip" でない場合は処理しない
+							String type = json.optString("type");
+							System.out.println("Kafka message received: type=" + type);
+							if (!"sip4d-zip".equals(type))
+								continue;
+
 							// Kafkaレイヤ情報テーブル検索
 							List<KafkalayerInfo> kafkalayerInfos = kafkalayerInfoService.findByValid();
 							if (kafkalayerInfos.isEmpty())
 								continue;
 	
 							// javascript で JSON を処理するための GraalVM の準備
-							Context context = Context.create("js");
-							context.getBindings("js").putMember("topic", record.topic());
-							context.getBindings("js").putMember("key", record.key());
-							context.getBindings("js").putMember("json", record.value());
-							context.eval("js", "var json = JSON.parse(json);");
-	
-							for (KafkalayerInfo kafkalayerInfo : kafkalayerInfos) {
-								try {
-	
-									// 自治体ID と topic が一致するか確認する
-									Set<String> topics = localgovinfoidToTopics.get(kafkalayerInfo.localgovinfoid);
-									if (topics == null || !topics.contains(record.topic()))
-										continue;
-	
-									// 配信対象の場合のみ処理する
-									String filterExpr = kafkalayerInfo.filterexpr;;
-									if (!StringUtils.isEmpty(filterExpr)) {
-										Value result = context.eval("js", filterExpr);
-										if (result.isNull() ||
-												result.isBoolean() && !result.asBoolean() ||
-												result.isString() && StringUtils.isEmpty(result.asString()) ||
-												result.isNumber() && result.asInt() == 0)
+							try (Context context = Context.create("js")) {
+								context.getBindings("js").putMember("topic", record.topic());
+								context.getBindings("js").putMember("key", record.key());
+								context.getBindings("js").putMember("json", record.value());
+								context.eval("js", "var json = JSON.parse(json);");
+		
+								for (KafkalayerInfo kafkalayerInfo : kafkalayerInfos) {
+									try {
+		
+										// 自治体ID と topic が一致するか確認する
+										Set<String> topics = localgovinfoidToTopics.get(kafkalayerInfo.localgovinfoid);
+										if (topics == null || !topics.contains(record.topic()))
 											continue;
+		
+										// 配信対象の場合のみ処理する
+										String filterExpr = kafkalayerInfo.filterexpr;;
+										if (!StringUtils.isEmpty(filterExpr)) {
+											Value result = context.eval("js", filterExpr);
+											if (result.isNull() ||
+													result.isBoolean() && !result.asBoolean() ||
+													result.isString() && StringUtils.isEmpty(result.asString()) ||
+													result.isNumber() && result.asInt() == 0)
+												continue;
+										}
+		
+										// SIP4D-ZIP の登録処理
+										processRecord(kafkalayerInfo, json);
+		
+									} catch (Exception e) {
+										logger.error("KafkaSip4dImportService error", e);
 									}
-	
-									// SIP4D-ZIP の登録処理
-									processRecord(kafkalayerInfo, json);
-	
-								} catch (Exception e) {
-									logger.error("KafkaSip4dImportService error", e);
 								}
 							}
 						}
@@ -229,84 +236,86 @@ public class KafkaSip4dImportService  implements ApplicationRunner{
 	private void processRecord(KafkalayerInfo kafkalayerInfo, JSONObject json) throws Exception {
 
 		// javascript で JSON を処理するための GraalVM の準備
-		Context context = Context.create("js");
-		context.getBindings("js").putMember("json", json.toString());
-		context.eval("js", "var json = JSON.parse(json);");
-
-		// ttid
-		Value result = context.eval("js", kafkalayerInfo.ttid);
-		String ttid = result.asString();
-		String resourceId = "kafka:" + ttid;
-
-		// SIP4D-ZIP をダウンロードする URL
-		result = context.eval("js", kafkalayerInfo.downloadurl);
-		String downloadUrl = result.asString();
-
-		// geojonimort_info を検索する
-		BeanMap conditions = new BeanMap();
-		conditions.put(GeojsonimportInfoNames.resourceid().toString(), resourceId);
-		conditions.put(GeojsonimportInfoNames.valid().toString(), true);
-		List<GeojsonimportInfo> geojsonimportInfoList = geojsonimportInfoService.findByCondition(conditions);
-		GeojsonimportInfo geojsonimportInfo = null;
-
-		// FTP の場合はユーザ名とパスワードを取得する
-		String[] userPass = null;
-		if (downloadUrl.startsWith("ftp://")) {
-			userPass = geojsonImportService.getFtpUserPassword(kafkalayerInfo.localgovinfoid, downloadUrl, "GEOJSON_IMPORT_FTPUSERPASSWORD");
-		}
-
-		// 存在する場合は更新
-		if (!geojsonimportInfoList.isEmpty()) {
-			geojsonimportInfo = geojsonimportInfoList.get(0);
-			geojsonimportInfo.url = downloadUrl;
-			geojsonimportInfo.importmode = kafkalayerInfo.importmode;
-			geojsonimportInfo.lastmodified = null;
-			if (userPass != null) {
-				geojsonimportInfo.ftpuser = userPass[0];
-				geojsonimportInfo.ftppassword = userPass[1];
+		try (Context context = Context.create("js")) {
+			context.getBindings("js").putMember("json", json.toString());
+			context.eval("js", "var json = JSON.parse(json);");
+	
+			// ttid
+			Value result = context.eval("js", kafkalayerInfo.ttid);
+			String ttid = result.asString();
+			String resourceId = "kafka:" + ttid;
+			System.out.println("Kafka sip4d-zip: ttid=" + ttid);
+	
+			// SIP4D-ZIP をダウンロードする URL
+			result = context.eval("js", kafkalayerInfo.downloadurl);
+			String downloadUrl = result.asString();
+	
+			// geojonimort_info を検索する
+			BeanMap conditions = new BeanMap();
+			conditions.put(GeojsonimportInfoNames.resourceid().toString(), resourceId);
+			conditions.put(GeojsonimportInfoNames.valid().toString(), true);
+			List<GeojsonimportInfo> geojsonimportInfoList = geojsonimportInfoService.findByCondition(conditions);
+			GeojsonimportInfo geojsonimportInfo = null;
+	
+			// FTP の場合はユーザ名とパスワードを取得する
+			String[] userPass = null;
+			if (downloadUrl.startsWith("ftp://")) {
+				userPass = geojsonImportService.getFtpUserPassword(kafkalayerInfo.localgovinfoid, downloadUrl, "GEOJSON_IMPORT_FTPUSERPASSWORD");
 			}
-			geojsonimportInfoService.update(geojsonimportInfo);
-		}
-
-		// 存在しない場合は新規作成
-		else {
-			geojsonimportInfo = new GeojsonimportInfo();
-			geojsonimportInfo.localgovinfoid = kafkalayerInfo.localgovinfoid;
-			geojsonimportInfo.resourcename = "";
-			geojsonimportInfo.resourceid = resourceId;
-			geojsonimportInfo.url = downloadUrl;
-			geojsonimportInfo.flag = 1;
-			geojsonimportInfo.format = GeojsonImportService.FORMAT_SIP4DZIP;;
-			geojsonimportInfo.importmode = kafkalayerInfo.importmode;
-			if (userPass != null) {
-				geojsonimportInfo.ftpuser = userPass[0];
-				geojsonimportInfo.ftppassword = userPass[1];
+	
+			// 存在する場合は更新
+			if (!geojsonimportInfoList.isEmpty()) {
+				geojsonimportInfo = geojsonimportInfoList.get(0);
+				geojsonimportInfo.url = downloadUrl;
+				geojsonimportInfo.importmode = kafkalayerInfo.importmode;
+				geojsonimportInfo.lastmodified = null;
+				if (userPass != null) {
+					geojsonimportInfo.ftpuser = userPass[0];
+					geojsonimportInfo.ftppassword = userPass[1];
+				}
+				geojsonimportInfoService.update(geojsonimportInfo);
 			}
-			geojsonimportInfo.valid = true;
-			geojsonimportInfoService.insert(geojsonimportInfo);
-		}
-
-		LoginDataDto loginDataDto = new LoginDataDto();
-		loginDataDto.setLocalgovinfoid(kafkalayerInfo.localgovinfoid);
-
-		// SIP4D-ZIP の処理を実行する
-		TimerTask timerTask = geojsonImportService.new TimerTask(geojsonimportInfo, null, false);
-		timerTask.setLayerPublish();
-		timerTask.run();
-		/*
-		JSONObject result;
-		result = timerTask.sendHttpRequest(loginDataDto, geojsonimportInfo.url, geojsonimportInfo, null, 0l);
-		if (result.has("error")) {
-			throw new GeojsonImportException(result);
-		}
-		*/
-
-		// Kafka にメタデータを返信する
-		LocalgovInfo localgovInfo = localgovInfoService.findById(kafkalayerInfo.localgovinfoid);
-		String metadata = makeResponseJson(geojsonimportInfo.id, localgovInfo, kafkalayerInfo, json, timerTask.getLayerName(),
-				timerTask.getMetaJson());
-		if (metadata != null) {
-			sendMetaData(null, metadata, KAFKA_PRODUCER_SERVERS, kafkalayerInfo.producertopic);
+	
+			// 存在しない場合は新規作成
+			else {
+				geojsonimportInfo = new GeojsonimportInfo();
+				geojsonimportInfo.localgovinfoid = kafkalayerInfo.localgovinfoid;
+				geojsonimportInfo.resourcename = "";
+				geojsonimportInfo.resourceid = resourceId;
+				geojsonimportInfo.url = downloadUrl;
+				geojsonimportInfo.flag = 1;
+				geojsonimportInfo.format = GeojsonImportService.FORMAT_SIP4DZIP;;
+				geojsonimportInfo.importmode = kafkalayerInfo.importmode;
+				if (userPass != null) {
+					geojsonimportInfo.ftpuser = userPass[0];
+					geojsonimportInfo.ftppassword = userPass[1];
+				}
+				geojsonimportInfo.valid = true;
+				geojsonimportInfoService.insert(geojsonimportInfo);
+			}
+	
+			LoginDataDto loginDataDto = new LoginDataDto();
+			loginDataDto.setLocalgovinfoid(kafkalayerInfo.localgovinfoid);
+	
+			// SIP4D-ZIP の処理を実行する
+			TimerTask timerTask = geojsonImportService.new TimerTask(geojsonimportInfo, null, false);
+			timerTask.setLayerPublish();
+			timerTask.run();
+			/*
+			JSONObject result;
+			result = timerTask.sendHttpRequest(loginDataDto, geojsonimportInfo.url, geojsonimportInfo, null, 0l);
+			if (result.has("error")) {
+				throw new GeojsonImportException(result);
+			}
+			*/
+	
+			// Kafka にメタデータを返信する
+			LocalgovInfo localgovInfo = localgovInfoService.findById(kafkalayerInfo.localgovinfoid);
+			String metadata = makeResponseJson(geojsonimportInfo.id, localgovInfo, kafkalayerInfo, json, timerTask.getLayerName(),
+					timerTask.getMetaJson());
+			if (metadata != null) {
+				sendMetaData(null, metadata, KAFKA_PRODUCER_SERVERS, kafkalayerInfo.producertopic);
+			}
 		}
 	}
 
@@ -382,24 +391,28 @@ public class KafkaSip4dImportService  implements ApplicationRunner{
 		}
 		
 		// javascript で JSON を処理するための GraalVM の準備
-		Context context = Context.create("js");
-		context.getBindings("js").putMember("json", json.toString());
-		context.getBindings("js").putMember("metaJsonStr", metaJsonStr);
-		context.getBindings("js").putMember("wmsUrl", wms.toString());
-		context.getBindings("js").putMember("layerName",layerName);
-		context.getBindings("js").putMember("informationDateUTC", informationDateUTC);
-		context.getBindings("js").putMember("testflgmode", localgovInfo.testflgmode);
-		context.eval("js", "var metaJson = JSON.parse(metaJsonStr);");
-		context.eval("js", "var json = JSON.parse(json);");
+		try (Context context = Context.newBuilder("js")
+		        .allowExperimentalOptions(true)
+		        .option("js.crypto", "true")
+		        .build()) {
+			context.getBindings("js").putMember("json", json.toString());
+			context.getBindings("js").putMember("metaJsonStr", metaJsonStr);
+			context.getBindings("js").putMember("wmsUrl", wms.toString());
+			context.getBindings("js").putMember("layerName",layerName);
+			context.getBindings("js").putMember("informationDateUTC", informationDateUTC);
+			context.getBindings("js").putMember("testflgmode", localgovInfo.testflgmode);
+			context.eval("js", "var metaJson = JSON.parse(metaJsonStr);");
+			context.eval("js", "var json = JSON.parse(json);");
+		
+			// 「返信メタデータ」を取得
+			Value result = context.eval("js", "(" + kafkalayerInfo.responsemetadata + ")");
 	
-		// 「返信メタデータ」を取得
-		Value result = context.eval("js", "(" + kafkalayerInfo.responsemetadata + ")");
-
-        // jvascript より JSON.stringify 関数を取得
-        Value stringify = context.eval("js", "JSON.stringify");
-
-        // JSON.stringify 関数で JSON 文字列に変換し、返却する
-		return stringify.execute(result).asString();
+	        // jvascript より JSON.stringify 関数を取得
+	        Value stringify = context.eval("js", "JSON.stringify");
+	
+	        // JSON.stringify 関数で JSON 文字列に変換し、返却する
+			return stringify.execute(result).asString();
+		}
 	}
 
 	/**

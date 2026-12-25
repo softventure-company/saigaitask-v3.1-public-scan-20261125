@@ -210,7 +210,7 @@ SaigaiTask.Map.showContentsFormWindow = function(map, layerInfo, fid) {
 	var drawGeometryOnly = !!SaigaiTask.PageURL.params.drawGeometry;
 
 	try{
-		if(SaigaiTask.PageURL.params.drawGeometrywkt != ""){
+		if(SaigaiTask.PageURL.params.drawGeometrywkt){
 			var wkt = SaigaiTask.PageURL.params.drawGeometrywkt;
 			var wktFormat = new ol.format.WKT();
 			feature = wktFormat.readFeature(wkt);

@@ -456,7 +456,7 @@ function tablemaster_info(subgrid_id, row_id){
     			formatter: 'nullstrToEmptyStrFmatter',
     			edittype:'select',
     			editable:true,
-    			editoptions:{value:'<%=lang.__("1:１：一次レイヤ;2:２： AI判定対象;3:３： AI判定対象（その他）;4: ４：AI判定非対象")%>',
+    			editoptions:{value:'<%=lang.__("1:１：1次レイヤ;2:２： AI判定対象;3:３： AI判定対象（その他）;4: ４：AI判定非対象")%>',
 				defaultValue:'4',
 				readonly:false
 			},

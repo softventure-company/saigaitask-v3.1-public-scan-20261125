@@ -231,9 +231,10 @@ public class TablemasterInfoService extends AbstractService<TablemasterInfo> {
 	 * @return 検索結果
 	 */
 	public List<TablemasterInfo> findByLocalgovinfoid(Long localgovinfoid) {
-		return findByLocalgovinfoid(localgovinfoid, false);
+		return findByLocalgovinfoidIncludeImported(localgovinfoid, false);
 	}
-	public List<TablemasterInfo> findByLocalgovinfoid(Long localgovinfoid, boolean includeImported) {
+	// AbstractService#findByLocalgovinfoid(Long, boolean)(第2引数は削除済み含む)と衝突しないよう別名にしている
+	public List<TablemasterInfo> findByLocalgovinfoidIncludeImported(Long localgovinfoid, boolean includeImported) {
 		AutoSelect<TablemasterInfo> select = select();
 		select.innerJoin(tablemasterInfo().mapmasterInfo());
 		if(localgovinfoid != ADMIN_LOCALGOVINFOID){

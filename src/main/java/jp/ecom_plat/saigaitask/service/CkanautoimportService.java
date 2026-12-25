@@ -1,15 +1,20 @@
 package jp.ecom_plat.saigaitask.service;
 
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.TimeZone;
+
+import jakarta.annotation.PostConstruct;
 import jakarta.annotation.Resource;
 
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.json.JSONObject;
+import org.seasar.extension.jdbc.name.PropertyName;
 import org.seasar.framework.beans.util.BeanMap;
 
 import jp.ecom_plat.saigaitask.entity.Names;
@@ -40,6 +45,14 @@ public class CkanautoimportService {
 	protected CkanPollingService ckanPollingService;
 	@Resource
 	protected GeojsonImportService geojsonImportService;
+
+	private static final PropertyName<?>[] updateExcludesAry = {
+			Names.ckanautoimportInfo().localgovinfoid(),
+			Names.ckanautoimportInfo().query(),
+			Names.ckanautoimportInfo().menuinfoid(),
+			Names.ckanautoimportInfo().alertlayer(),
+			Names.ckanautoimportInfo().valid()
+	};
 
 	/**
 	 * CKAN 自動取込情報を元に、SIP4D-ZIP の GeoJSON取込設定を登録する。
@@ -78,7 +91,7 @@ public class CkanautoimportService {
 			String apiKey = ckanService.getApiKey(localgovinfoid, isTraining);
 
 			for (CkanautoimportInfo info : autoimportInfoList) {
-				registerFromCkanQuery(localgovinfoid, ckanurl, apiKey, info.query, info.alertlayer != null && info.alertlayer, info.menuinfoid);
+				registerFromCkanQuery(localgovinfoid, info, ckanurl, apiKey, info.query, info.alertlayer != null && info.alertlayer, info.menuinfoid);
 			}
 		}
 	}
@@ -105,15 +118,26 @@ public class CkanautoimportService {
 	/**
 	 * CKAN の Solr クエリを実行し、SIP4D-ZIP の GeoJSON取込設定を登録する
 	 * @param localgovinfoid
+	 * @param ckanautoimportInfo TODO
 	 * @param ckanurl
 	 * @param apiKey
 	 * @param solrQuery
 	 */
-	private void registerFromCkanQuery(Long localgovinfoid, String ckanurl, String apiKey, String solrQuery,
-			boolean isAlertlayer, Long menuinfoid) {
+	private void registerFromCkanQuery(Long localgovinfoid, CkanautoimportInfo ckanautoimportInfo, String ckanurl, String apiKey,
+			String solrQuery, boolean isAlertlayer, Long menuinfoid) {
 		if (StringUtils.isBlank(solrQuery)) {
 			return;
 		}
+
+		// Solr クエリの ${lastCheckedDate} を最終実行日時で置換する
+		String lastPolling = ckanautoimportInfo.lastpolling;
+		solrQuery = solrQuery.replaceAll("\\$\\{lastCheckedDate\\}", lastPolling != null ? lastPolling : "1970-01-01T00:00:00Z");
+
+		// 今回の実行日時を取得して文字列に変換する
+		SimpleDateFormat formatCkanDate = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'");
+		formatCkanDate.setTimeZone(TimeZone.getTimeZone("UTC"));
+		ckanautoimportInfo.lastpolling = formatCkanDate.format(System.currentTimeMillis());
+
 		List<List<JSONObject>> resourcesList = CKANUtil.searchResourcesBySolrQuery(ckanurl, apiKey, solrQuery);
 		for (List<JSONObject> resources : resourcesList) {
 	
@@ -121,6 +145,7 @@ public class CkanautoimportService {
 			BeanMap conditions = new BeanMap();
 			conditions.put(Names.geojsonimportInfo().localgovinfoid().toString(), localgovinfoid);
 			conditions.put(Names.geojsonimportInfo().valid().toString(), true);
+			boolean done = false;
 			for (JSONObject resource : resources) {
 				String format = resource.optString("format", null);
 				if (!"SIP4D-ZIP".equals(format))
@@ -134,15 +159,14 @@ public class CkanautoimportService {
 					if (menuinfoid != null) {
 						geojsonImportService.addLayerToMenu(list.get(0).id, menuinfoid, 1.0f, isAlertlayer);
 					}
-					return;
+					done = true;
+					resources.clear();
+					break;
 				}
 			}
 	
 			GeojsonimportInfo geojsonimportInfo = null;
 			for (JSONObject resource : resources) {
-				if (resource == null) {
-					continue;
-				}
 	
 				String format = resource.optString("format", null);
 				if (!"SIP4D-ZIP".equals(format)) {
@@ -197,6 +221,7 @@ public class CkanautoimportService {
 					if (menuinfoid != null) {
 						geojsonImportService.addLayerToMenu(geojsonimportInfo.id, menuinfoid, 1.0f, isAlertlayer);
 					}
+					done = true;
 					break;
 	
 				} catch (Exception e) {
@@ -211,10 +236,17 @@ public class CkanautoimportService {
 					// 通信エラーの場合は、次のリソースの登録を試みる
 					if (e instanceof GeojsonImportService.GeojsonImportException) {
 						GeojsonImportService.GeojsonImportException gie = (GeojsonImportService.GeojsonImportException) e;
-						if (!gie.isCommunicationError())
+						if (!gie.isCommunicationError()) {
+							done = true;
 							break;
+						}
 					}
 				}
+			}
+
+			// 正常終了または通信エラー以外の例外で終了した場合は最終実行日時を更新する
+			if (done) {
+				ckanautoimportInfoService.update(ckanautoimportInfo, updateExcludesAry);
 			}
 		}
 	}

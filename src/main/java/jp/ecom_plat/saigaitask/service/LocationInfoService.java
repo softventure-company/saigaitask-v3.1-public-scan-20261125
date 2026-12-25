@@ -545,22 +545,22 @@ public class LocationInfoService {
 				if (_layerData.created != null) {
 					pstmtInsert.setInt(paramI++, userInfo.userId);						// moduserid
 					pstmtInsert.setTimestamp(paramI++, _layerData.created);				// created
-					pstmtInsert.setTimestamp(paramI++, now);								// modified
+					pstmtInsert.setTimestamp(paramI++, now);							// modified
 				}
 				// 新規追加
 				else {
 					pstmtInsert.setNull(paramI++, Types.INTEGER);						// moduserid
-					pstmtInsert.setTimestamp(paramI++, now);								// created
-					pstmtInsert.setNull(paramI++, Types.TIMESTAMP);						// modified
+					pstmtInsert.setTimestamp(paramI++, now);							// created
+					pstmtInsert.setNull(paramI++, Types.TIMESTAMP);					// modified
 				}
-				pstmtInsert.setTimestamp(paramI++, _layerData.timeFrom);					// time_from
+				pstmtInsert.setTimestamp(paramI++, _layerData.timeFrom);				// time_from
 				pstmtInsert.setTimestamp(paramI++, _layerData.timeTo);					// time_to
 				pstmtInsert.setLong(paramI++, _layerData.gid);							// gid
-				pstmtInsert.setLong(paramI++, _layerData._orgid);							// _orgid
-				pstmtInsert.setObject(paramI++, new PGgeometry(_layerData.theGeom));		// the_geom
-				pstmtInsert.setString(paramI++, _layerData.user);							// 使用者
+				pstmtInsert.setLong(paramI++, _layerData._orgid);						// _orgid
+				pstmtInsert.setObject(paramI++, new PGgeometry(_layerData.theGeom));	// the_geom
+				pstmtInsert.setString(paramI++, _layerData.user);						// 使用者
 				pstmtInsert.setString(paramI++, deviceId);								// デバイスID
-				pstmtInsert.setString(paramI++, _layerData.organization);					// 組織
+				pstmtInsert.setString(paramI++, _layerData.organization);				// 組織
 				pstmtInsert.setString(paramI++, _layerData.moveBy);						// 移動方法
 				pstmtInsert.setString(paramI++, sync ? LOCAL_FLAG_FALSE : LOCAL_FLAG_TRUE);
 																						// ローカルフラグ

@@ -932,13 +932,13 @@ SaigaiTask.Map.view.ContentsFormPanel.prototype = {
 					alert("ERROR:"+result.msg);
 				}
 
-				if(SaigaiTask.PageURL.params.oninsertFeature.match("redirecturl:")){
-					var oninsertFeature = SaigaiTask.PageURL.params.oninsertFeature
+				var oninsertFeature = SaigaiTask.PageURL.params.oninsertFeature/* || ""*/;
+				if(oninsertFeature.match("redirecturl:")){
 					var url = oninsertFeature.slice(oninsertFeature.indexOf(":")+1);
 					if(confirm(lang.__("Move to {0}", url))){
 						location.href=url;
 					}
-				}else if(SaigaiTask.PageURL.params.oninsertFeature.match("close")){
+				}else if(oninsertFeature.match("close")){
 					// windowcloseの前にalertを挟まないと登録失敗する
 					// 原因追及の必要あり
 					//alert("windowを閉じます");

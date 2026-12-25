@@ -10,6 +10,7 @@ import jakarta.annotation.Generated;
 import jp.ecom_plat.saigaitask.entity.db.*;
 import jp.ecom_plat.saigaitask.entity.names.AdminbackupDataNames._AdminbackupDataNames;
 import jp.ecom_plat.saigaitask.entity.names.AdminmenuInfoNames._AdminmenuInfoNames;
+import jp.ecom_plat.saigaitask.entity.names.AimapquestionDataNames._AimapquestionDataNames;
 import jp.ecom_plat.saigaitask.entity.names.AipromptmngInfoNames._AipromptmngInfoNames;
 import jp.ecom_plat.saigaitask.entity.names.AlarmdefaultgroupInfoNames._AlarmdefaultgroupInfoNames;
 import jp.ecom_plat.saigaitask.entity.names.AlarmmessageDataNames._AlarmmessageDataNames;
@@ -240,6 +241,15 @@ public class Names {
      */
     public static _AipromptmngInfoNames aipromptmngInfo() {
         return new _AipromptmngInfoNames();
+    }
+
+    /**
+     * {@link AimapquestionData}の名前クラスを返します。
+     *
+     * @return AimapquestionDataの名前クラス
+     */
+    public static _AimapquestionDataNames aimapquestionData() {
+        return new _AimapquestionDataNames();
     }
     
     /**

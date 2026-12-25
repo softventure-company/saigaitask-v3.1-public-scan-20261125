@@ -370,7 +370,7 @@ $(function(){
 			<c:set var="closed" value="${f.closed}" />
 		</c:if>
 			<c:if test="${attrid != 'group'}">
-				<c:if test="${group != null}">
+				<c:if test="${not empty group}">
 					$('#${group}').click(function(){
 						$('#tr_${attrid}').slideToggle("normal");
 					});

@@ -169,7 +169,9 @@ public class CkanautoimportInfoAction extends AbstractAdminAction<Ckanautoimport
                     if(ckanautoimportInfo != null){
                         if(JqGridUtil.existsNoChangeByOther(serializedPreEditData, CkanautoimportInfo.class, ckanautoimportInfo)){
                             entity = Beans.createAndCopy(CkanautoimportInfo.class, ckanautoimportInfoForm).dateConverter(DATE_FORMAT_PATTERN).execute();
-                            PropertyName<?>[] updateExcludesAry = null;
+                            PropertyName<?>[] updateExcludesAry =  {
+                                Names.ckanautoimportInfo().lastpolling()
+                            };
                             ckanautoimportInfoService.update(entity, updateExcludesAry);
                             json.put(JQG_EDIT_ENTITY, StringUtil.jsonObjectForCyclicalReferences(entity));
                             responseService.responseJson(json);

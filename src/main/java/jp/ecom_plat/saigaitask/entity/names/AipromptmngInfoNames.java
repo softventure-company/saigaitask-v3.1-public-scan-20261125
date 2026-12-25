@@ -1,10 +1,16 @@
 package jp.ecom_plat.saigaitask.entity.names;
 
+import jp.ecom_plat.saigaitask.entity.EntityNameInterface;
 import jp.ecom_plat.saigaitask.entity.db.AdminbackupData;
 import jp.ecom_plat.saigaitask.entity.db.AipromptmngInfo;
 import org.seasar.extension.jdbc.name.PropertyName;
 
-public class AipromptmngInfoNames {
+public class AipromptmngInfoNames implements EntityNameInterface {
+
+	@Override
+	public String entityName() {
+		return "AIプロンプト管理";
+	}
 
 	/**
 	 * idのプロパティ名を返します。

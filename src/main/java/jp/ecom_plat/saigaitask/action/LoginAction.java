@@ -303,11 +303,6 @@ public class LoginAction extends AbstractAction {
         	case "sp2":
         		model.put("sp2LoginName", Config.getString("SP2_LOGIN_NAME"));
         		model.put("sp2LoginPassword", Config.getString("SP2_LOGIN_PASSWORD"));
-        		//20261007 SV ADD START
-        		// トップ画面の「情報提供先一覧」「ヘルプ」リンク先（空なら非表示）
-        		model.put("INFO_URL", Config.getString("SP2_INFO_URL", ""));
-        		model.put("HELP_URL", Config.getString("SP2_HELP_URL", ""));
-        		//20261007 ADD END
         		return "/login/login-sp2";
         	}
     	}

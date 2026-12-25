@@ -537,7 +537,7 @@ $(function(){
 			<c:set var="closed" value="${f.closed}" />
 		</c:if>
 			<c:if test="${f.attrid != 'group' && f.attrid != '_pub'}">
-				<c:if test="${group != null}">
+				<c:if test="${not empty group}">
 					$('#${group}').click(function(){
 						$('#${dialog} #tr_${f.attrid}').slideToggle(0);
 					});

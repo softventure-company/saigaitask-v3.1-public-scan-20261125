@@ -24,6 +24,8 @@ import org.seasar.framework.util.StringUtil;
 import jp.ecom_plat.saigaitask.constant.Localgovtype;
 import jp.ecom_plat.saigaitask.entity.Names;
 import jp.ecom_plat.saigaitask.entity.db.AdminbackupData;
+import jp.ecom_plat.saigaitask.entity.db.AimapquestionData;
+import jp.ecom_plat.saigaitask.entity.db.AipromptmngInfo;
 import jp.ecom_plat.saigaitask.entity.db.AlarmmessageData;
 import jp.ecom_plat.saigaitask.entity.db.AlarmmessageInfo;
 import jp.ecom_plat.saigaitask.entity.db.AlertcontentData;
@@ -31,6 +33,7 @@ import jp.ecom_plat.saigaitask.entity.db.AssembleInfo;
 import jp.ecom_plat.saigaitask.entity.db.AuthorizationInfo;
 import jp.ecom_plat.saigaitask.entity.db.AutocompleteInfo;
 import jp.ecom_plat.saigaitask.entity.db.CkanauthInfo;
+import jp.ecom_plat.saigaitask.entity.db.CkanautoimportInfo;
 import jp.ecom_plat.saigaitask.entity.db.CkanmetadataInfo;
 import jp.ecom_plat.saigaitask.entity.db.CkanmetadatadefaultInfo;
 import jp.ecom_plat.saigaitask.entity.db.ClearinghousemetadataInfo;
@@ -56,6 +59,8 @@ import jp.ecom_plat.saigaitask.entity.db.JalertserverInfo;
 import jp.ecom_plat.saigaitask.entity.db.JalerttriggerData;
 import jp.ecom_plat.saigaitask.entity.db.JsonimportapiInfo;
 import jp.ecom_plat.saigaitask.entity.db.JudgemanInfo;
+import jp.ecom_plat.saigaitask.entity.db.KafkalayerInfo;
+import jp.ecom_plat.saigaitask.entity.db.KafkatopicInfo;
 import jp.ecom_plat.saigaitask.entity.db.LandmarkInfo;
 import jp.ecom_plat.saigaitask.entity.db.LocalgovInfo;
 import jp.ecom_plat.saigaitask.entity.db.LocalgovgroupInfo;
@@ -400,6 +405,13 @@ public class LocalgovInfoService extends AbstractService<LocalgovInfo> {
 		// 管理者向け、設定バックアップデータ
 		// LocalgovInfo->AdminbackupData
 		result.cascade(AdminbackupData.class, Names.adminbackupData().localgovinfoid(), entity.id);
+
+		//===============================================================================
+		// AIプロンプト管理、AI相談データ
+		// LocalgovInfo->AipromptmngInfo
+		// LocalgovInfo->AimapquestionData
+		result.cascade(AipromptmngInfo.class, Names.aipromptmngInfo().localgovinfoid(), entity.id);
+		result.cascade(AimapquestionData.class, Names.aimapquestionData().localgovinfoid(), entity.id);
 
 		//===============================================================================
 		// JAlert受信データ
@@ -804,6 +816,15 @@ public class LocalgovInfoService extends AbstractService<LocalgovInfo> {
 
 		// LocalgovInfo->MobileqrcodeInfo
 		result.cascade(MobileqrcodeInfo.class, Names.mobileqrcodeInfo().localgovinfoid(), entity.id);
+
+		// [KAFKA]
+		// LocalgovInfo->KafkatopicInfo
+		// LocalgovInfo->KafkalayerInfo
+		result.cascade(KafkatopicInfo.class, Names.kafkatopicInfo().localgovinfoid(), entity.id);
+		result.cascade(KafkalayerInfo.class, Names.kafkalayerInfo().localgovinfoid(), entity.id);
+
+		// LocalgovInfo->CkanautoimportInfo
+		result.cascade(CkanautoimportInfo.class, Names.ckanautoimportInfo().localgovinfoid(), entity.id);
 
 		//
 		// グローバル設定　※自治体の上に位置する設定

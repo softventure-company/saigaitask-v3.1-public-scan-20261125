@@ -271,6 +271,10 @@ public class ExcelImportInfoService extends AbstractImportService {
 					}
 				}
 				BeanUtil.copyProperties(record, entity);
+				if(entity instanceof TablemasterInfo) {
+					TablemasterInfo tablemasterInfo = (TablemasterInfo) entity;
+					if(tablemasterInfo.aiflagtype == null) tablemasterInfo.aiflagtype = 4;
+				}
 				entities.add(entity);
 
 				// インポートの場合

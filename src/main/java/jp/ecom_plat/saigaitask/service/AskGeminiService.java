@@ -98,7 +98,9 @@ public class AskGeminiService {
 	private static final String COORDINATES = "coordinates";
 	private static final String DATATYPE = "dataType";
 	private static final String FEATUREID = "featureid";
-	private static final String DISTANCE_M = "distance_m";
+	private static final String LAYER_ID = "layerId";
+	private static final String DISPLAY_ATTRIBUTES = "displayAttributes";
+	private static final String DISTANCE_FROM_REPORT_M = "distanceFromReportM";
 	private static final String CODE = "code";
 	private static final String CONFIDENCE = "confidence";
 	private static final String MAX_LENGTH = "maxLength";
@@ -293,7 +295,7 @@ public class AskGeminiService {
 						for (JsonNode feature : geoJsonNode.path(FEATURES)) {
 							if (feature.path(PROPERTIES).path(FEATUREID).asText().equals(targetFeatureId)) {
 								ObjectNode targetProperties = feature.path(PROPERTIES).deepCopy();
-								targetProperties.remove(DISTANCE_M);
+								targetProperties.remove(DISTANCE_FROM_REPORT_M);
 								targetDefinition = targetProperties.toString();
 							}
 						}
@@ -334,7 +336,7 @@ public class AskGeminiService {
 
 	/**
 	 * 近辺検索結果のGeoJSONの各地物に、基準位置(lon, lat)からの最短距離(m)を
-	 * properties.distance_m として付与し、距離の昇順に並べ替える。
+	 * properties.distanceFromReportM として付与し、距離の昇順に並べ替える。
 	 * 距離はFeatureDB.searchFeatureDistanceがDB側(UTM座標系のST_Distance)で算出した値を使う。
 	 */
 	private void addDistanceAndSort(JsonNode geoJsonNode, LayerInfo layerInfo, double lon, double lat,
@@ -352,11 +354,11 @@ public class AskGeminiService {
 		for (JsonNode feature : features) {
 			Double d = distances.get(feature.path(PROPERTIES).path(FEATUREID).asLong());
 			if (d != null && feature.path(PROPERTIES) instanceof ObjectNode properties) {
-				properties.put(DISTANCE_M, d);
+				properties.put(DISTANCE_FROM_REPORT_M, d);
 			}
 			sorted.add(feature);
 		}
-		sorted.sort(Comparator.comparingDouble(f -> f.path(PROPERTIES).path(DISTANCE_M).asDouble(Double.MAX_VALUE)));
+		sorted.sort(Comparator.comparingDouble(f -> f.path(PROPERTIES).path(DISTANCE_FROM_REPORT_M).asDouble(Double.MAX_VALUE)));
 		features.removeAll();
 		features.addAll(sorted);
 	}
@@ -631,6 +633,8 @@ public class AskGeminiService {
 				String questionSentence = makeQuestionSentence(question, JUDGE_DOWNSTREAM, geoJson, layerIdStr, data.localgovinfoid, null, null, null);
 				// Geminiに質問開始、回答
 				root = geminiAsk(questionSentence ,"後段処理のためなし" ,layerIdStr, JUDGE_DOWNSTREAM);
+				// AIの回答(layerId/featureid/displayAttributes形式)を元地物のGeoJSONに組み替える
+				root = buildGeoJsonFromDownstreamAnswer(root, geoJson, layerIdStr);
 				// データを設定
 				double progress = ((double) (i + 1) / aiLayersCount) * 100;
 				progress = Math.round(progress);
@@ -678,6 +682,57 @@ public class AskGeminiService {
 			logger.error("Error occurred while processing Gemini request", e);
 		}
 		logger.info("end at DownStream : {}",LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy/MM/dd HH:mm:ss")));
+	}
+
+	/**
+	 * 後段処理のAI回答を、地図表示用のGeoJSON(FeatureCollection)に組み替える。
+	 * 回答は {layerId, featureid, displayAttributes, reason, confidence} のオブジェクト、またはその配列。
+	 * layerIdとfeatureidで元レイヤの地物を引き当て、ジオメトリを引き継ぎ、
+	 * displayAttributesに含まれる属性のみをpropertiesに残す。
+	 * 従来形式(FeatureCollection)の回答はそのまま返す。該当地物がない場合は null を返す。
+	 */
+	private JsonNode buildGeoJsonFromDownstreamAnswer(JsonNode answer, String layerGeoJson, String layerId) throws IOException {
+		if (answer == null || answer.isNull()) return null;
+		if ("FeatureCollection".equals(answer.path(TYPE).asText())) return answer;
+		Map<String, JsonNode> sourceFeatures = new HashMap<>();
+		for (JsonNode feature : mapper.readTree(layerGeoJson).path(FEATURES)) {
+			sourceFeatures.put(feature.path(PROPERTIES).path(FEATUREID).asText(), feature);
+		}
+		ArrayNode features = mapper.createArrayNode();
+		for (JsonNode item : answer.isArray() ? answer : mapper.createArrayNode().add(answer)) {
+			if (item.isNull() || !item.hasNonNull(FEATUREID)) continue;
+			String itemLayerId = item.path(LAYER_ID).asText();
+			if (!itemLayerId.isEmpty() && !itemLayerId.equals(layerId)) {
+				logger.warn("Layer id in downstream answer differs: expected={}, actual={}", layerId, itemLayerId);
+				continue;
+			}
+			String featureId = item.path(FEATUREID).asText();
+			JsonNode source = sourceFeatures.get(featureId);
+			if (source == null) {
+				logger.warn("Feature in downstream answer not found: layer={}, featureid={}", layerId, featureId);
+				continue;
+			}
+			ObjectNode properties = mapper.createObjectNode();
+			properties.set(FEATUREID, source.path(PROPERTIES).path(FEATUREID));
+			for (JsonNode attrName : item.path(DISPLAY_ATTRIBUTES)) {
+				String name = attrName.asText();
+				if (source.path(PROPERTIES).has(name)) {
+					properties.set(name, source.path(PROPERTIES).get(name));
+				}
+			}
+			ObjectNode feature = mapper.createObjectNode();
+			feature.put(TYPE, "Feature");
+			feature.set(GEOMETRY, source.path(GEOMETRY));
+			feature.set(PROPERTIES, properties);
+			features.add(feature);
+			logger.info("Downstream result: layer={}, featureid={}, confidence={}, reason={}", layerId, featureId,
+					item.path(CONFIDENCE).asDouble(), item.path("reason").asText());
+		}
+		if (features.isEmpty()) return null;
+		ObjectNode collection = mapper.createObjectNode();
+		collection.put(TYPE, "FeatureCollection");
+		collection.set(FEATURES, features);
+		return collection;
 	}
 
 	private int normalizeCopilotGeoJson(JsonNode geoJson) {

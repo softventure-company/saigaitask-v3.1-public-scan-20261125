@@ -54,6 +54,10 @@ public class CkanautoimportInfo implements Serializable {
     @Column(nullable = true, unique = false)
     public Boolean valid;
 
+    /** 最終ポーリング日時 */
+    @Column(nullable = true, unique = false)
+    public String lastpolling;
+
     /** 地方自治体情報 */
     @ManyToOne
     @JoinColumn(name="localgovinfoid")

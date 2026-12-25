@@ -84,6 +84,15 @@ public class CkanautoimportInfoNames implements EntityNameInterface {
     }
 
     /**
+     * lastpollingのプロパティ名を返します。
+     *
+     * @return lastpollingのプロパティ名
+     */
+    public static PropertyName<String> lastpolling() {
+        return new PropertyName<String>("lastpolling");
+    }
+
+    /**
      * localgovInfoのプロパティ名を返します。
      *
      * @return localgovInfoのプロパティ名
@@ -177,6 +186,15 @@ public class CkanautoimportInfoNames implements EntityNameInterface {
          */
         public PropertyName<Boolean> valid() {
             return new PropertyName<Boolean>(this, "valid");
+        }
+
+        /**
+         * lastpollingのプロパティ名を返します。
+         *
+         * @return lastpollingのプロパティ名
+         */
+        public PropertyName<String> lastpolling() {
+            return new PropertyName<String>(this, "lastpolling");
         }
 
         /**

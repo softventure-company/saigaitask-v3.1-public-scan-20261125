@@ -130,7 +130,7 @@ function kafkalayer_info(subgrid_id, row_id){
 				edittype:'text',
 				editable:true,
 				editoptions:{value:'',
-					defaultValue:'',
+					defaultValue:'json.body.download',
 					readonly:false
 				},
 				editrules:{required:false, number:false, integer:false, email:false, edithidden:false},
@@ -147,7 +147,7 @@ function kafkalayer_info(subgrid_id, row_id){
 				edittype:'text',
 				editable:true,
 				editoptions:{value:'',
-					defaultValue:'',
+					defaultValue:'json.body.timeTrackingId',
 					readonly:false
 				},
 				editrules:{required:false, number:false, integer:false, email:false, edithidden:false},
@@ -183,15 +183,14 @@ function kafkalayer_info(subgrid_id, row_id){
 				editoptions:{value:'',
 					defaultValue:'{\n}',
 					readonly:false
-
 				},
-				editrules:{required:false, number:false, integer:false, email:false, edithidden:false},
+				editrules:{required:false, number:false, integer:false, email:false, edithidden:true},
 				sortable:true,
 				sorttype:'text',
 				search:true,
 				searchrules:{required:true},
 				formoptions:{elmprefix:'', elmsuffix:'', label:'<%=lang.__("返信メタデータ")%>'},
-				hidden:false},
+				hidden:true},
 			{name:'valid',
 				width:'130',
 				align:'left',
